@@ -1,0 +1,92 @@
+# Samurai Pizza: guía del proyecto para Claude
+
+Juego educativo de fracciones para 3.º de primaria, bilingüe (ES/EN), creado por **Xavi** (maestro) con Claude. Lo juegan sus alumnos en **Chromebooks** y se publica con **GitHub Pages**. Xavi crea el arte con **Nano Banana 3** a partir de prompts que le escribe Claude.
+
+## Cómo trabajar con Xavi
+
+- Responde siempre en **español**.
+- Cuando haga falta arte nuevo, dale los prompts en una **tabla al final** de la respuesta: columnas #, Archivo, Para qué, Prompt. Los prompts van en inglés y siguen la guía de `docs/prompts-arte.md`. La última numeración usada es la 47.
+- Antes de entregar, prueba el juego con Playwright: escritorio 1100×720 y móvil 390×760, sin errores de consola.
+- Cada cambio que se publica en GitHub es un commit con un mensaje claro en español. Normalmente solo cambian `index.html` e imágenes nuevas.
+
+## Estructura
+
+```
+index.html          Todo el juego: HTML + CSS + JS en un solo archivo, sin build ni dependencias
+img/                Arte en .webp (sprites con transparencia), iconos .png, vídeo intro.mp4
+music/              8 pistas .mp3 a 96 kbps (licencias CC BY, ver README y Créditos)
+tools/arte/         Scripts de Python para recortar sprites sobre fondo magenta
+docs/prompts-arte.md  Guía de estilo y lista de prompts de arte
+.nojekyll           Para que GitHub Pages sirva los archivos tal cual
+```
+
+No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la clave `samuraiPizza1` (migra desde la antigua `ninjaPizzero2`), y solo existe en el navegador de cada alumno.
+
+## Arquitectura de `index.html` (busca estos nombres)
+
+**Estado**
+- `S`: ajustes globales (`lang` es/en/both, `sound`, `music`, `voice`, `teacher`, `profiles[]`, `cur`, `vn` voz elegida).
+- `P`: perfil del alumno actual, creado con `PDEF()`. Campos: `done` (cinturones ganados, de 0 a 11), `sel`, `stripe` (rayas 0–2 del cinturón en curso), `coins`, `ings`, `decor`, `katanas`, `katana`, `scrolls`, `medals`, `lessons`, `stats`/`errs` (panel del maestro), `blackDate`.
+- `save()` guarda todo.
+
+**Progresión**
+- `BELTS` tiene 11 entradas: 8 kyu (de blanco a negro) y 3 Dan, con `dan:1..3`. Cada cinturón define `dens`, `ninja` (tipos de ronda), `focus` (técnica de su lección), `wholes`, `eq`, `line{max,ticks}`, `shapes`, `ops` (solo Dan: `sum`/`sub`) y `spd`.
+- Constantes: `NB=11`, `NK=8`.
+- Rayas: cada cinturón pide 2 turnos de entrenamiento (`stripePhases`) antes del examen (`shiftPhases`). Ganar el negro lanza el gran final (`showFinale`) y el diploma (`showDiploma`).
+- `GAMES` indica en qué cinturón se desbloquea cada prueba. `MODS` asocia cada clave de fase con su módulo.
+- `LESSONS[b]`: lección del Sensei Capi de cada cinturón; da un pergamino. `usesFocus()` decide la etiqueta «Técnica en juego».
+
+**Pruebas**
+- Cada módulo de fase (`Toss`, `Chef`, `Ninja`, `Deliv`, `Quiz`, `Memo`, `Oven`, `Share`) implementa `start/update/draw/down/move/up/hud/cleanup` y termina llamando a `endPhase({stars,perfect})`.
+- `Quiz` se usa para el duelo (`boss`) y la `kata`; sus tipos de pregunta están en `QUIZ_OLD.types/gen`.
+- `ticket({...})`: tarjeta del pedido. Acepta `f` (fracción), `ex` (expresión `{a,b,op}`), `parts` (pedido doble) y textos bilingües.
+
+**Textos y fracciones**
+- Todo texto está en `T.es`/`T.en`. Para usarlo: `tr(l,k,v)`, `trJ(k,v)` (ambos idiomas), `setBi(el,k)`, `prim(k)`.
+- Fracciones: `fw` (en palabras), `ft` (como texto), `ew`/`et`/`eres` (expresiones), `fracC`/`exprC` (en canvas), `fracEl` (en HTML).
+
+**Dibujo**
+- Pizzas: `renderFull`, `renderFrac`, `renderShape`, `shapeGeo` (formas cuadrada, rectangular y triangular), `burst` (pizza cortada), `picCanvas` (tarjetas de respuesta).
+
+**Arte**
+- `IMGN` es la lista de precarga. `I(nombre)` devuelve la imagen o `null`, y casi todo dibujo tiene un **plan B dibujado por código** si la imagen falta.
+- Helpers: `sprite()`, `cover()`.
+- Personaje del alumno: `drawKid`/`HEADP` (cabeza y cinta). En el local, el cuerpo se dibuja con `drawPizzero`/`BODY`: es un sprite cuya piel y cinturón se recolorean con las capas `_sk` y `_bl`, la piel según `SKIN[face]` y el cinturón según su color. La posición en cada local está en `KIDP`.
+- La katana equipada se dibuja con `drawKatana`.
+- Clientes: `avatar()` usa las caras `cf_*` si existen. Decoración del local: `drawDecor`.
+
+**Sonido**
+- Música real en mp3: `Mus`, `PHM` (pista por prueba), `musWant()` (qué suena en cada pantalla).
+- Efectos sintetizados: `SFX`, `Snd.motor`.
+
+**Voz**
+- `bestVoice`, `utter`, `speakList` y `BADV`. El español suena más rápido.
+- Pensado para Chromebook: prioriza las voces «Google…», parte las frases largas y, si una voz falla, prueba con otra.
+
+**Otros**
+- Panel del maestro: `showTeach`, protegido con `needPin`/`pinKey` (contraseña en el código; es solo una protección ligera).
+- Créditos: `CREDITS` y `MUSIC_CR` (las atribuciones CC BY son obligatorias; no las quites).
+- Vídeo de intro: `tryIntro`, que reproduce `img/intro.mp4`.
+
+## Convenciones
+
+- Todo lo visible es bilingüe (ES + EN), salvo las atribuciones de música, que van tal cual.
+- Fuentes: ABeeZee (texto) y Shantell Sans (títulos), con letras bien distinguibles para niños. Terminan en `Verdana, serif`.
+- Si añades una imagen, súmala a `IMGN` y deja un plan B dibujado por código.
+- Nombres de archivo en ASCII y minúsculas.
+- El aleatorio usa `rand()` (crypto), no `Math.random`.
+
+## Arte nuevo (pipeline)
+
+1. Xavi genera la imagen con fondo magenta liso `#FF00FF`.
+2. Recórtala con `tools/arte/arte_lib.py` (ver `ejemplo_recorte.py`; necesita pillow, numpy y scipy). Si las piezas se tocan, usa `regions()` con columnas fijas.
+3. Comprueba el resultado sobre un fondo de color antes de usarlo.
+4. Los fondos sin magenta (escenarios) solo se redimensionan a unos 2000 px de ancho, en webp de calidad 80.
+
+## Estado y pendientes
+
+- No se usa `post_tick` (el mojón de piedra parecía una lápida); sí se usa `post_whole`.
+- Están en `img/` pero sin usar todavía: `box_open`, `box_stack` y `deliv_truck` (furgoneta completa). Ideas: abrir la caja al entregar, o mostrar la pila de cajas en la furgoneta.
+- Las pizzas con forma en tarjetas pequeñas se ven algo pequeñas dentro del plato.
+- En «Sakuya», la atribución dice CC BY 3.0 pero enlaza a la 4.0. Se dejó tal cual la dio Xavi; conviene comprobarlo en chosic.com.
+- `img/cover.webp` e `icon*.png` son el icono del juego (favicon, vista previa al compartir y README).
