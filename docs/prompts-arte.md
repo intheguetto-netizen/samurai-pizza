@@ -18,7 +18,7 @@ Añade siempre algo así al final de cada prompt:
 - **Clientes:** gata Misha (pañuelo rosa), oso Bruno (delantal verde), rana Lila (chubasquero amarillo), mapache Rocco (gorra roja) y búho Lola (gafas y bufanda de rayas).
 - **Alumnos:** 8 cabezas (`head0-7`) con 6 cintas (`hbf0-5`). Cuerpos sin cabeza: `body_counter`, `body_front` y `body_oven`.
 
-## Últimos prompts (21–47)
+## Últimos prompts (21–53)
 
 Los del 1 al 20 se perdieron del historial. Todos los de esta lista ya están hechos e integrados, salvo los que se indican.
 
@@ -51,3 +51,9 @@ Los del 1 al 20 se perdieron del historial. Todos los de esta lista ya están he
 | 45 | `life_full/empty`, `rival_leaf` | Vidas del duelo |
 | 46 | `coin` | Moneda |
 | 47 | `dec_*` | Decoración del local |
+| 48 | `bento_tray` | Caja del Bento samurái (pendiente) |
+| 49 | `sauce_bottle`, `sauce_zig` | Salsa picante del Bento (pendiente) |
+| 50 | `bowl_pep/mush/olive/pine` | Cuencos de Ingredientes (pendiente) |
+| 51 | `phone_idle`, `phone_ring` | Teléfono del pedido por teléfono (pendiente) |
+| 52 | `pan_top` | Bandeja del Rompecabezas (pendiente) |
+| 53 | `capi_slice` | Sensei Capi con un trozo, para «¿Cómo era la pizza entera?» (pendiente) |
