@@ -34,7 +34,20 @@ Abre `index.html` en Chrome, o la dirección de GitHub Pages del repositorio. Fu
 - "Senbazuru", Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/
 - EpicBattle J by PeriTune | https://peritune.com/ · Music promoted by https://www.chosic.com/free-music/all/ · Creative Commons CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
 - Samurai Sake Showdown by Darren Curtis | https://www.darrencurtismusic.com/ · Music promoted by https://www.chosic.com/free-music/all/ · Creative Commons CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/
-- Sakuya by PeriTune | https://peritune.com/ · Creative Commons Attribution 3.0 Unported License · https://creativecommons.org/licenses/by/4.0/ · Music promoted by https://www.chosic.com/free-music/all/
+- Sakuya by PeriTune | https://peritune.com/ · Creative Commons Attribution 3.0 Unported License · https://creativecommons.org/licenses/by/4.0/ · Music promoted by https://www.chosic.com/free-music/all/ (atribución copiada tal cual de chosic.com, que menciona la 3.0 y enlaza la 4.0)
 - Bloom by Roa | https://roa-music.com · Music promoted by https://www.chosic.com/free-music/all/ · Creative Commons CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/
 - Ronin by yoitrax | https://soundcloud.com/yoitrax · Music promoted on https://www.chosic.com/free-music/all/ · Creative Commons Attribution 3.0 Unported (CC BY 3.0) · https://creativecommons.org/licenses/by/3.0/
 - Konnichiwa by Alex-Productions | https://onsound.eu/ · Music promoted by https://www.chosic.com/free-music/all/ · Creative Commons CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/
+
+### Fuentes
+
+- ABeeZee (Anja Meiners) y Shantell Sans (Shantell Martin, Arrow Type), incluidas en `fonts/` con la SIL Open Font License 1.1. El juego no carga nada de Google ni de otros servidores.
+
+## Licencia
+
+Samurai Pizza © 2026 Xavi. Código, textos y arte: **CC BY-NC-SA 4.0** (se puede usar, compartir y adaptar sin fines comerciales, citando al autor y compartiendo igual). La música y las fuentes mantienen sus propias licencias. Detalles en [LICENSE.md](LICENSE.md).
+
+## Privacidad
+
+El juego no recoge ni envía ningún dato: no hay cuentas, servidor ni analítica. El progreso se guarda solo en el navegador de cada Chromebook (`localStorage`), y el maestro puede descargar o juntar copias desde su panel.
+

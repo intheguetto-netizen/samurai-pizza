@@ -17,10 +17,12 @@ img/                Arte en .webp (sprites con transparencia), iconos .png, víd
 music/              8 pistas .mp3 a 96 kbps (licencias CC BY, ver README y Créditos)
 tools/arte/         Scripts de Python para recortar sprites sobre fondo magenta
 docs/prompts-arte.md  Guía de estilo y lista de prompts de arte
+fonts/              ABeeZee y Shantell Sans en woff2 (SIL OFL), incrustadas: el juego no pide nada a Google
+LICENSE.md          CC BY-NC-SA 4.0 para código, textos y arte; la música y las fuentes, con las suyas
 .nojekyll           Para que GitHub Pages sirva los archivos tal cual
 ```
 
-No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la clave `samuraiPizza1` (migra desde la antigua `ninjaPizzero2`), y solo existe en el navegador de cada alumno.
+No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la clave `samuraiPizza1` (migra desde la antigua `ninjaPizzero2`), y solo existe en el navegador de cada alumno. `save()` guarda además la versión anterior en `samuraiPizza1_bak`, y al cargar, si la principal está dañada, se recupera la copia (`readSave`). El maestro puede descargar una copia JSON de todos los alumnos y cargar copias de otros Chromebooks (`backupFile`, `mergeBackup`: por id, se queda la versión con más progreso; la contraseña no viaja en la copia).
 
 ## Arquitectura de `index.html` (busca estos nombres)
 
@@ -59,7 +61,7 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 - Helpers: `sprite()`, `cover()`.
 - Personaje del alumno: `drawKid`/`HEADP` (cabeza y cinta). En el local, el cuerpo se dibuja con `drawPizzero`/`BODY`: es un sprite cuya piel y cinturón se recolorean con las capas `_sk` y `_bl`, la piel según `SKIN[face]` y el cinturón según su color. La posición en cada local está en `KIDP`.
 - La katana equipada se dibuja con `drawKatana`.
-- Clientes: `avatar()` usa las caras `cf_*` si existen. Decoración del local: `drawDecor`.
+- Clientes (`CUST`): gata, oso, rana, mapache, lechuza, panda y mono; cada uno con `cu_<id>` (cuerpo) y `cf_<id>_n/h/a` (caras). `avatar()` usa las caras `cf_*` si existen. Decoración del local: `drawDecor`.
 
 **Sonido**
 - Música real en mp3: `Mus`, `PHM` (pista por prueba), `musWant()` (qué suena en cada pantalla).
@@ -73,7 +75,7 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 - Barra superior: `#phChip` muestra la prueba en curso (lo pone `hud()`); `#cfgBtn` (tuerca) abre `#cfgOv` moviendo allí el idioma y `#voiceBox`, y pausa el juego.
 - Celebraciones: `showFinale()` para el negro y `showFinale(b)` para cada Dan (`P.danFin`), con premio exclusivo: katana `jade` (1.er Dan), decoración `armor` (2.º) y `statue` (3.º). `drawFinale` se dibuja también desde la pantalla de resultados.
 - Tienda: precios altos a propósito (todo comprable hacia los Dan). Decoración nueva dibujada por código en `DECO2`/`drawDecor2` (`lanterns`, `nobori`, `neko`, `taiko`, `armor`, `statue`); si existe `dec_<id>`, se usa el sprite. Katanas nuevas `ice`, `shadow`, `jade` (icono generado con `drawKatana`). Los premios (`p:null`, `gift:b`) salen con candado.
-- Panel del maestro: `showTeach`, protegido con `needPin`/`pinKey` (contraseña en el código; es solo una protección ligera).
+- Panel del maestro: `showTeach`, protegido con `needPin`. Cada maestro crea su contraseña la primera vez (`#tpw`, mínimo 4 caracteres); se guarda `S.tpw={s,h}` con `pwHash` (hash con sal, no texto). Si se olvida, «He olvidado la contraseña» pide resolver una multiplicación de 3×2 cifras y deja crear otra. Protección ligera, pensada para alumnos de 8–9 años. El teclado antiguo `#pin` ya no se usa.
 - Créditos: `CREDITS` y `MUSIC_CR` (las atribuciones CC BY son obligatorias; no las quites).
 - Vídeos: `tryIntro` reproduce `img/intro.mp4`; `playVid(src,fin)` reutiliza el mismo reproductor (`#introV`) y `showFinale` lo usa para `img/finale.mp4` (vídeo de Veo, comprimido a ~1,2 MB con ffmpeg crf 30) antes de la fiesta del negro y de cada Dan.
 
@@ -95,9 +97,10 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 ## Estado y pendientes
 
 - No se usa `post_tick` (el mojón de piedra parecía una lápida); sí se usa `post_whole`.
+- Arte 62–66 integrado: `bowl_*` de los 12 ingredientes, `dec_nobori_b/r`, clientes `panda` y `monkey`.
 - Arte 54–60 integrado: `dec_neko`, `dec_taiko`, `dec_armor`, `dec_statue`, `dec_lanterns`, `kat_ice/shadow/jade`, `finale_dan`. Los banderines `nobori` siguen dibujados por código.
 - Arte de las pruebas nuevas (prompts 48–53) ya integrado: `bento_tray`, `sauce_bottle`, `sauce_zig`, `bowl_pep/mush/olive/pine` (otros ingredientes no tienen cuenco y no lo muestran), `phone_idle/ring`, `pan_top`, `capi_slice`.
 - Están en `img/` pero sin usar todavía: `box_open`, `box_stack` y `deliv_truck` (furgoneta completa). Ideas: abrir la caja al entregar, o mostrar la pila de cajas en la furgoneta.
 - Las pizzas con forma en tarjetas pequeñas se ven algo pequeñas dentro del plato.
-- En «Sakuya», la atribución dice CC BY 3.0 pero enlaza a la 4.0. Se dejó tal cual la dio Xavi; conviene comprobarlo en chosic.com.
+- «Sakuya»: la atribución dice CC BY 3.0 y enlaza la 4.0 porque así la da chosic.com (Xavi lo comprobó); se copia tal cual.
 - `img/cover.webp` e `icon*.png` son el icono del juego (favicon, vista previa al compartir y README).

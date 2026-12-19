@@ -14,9 +14,13 @@
 <title>Samurai Pizza</title>
 <meta name="claude:search" content="Samurai Pizza, a bilingual Spanish and English fraction academy game for third grade with student profiles, karate belts with training stripes, extra Dan grades with fraction addition and subtraction, and a capybara sensei who teaches each technique. Mini-games include throwing ingredient ninja stars at flying doughs, cutting equal parts, slicing round, square and triangular pizzas, memory pairs, an oven timing number line, fair sharing among friends, a number-line delivery route and a duel against a fox rival, with Japanese-style music and a black-belt celebration and diploma.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Shantell+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/abeezee-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/shantell-sans-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fuentes incluidas en el juego (SIL Open Font License 1.1, ver fonts/): no se carga nada de Google */
+@font-face{font-family:ABeeZee;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/abeezee-400.woff2) format('woff2')}
+@font-face{font-family:"Shantell Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/shantell-sans-700.woff2) format('woff2')}
+@font-face{font-family:"Shantell Sans";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/shantell-sans-800.woff2) format('woff2')}
 :root{color-scheme:dark;--tomato:#c8321f;--tomato-d:#8f1f12;--cheese:#ffc93c;--paper:#fffaf2;--ink:#2a1608;--muted:#7d604c;--line:#e8d9c4;--f:ABeeZee,Verdana,serif;--h:"Shantell Sans",Verdana,serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -155,6 +159,7 @@ details.set summary small.alt{display:inline;margin-left:6px;font-family:var(--f
 .whob>svg{width:72px;height:72px}.whob b{font:800 18px/1.1 var(--h)}.whob .bl{display:flex;align-items:center;gap:4px}.whob .bl svg{width:30px;height:16px}.whob small{font-size:13px;color:var(--muted)}
 .np{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}.npav{width:120px;height:120px;flex:none;border-radius:50%;background:#f3e4cf;display:grid;place-items:center}.npav svg{width:108px;height:108px}
 .npf{flex:1 1 240px}.lbl{display:block;font:700 15px var(--h);margin:10px 0 6px}
+#tpw input{width:100%;min-height:48px;font:18px var(--f);padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);margin:6px 0;-webkit-user-select:text;user-select:text}#tpw .mini{margin-top:10px}
 #pname{width:100%;min-height:48px;font:18px var(--f);padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
 #pname.no{border-color:#e0533f;animation:shake .4s}
 .sw{display:flex;flex-wrap:wrap;gap:8px}.swb{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);padding:0;background:#f3e4cf;display:grid;place-items:center}
@@ -445,6 +450,19 @@ h1.logo{margin:0}h1.logo img{display:block;width:min(230px,70%);height:auto;marg
     <div class="ivbar"><button class="mini" id="ivSound" data-k="unmute"></button><button class="mini" id="ivSkip" data-k="skip"></button></div>
   </div>
 
+  <div class="ov" id="tpw" hidden>
+    <div class="panel">
+      <h1 data-k="pinH"></h1>
+      <p class="note" id="tpwNote"></p>
+      <input id="tpwA" type="password" autocomplete="off" aria-label="Contraseña / Password">
+      <input id="tpwB" type="password" autocomplete="off" aria-label="Repetir / Repeat" hidden>
+      <p class="pinmsg" id="tpwMsg"></p>
+      <button class="play" id="tpwGo" data-k="tpwGo"></button>
+      <button class="play sec" id="tpwCancel" data-k="cancel"></button>
+      <button class="mini" id="tpwForgot" data-k="tpwForgot"></button>
+    </div>
+  </div>
+
   <div class="ov" id="teach" hidden>
     <div class="panel wide">
       <h1 data-k="teachH"></h1>
@@ -536,8 +554,10 @@ function loadAll(src){
   else if(src&&'done' in src){const q=Object.assign(PDEF(),{name:'Samurái 1'});for(const k of['done','sel','coins','ings','decor','best'])if(src[k]!==undefined)q[k]=src[k];for(const k of['lang','sound','voice','teacher'])if(src[k]!==undefined)S[k]=src[k];S.profiles=[q];S.cur=q.id}
   S.profiles=(S.profiles||[]).map(q=>Object.assign(PDEF(),q,{face:q.face===undefined?((q.skin||0)*2+(q.hair||0))%8:q.face}));P=S.profiles.find(q=>q.id===S.cur)||null;
 }
-try{const raw=localStorage.getItem('samuraiPizza1');loadAll(raw?JSON.parse(raw):JSON.parse(localStorage.getItem('ninjaPizzero2')||'null'))}catch(e){}
-function save(){try{localStorage.setItem('samuraiPizza1',JSON.stringify(S))}catch(e){}}
+/* Guardado: clave principal + copia de la versión anterior (samuraiPizza1_bak). Si la principal está dañada, se recupera la copia. */
+function readSave(k){try{const raw=localStorage.getItem(k);if(!raw)return null;const o=JSON.parse(raw);return o&&typeof o==='object'?o:null}catch(e){return null}}
+{const main=readSave('samuraiPizza1'),bak=readSave('samuraiPizza1_bak'),old=readSave('ninjaPizzero2');try{loadAll(main&&main.profiles?main:bak&&bak.profiles?bak:main||old)}catch(e){try{loadAll(bak)}catch(e2){}}}
+function save(){try{S.v=2;S.ts=Date.now();const js=JSON.stringify(S),prev=localStorage.getItem('samuraiPizza1');if(prev&&prev!==js&&prev.length>20)localStorage.setItem('samuraiPizza1_bak',prev);localStorage.setItem('samuraiPizza1',js)}catch(e){}}
 
 /* ================= datos ================= */
 const BELTS=[
@@ -565,7 +585,9 @@ const CUST=[
  {id:'bear',es:'Oso Bruno',en:'Bruno the Bear',c:'#a0714a',k:'#5e3b1f'},
  {id:'frog',es:'Rana Lila',en:'Lila the Frog',c:'#72c04e',k:'#3d7f28'},
  {id:'racc',es:'Mapache Rocco',en:'Rocco the Raccoon',c:'#a7adb5',k:'#4a4f57'},
- {id:'owl',es:'Lechuza Lola',en:'Lola the Owl',c:'#c08b5a',k:'#6f4723'}];
+ {id:'owl',es:'Lechuza Lola',en:'Lola the Owl',c:'#c08b5a',k:'#6f4723'},
+ {id:'panda',es:'Panda Pao',en:'Pao the Panda',c:'#f4f1ea',k:'#2a2a2a'},
+ {id:'monkey',es:'Mono Kiko',en:'Kiko the Monkey',c:'#ddd5c8',k:'#c8321f'}];
 const PHASES=['toss','chef','ninja','deliv','boss'];
 
 /* ================= textos ================= */
@@ -689,7 +711,7 @@ share_eq_w:v=>'A cada uno le toca '+v.f+'. ¿Qué otra fracción es igual?',frie
 tip_shareInv:'Cuenta cuántos trozos salen en total: cada amigo se lleva uno.',tip_shareEq:'Busca la fracción con la misma cantidad de pizza, aunque tenga otros números.',
 stripeShift:v=>'Entrenamiento · raya '+v.a+' de 2',stripeEarned:v=>'¡Ganaste la raya '+v.a+' de 2 del cinturón '+v.b+'!',stripeNext:'Con 2 rayas podrás hacer el examen del cinturón.',stripeL:v=>'Raya '+v.a+'/2',
 techTag:v=>'Técnica en juego: '+v.t,pinH:'Contraseña del sensei',pinSub:'Solo para maestros. Escribe la contraseña de 4 números.',pinBad:'Contraseña incorrecta',pinDel:'Borrar',
-cr_lorenzo:'Autor del dibujo original de Samurai Pizza',cr_nb:'Arte e ilustraciones',
+cr_lorenzo:'Autor del dibujo original de Samurai Pizza',cr_nb:'Arte e ilustraciones',cr_font:'Fuentes',cr_lic:'Licencia del juego (música y fuentes, con las suyas)',
 beltsH:'Cinturones y grados',diplomaH:'Diploma',seeDiploma:'Ver mi diploma',dipLocked:'Consigue el cinturón negro para ganar tu diploma.',count:v=>v.a+' de '+v.b,
 bookSub:v=>v.s+' pergaminos · '+v.m+' medallas · '+v.k+' katanas',
 finTitle:'¡Gran Maestro Pizzero!',finSub:v=>'¡'+v.n+', has conseguido el cinturón negro!',finUnlock:'Desbloqueado: grados Dan (sumar y restar fracciones), katana dorada y diploma.',cont:'Continuar',
@@ -705,7 +727,7 @@ share_eq_w:v=>'Each friend gets '+v.f+'. Which other fraction is equal?',friends
 tip_shareInv:'Count how many slices there are in all: each friend takes one.',tip_shareEq:'Find the fraction with the same amount of pizza, even with other numbers.',
 stripeShift:v=>'Training · stripe '+v.a+' of 2',stripeEarned:v=>'You earned stripe '+v.a+' of 2 on the '+v.b+' belt!',stripeNext:'With 2 stripes you can take the belt test.',stripeL:v=>'Stripe '+v.a+'/2',
 techTag:v=>'Technique in play: '+v.t,pinH:"Sensei's password",pinSub:'Teachers only. Type the 4-digit password.',pinBad:'Wrong password',pinDel:'Delete',
-cr_lorenzo:'Creator of the original Samurai Pizza drawing',cr_nb:'Art and illustrations',
+cr_lorenzo:'Creator of the original Samurai Pizza drawing',cr_nb:'Art and illustrations',cr_font:'Fonts',cr_lic:'Game license (music and fonts keep their own)',
 beltsH:'Belts and grades',diplomaH:'Diploma',seeDiploma:'See my diploma',dipLocked:'Earn the black belt to get your diploma.',count:v=>v.a+' of '+v.b,
 bookSub:v=>v.s+' scrolls · '+v.m+' medals · '+v.k+' katanas',
 finTitle:'Grand Pizza Master!',finSub:v=>v.n+', you earned the black belt!',finUnlock:'Unlocked: Dan grades (adding and subtracting fractions), golden katana and diploma.',cont:'Continue',
@@ -749,7 +771,7 @@ const angD=(a,b)=>{const d=Math.abs(a-b)%Math.PI;return Math.min(d,Math.PI-d)};
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 
 /* ================= arte ================= */
-const IMGN=['dec_neko','dec_taiko','dec_armor','dec_statue','dec_lanterns','finale_dan','bento_tray','sauce_bottle','sauce_zig','bowl_pep','bowl_mush','bowl_olive','bowl_pine','phone_idle','phone_ring','pan_top','capi_slice','table_top','plate_top','zabuton','peel','oven_front','stamp_ok','stamp_no','tip_jar','post_whole','box_closed','box_open','box_stack','deliv_shop','deliv_truck_body','deliv_wheel','deliv_bg','dec_lights','dec_plants','dec_table','dec_neon','coin','life_full','life_empty','rival_leaf','card_back','dough_top','board_top','cu_cat','cu_bear','cu_frog','cu_racc','cu_owl','cf_cat_n','cf_cat_h','cf_cat_a','cf_bear_n','cf_bear_h','cf_bear_a','cf_frog_n','cf_frog_h','cf_frog_a','cf_racc_n','cf_racc_h','cf_racc_a','cf_owl_n','cf_owl_h','cf_owl_a','shu_pepper','shu_onion','shu_tomato','shu_corn','shu_arugula','shu_sausage','house0','house1','house2','house3','house4','house5','belt8','belt9','belt10','ic_book','finale_bg','body_counter','body_counter_sk','body_counter_bl','body_front','body_front_sk','body_front_bl','body_oven','body_oven_sk','body_oven_bl','arena','entrance','dojo','venue0','venue1','venue2','venue3','tex0','tex1','tex2','tex3','fox_cross','fox_throw','fox_dizzy','fox_bow','fox_laugh','capy_pizza','capy_cheer','capy_hint','capy_bow','fox_cutter',
+const IMGN=['cu_panda','cf_panda_n','cf_panda_h','cf_panda_a','cu_monkey','cf_monkey_n','cf_monkey_h','cf_monkey_a','bowl_basil','bowl_pepper','bowl_onion','bowl_tomato','bowl_corn','bowl_arugula','bowl_sausage','bowl_ham','dec_nobori_b','dec_nobori_r','dec_neko','dec_taiko','dec_armor','dec_statue','dec_lanterns','finale_dan','bento_tray','sauce_bottle','sauce_zig','bowl_pep','bowl_mush','bowl_olive','bowl_pine','phone_idle','phone_ring','pan_top','capi_slice','table_top','plate_top','zabuton','peel','oven_front','stamp_ok','stamp_no','tip_jar','post_whole','box_closed','box_open','box_stack','deliv_shop','deliv_truck_body','deliv_wheel','deliv_bg','dec_lights','dec_plants','dec_table','dec_neon','coin','life_full','life_empty','rival_leaf','card_back','dough_top','board_top','cu_cat','cu_bear','cu_frog','cu_racc','cu_owl','cf_cat_n','cf_cat_h','cf_cat_a','cf_bear_n','cf_bear_h','cf_bear_a','cf_frog_n','cf_frog_h','cf_frog_a','cf_racc_n','cf_racc_h','cf_racc_a','cf_owl_n','cf_owl_h','cf_owl_a','shu_pepper','shu_onion','shu_tomato','shu_corn','shu_arugula','shu_sausage','house0','house1','house2','house3','house4','house5','belt8','belt9','belt10','ic_book','finale_bg','body_counter','body_counter_sk','body_counter_bl','body_front','body_front_sk','body_front_bl','body_oven','body_oven_sk','body_oven_bl','arena','entrance','dojo','venue0','venue1','venue2','venue3','tex0','tex1','tex2','tex3','fox_cross','fox_throw','fox_dizzy','fox_bow','fox_laugh','capy_pizza','capy_cheer','capy_hint','capy_bow','fox_cutter',
   'head0','head1','head2','head3','head4','head5','head6','head7','hbf0','hbf1','hbf2','hbf3','hbf4','hbf5','shu_pep','shu_mush','shu_olive','shu_basil','shu_pine','shu_ham','pt_petal','pt_fire','pt_bolt','pt_rainbow','pt_gold','belt7','kid_ok'];
 const IM={};for(const n of IMGN){const im=new Image();im.decoding='async';im.src='img/'+n+'.webp';IM[n]=im}
 const I=n=>{const im=IM[n];return im&&im.complete&&im.naturalWidth?im:null};
@@ -1908,7 +1930,20 @@ $('#bookClose').addEventListener('click',toHub);
 /* ================= panel del sensei (maestro) ================= */
 const CONCEPTS=['parts','ident','whole','equiv','compare','line','ops','set','meas'];
 let delArm={};
+function backupFile(){const data=JSON.parse(JSON.stringify(S));delete data.tpw;const blob=new Blob([JSON.stringify({app:'samurai-pizza',v:2,date:dstr(new Date()),data},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='samurai-pizza-'+dstr(new Date())+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+/* Juntar copias: cada alumno se busca por su id; si ya existe, se queda la versión con más progreso */
+function mergeBackup(o){if(!o||o.app!=='samurai-pizza'||!o.data||!Array.isArray(o.data.profiles))return -1;let n=0;
+  for(const q0 of o.data.profiles){if(!q0||!q0.id)continue;const q=Object.assign(PDEF(),q0),i=S.profiles.findIndex(x=>x.id===q.id),score=x=>(x.done||0)*100000+(x.stripe||0)*10000+(x.coins||0);
+    if(i<0){S.profiles.push(q);n++}else if(score(q)>score(S.profiles[i])){S.profiles[i]=q;n++}}
+  if(!P&&S.profiles.length){S.cur=S.profiles[0].id}P=S.profiles.find(q=>q.id===S.cur)||P;save();return n}
 function showTeach(){hideOv();$('#teach').hidden=false;const box=$('#teachBody');box.textContent='';
+  {const bx=document.createElement('div');bx.className='bkp';const h=document.createElement('h2');setBi(h,'bkH');const p=document.createElement('p');p.className='note';setBi(p,'bkNote');
+   const b1=document.createElement('button');b1.className='play';b1.id='bkSave';setBi(b1,'bkSave');b1.onclick=backupFile;
+   const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.id='bkFile';inp.hidden=true;
+   const b2=document.createElement('button');b2.className='play sec';b2.id='bkLoad';setBi(b2,'bkLoad');b2.onclick=()=>inp.click();const msg=document.createElement('p');msg.className='note';msg.id='bkMsg';
+   inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let n=-1;try{n=mergeBackup(JSON.parse(r.result))}catch(e){}msg.textContent=n<0?trJ('bkBad'):trJ('bkOk',{n});if(n>0)setTimeout(showTeach,1200)};r.readAsText(f)};
+   bx.append(h,p,b1,b2,inp,msg);box.append(bx)}
   if(!S.profiles.length){const p=document.createElement('p');setBi(p,'noStudents');box.append(p);return}
   const wrap=document.createElement('div');wrap.className='tw';const tb=document.createElement('table');tb.className='stack';const th=document.createElement('thead'),hr=document.createElement('tr');
   ['student','beltCol','streak','medals',...CONCEPTS.map(c=>'c_'+c)].forEach(k=>{const h=document.createElement('th');h.textContent=prim(k);hr.append(h)});th.append(hr);tb.append(th);const bd=document.createElement('tbody');
@@ -1931,7 +1966,21 @@ $('#teachClose').addEventListener('click',()=>{if(P)toHub();else showTitle()});
 
 /* ================= contraseña del maestro ================= */
 let PIN_OK=false,PINcb=null,PINv='';
-function needPin(cb){if(PIN_OK)return cb();PINcb=cb;PINv='';$('#pinMsg').textContent='';renderPin();$('#pin').hidden=false;setTimeout(()=>{const k=$('#pinKeys button');k&&k.focus({preventScroll:true})},30)}
+/* Cada maestro crea su contraseña la primera vez; se guarda solo un resumen (hash con sal), nunca la contraseña.
+   No es seguridad fuerte: basta para que no entren alumnos de 8-9 años. Si se olvida, se cambia resolviendo una multiplicación difícil. */
+function pwHash(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+let TPW={mode:'login',ch:null};
+function needPin(cb){if(PIN_OK)return cb();PINcb=cb;tpwShow(S.tpw&&S.tpw.h?'login':'set')}
+function tpwShow(mode){TPW.mode=mode;const a=$('#tpwA'),b=$('#tpwB');a.value='';b.value='';$('#tpwMsg').textContent='';
+  if(mode==='forgot'){const x=ri(213,489),y=ri(23,49);TPW.ch=x*y;setBiF($('#tpwNote'),l=>tr(l,'tpwChal',{q:x+' × '+y}));a.type='text';a.inputMode='numeric';b.hidden=true}
+  else{a.type='password';a.inputMode='text';b.hidden=mode!=='set';setBi($('#tpwNote'),mode==='set'?'tpwSet':'tpwLogin')}
+  $('#tpwForgot').hidden=mode!=='login';$('#tpw').hidden=false;setTimeout(()=>a.focus({preventScroll:true}),30)}
+function tpwOk(){const a=$('#tpwA').value,b=$('#tpwB').value,m=TPW.mode,bad=k=>{$('#tpwMsg').textContent=trJ(k);SFX.bad()};
+  if(m==='forgot'){if(parseInt(a,10)===TPW.ch){SFX.good();tpwShow('set')}else bad('tpwChalBad');return}
+  if(m==='set'){if(a.length<4)return bad('tpwShort');if(a!==b)return bad('tpwDiff');const sd=Math.floor(rand()*1e9);S.tpw={s:sd,h:pwHash(a,sd)};save()}
+  else if(!S.tpw||pwHash(a,S.tpw.s)!==S.tpw.h)return bad('pinBad');
+  PIN_OK=true;SFX.good();$('#tpw').hidden=true;const f=PINcb;PINcb=null;f&&f()}
 function renderPin(){$('#pinDots').innerHTML=[0,1,2,3].map(i=>'<i class="'+(i<PINv.length?'on':'')+'"></i>').join('')}
 function pinKey(k){if($('#pin').hidden)return;if(k==='x'){$('#pin').hidden=true;PINcb=null;return}if(k==='<'){PINv=PINv.slice(0,-1);renderPin();return}if(PINv.length>=4)return;PINv+=k;renderPin();SFX.flip();
   if(PINv.length===4){if(PINv==='6565'){PIN_OK=true;setTimeout(()=>{$('#pin').hidden=true;const f=PINcb;PINcb=null;f&&f()},180)}else{const d=$('#pinDots');d.classList.remove('no');void d.offsetWidth;d.classList.add('no');$('#pinMsg').textContent=trJ('pinBad');SFX.bad();setTimeout(()=>{PINv='';renderPin()},450)}}}
@@ -2322,13 +2371,21 @@ const DECO2={
 function drawDecor2(c,w,h,s,t,has){
   const spr=(id,x,y,hh)=>{const im=I('dec_'+id);if(!im)return false;const ww=hh*im.naturalWidth/im.naturalHeight;c.drawImage(im,x-ww/2,y-hh,ww,hh);return true};
   /* Todo delante del local, en la franja que se ve aunque el panel tape la derecha */
-  if(has('nobori'))for(const x of[-w*.47,w*.40])DECO2.nobori(c,x,0,1.05*s,t);
+  if(has('nobori'))for(const[x,k]of[[-w*.47,'b'],[w*.40,'r']])if(!spr('nobori_'+k,x+12*s,0,150*s))DECO2.nobori(c,x,0,1.05*s,t);
   if(has('lanterns'))for(const x of[-w*.34,w*.12])if(!spr('lanterns',x,-h*.36,72*s))DECO2.lantern(c,x,-h*.36,1.05*s,t);
   if(has('statue')&&!spr('statue',-w*.385,0,100*s))DECO2.statue(c,-w*.385,0,1.2*s,t);
   if(has('neko')&&!spr('neko',-w*.29,0,64*s))DECO2.neko(c,-w*.29,0,1.05*s,t);
   if(has('taiko')&&!spr('taiko',w*.22,0,66*s))DECO2.taiko(c,w*.22,0,1.05*s,t);
   if(has('armor')&&!spr('armor',w*.31,0,108*s))DECO2.armor(c,w*.31,0,1.25*s,t);
 }
+Object.assign(T.es,{tpwSet:'Primera vez: crea tu contraseña de maestro (mínimo 4 letras o números) y escríbela dos veces. Que no la vean los alumnos.',tpwLogin:'Escribe tu contraseña de maestro.',tpwGo:'Entrar',tpwForgot:'He olvidado la contraseña',
+  tpwChal:v=>'Para crear una contraseña nueva, resuelve: '+v.q+' = ?',tpwChalBad:'Resultado incorrecto',tpwShort:'Tiene que tener al menos 4 caracteres',tpwDiff:'Las dos contraseñas no coinciden',
+  bkH:'Copias del progreso',bkNote:'Descarga una copia de todos los alumnos de este Chromebook, o carga copias de otros Chromebooks para juntar a toda la clase. Si un alumno ya está, se queda la versión con más progreso.',
+  bkSave:'Descargar copia',bkLoad:'Cargar una copia',bkOk:v=>'Copia cargada: '+v.n+' alumnos nuevos o actualizados.',bkBad:'Ese archivo no es una copia de Samurai Pizza.'});
+Object.assign(T.en,{tpwSet:'First time: create your teacher password (at least 4 letters or numbers) and type it twice. Keep it away from students.',tpwLogin:'Type your teacher password.',tpwGo:'Enter',tpwForgot:'I forgot the password',
+  tpwChal:v=>'To create a new password, solve: '+v.q+' = ?',tpwChalBad:'Wrong answer',tpwShort:'It must have at least 4 characters',tpwDiff:'The two passwords do not match',
+  bkH:'Progress backups',bkNote:'Download a backup of every student on this Chromebook, or load backups from other Chromebooks to gather the whole class. If a student is already here, the version with more progress is kept.',
+  bkSave:'Download backup',bkLoad:'Load a backup',bkOk:v=>'Backup loaded: '+v.n+' new or updated students.',bkBad:'That file is not a Samurai Pizza backup.'});
 const DPAL=['#ffe08a','#bfe3ff','#ffc4d6','#c8f0c0','#e2d0ff','#ffd3a8'];
 function phaseStars(mist){return mist<=1?3:mist<=3?2:1}
 function plainPizza(r){return renderFull(r,{plain:true})}
@@ -2659,7 +2716,7 @@ try{if(window.speechSynthesis){speechSynthesis.onvoiceschanged=loadVoices;loadVo
 /* ================= pantalla de inicio y créditos ================= */
 function showTitle(){if(RUN){RUN=null;PH=null}hideTicket();hush();$('#tray').hidden=true;$('#chefBar').hidden=true;$('#ovenBar').hidden=true;$('#tip').hidden=true;pizzas.length=0;wedges.length=0;floats.length=0;
   hideOv();$('#title').hidden=false;$('#tLoad').disabled=!S.profiles.length;hud();$('#tNew').focus({preventScroll:true})}
-const CREDITS=[['cr_idea','Xavi'],['cr_code','Claude Code'],['cr_nb','Nano Banana 3']];
+const CREDITS=[['cr_idea','Xavi'],['cr_code','Claude Code'],['cr_nb','Nano Banana 3'],['cr_font','ABeeZee (Anja Meiners) · Shantell Sans (Shantell Martin, Arrow Type) · SIL OFL 1.1'],['cr_lic','CC BY-NC-SA 4.0']];
 function showCredits(){hideOv();$('#credits').hidden=false;const box=$('#crList');box.textContent='';
   for(const[k,n,why,img]of CREDITS){const d=document.createElement('div');d.className='crr';const r=document.createElement('span');setBi(r,k);const b=document.createElement('b');b.textContent=n;d.append(r,b);
     if(why){const w=document.createElement('p');w.className='crwhy';setBi(w,why);d.append(w)}
@@ -2912,7 +2969,7 @@ function renderHub(){
   ks.textContent=trJ('kataSub',{s:st,done:kataToday()});kd.append(ka,ks);
 }
 function decorIcon(id){
-  const c=document.createElement('canvas');c.width=c.height=80;const x=c.getContext('2d');if(DECO2[id]){const im=I('dec_'+id);if(im){const k=Math.min(76/im.naturalWidth,76/im.naturalHeight);x.drawImage(im,40-im.naturalWidth*k/2,78-im.naturalHeight*k,im.naturalWidth*k,im.naturalHeight*k);try{return c.toDataURL()}catch(e){}}const c2=document.createElement('canvas');c2.width=c2.height=80;DECO2[id](c2.getContext('2d'),40,76,1,0,true);return c2.toDataURL()}
+  const c=document.createElement('canvas');c.width=c.height=80;const x=c.getContext('2d');if(DECO2[id]){const im=I('dec_'+id)||I('dec_'+id+'_r');if(im){const k=Math.min(76/im.naturalWidth,76/im.naturalHeight);x.drawImage(im,40-im.naturalWidth*k/2,78-im.naturalHeight*k,im.naturalWidth*k,im.naturalHeight*k);try{return c.toDataURL()}catch(e){}}const c2=document.createElement('canvas');c2.width=c2.height=80;DECO2[id](c2.getContext('2d'),40,76,1,0,true);return c2.toDataURL()}
   if(id==='lights'){x.strokeStyle='#3a2a20';x.lineWidth=3;x.beginPath();x.moveTo(4,20);x.quadraticCurveTo(40,50,76,20);x.stroke();
     ['#ff5a4a','#ffd23a','#5ad1ff','#ff8ad8','#8cf07a'].forEach((col,i)=>{const u=(i+.5)/5;x.fillStyle=col;circ(x,4+u*72,26+60*u*(1-u),8);x.fill()})}
   if(id==='plants'){x.fillStyle='#b4532e';x.beginPath();x.moveTo(22,46);x.lineTo(58,46);x.lineTo(52,76);x.lineTo(28,76);x.closePath();x.fill();
@@ -2977,7 +3034,9 @@ let CFG=null;
 $('#cfgBtn').addEventListener('click',()=>{if(CFG)return closeCfg();const lang=$('#hub .seg.lang'),vb=$('#voiceBox');CFG={lang,vb,lp:lang.parentNode,ln:lang.nextSibling,vp:vb.parentNode,vn:vb.nextSibling,paused:!!(RUN&&!RUN.paused&&PH)};
   if(CFG.paused){RUN.paused=true;hush()}$('#cfgLang').append(lang);$('#cfgVoice').append(vb);$('#cfgOv').hidden=false;$('#cfgClose').focus({preventScroll:true})});
 function closeCfg(){if(!CFG)return;CFG.lp.insertBefore(CFG.lang,CFG.ln);CFG.vp.insertBefore(CFG.vb,CFG.vn);$('#cfgOv').hidden=true;if(CFG.paused&&RUN){RUN.paused=false;last=0}CFG=null}
-$('#cfgClose').addEventListener('click',closeCfg);;
+$('#cfgClose').addEventListener('click',closeCfg);
+$('#tpwGo').addEventListener('click',tpwOk);$('#tpwCancel').addEventListener('click',()=>{$('#tpw').hidden=true;PINcb=null});$('#tpwForgot').addEventListener('click',()=>tpwShow('forgot'));
+for(const id of['tpwA','tpwB'])$('#'+id).addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')tpwOk();if(e.key==='Escape'){$('#tpw').hidden=true;PINcb=null}});;
 $('#resumeBtn').addEventListener('click',resume);
 $('#exitBtn').addEventListener('click',toHub);
 $('#undoBtn').addEventListener('click',()=>{if(PH&&PH.undo)PH.undo()});

@@ -65,9 +65,9 @@ Los del 1 al 20 se perdieron del historial. Todos los de esta lista ya están he
 | 59 | `kat_ice`, `kat_shadow`, `kat_jade` | Katanas nuevas |
 | 60 | `finale_dan` | Fondo de la celebración de los Dan (sin magenta) |
 | 61 | `finale.mp4` | Vídeo del gran final (Veo en Gemini) |
-| 62 | `bowl_basil/pepper/onion/tomato` | Cuencos de ingredientes (pendiente) |
-| 63 | `bowl_corn/arugula/sausage/ham` | Cuencos de ingredientes (pendiente) |
-| 64 | `dec_nobori` | Banderines nobori (pendiente) |
-| 65 | `cu_panda`, `cf_panda_n/h/a` | Cliente nuevo: panda (pendiente) |
-| 66 | `cu_monkey`, `cf_monkey_n/h/a` | Cliente nuevo: mono (pendiente) |
+| 62 | `bowl_basil/pepper/onion/tomato` | Cuencos de ingredientes |
+| 63 | `bowl_corn/arugula/sausage/ham` | Cuencos de ingredientes |
+| 64 | `dec_nobori` | Banderines nobori |
+| 65 | `cu_panda`, `cf_panda_n/h/a` | Cliente nuevo: panda |
+| 66 | `cu_monkey`, `cf_monkey_n/h/a` | Cliente nuevo: mono |
 
