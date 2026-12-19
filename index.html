@@ -558,8 +558,8 @@ teacher:'Modo maestro: todos los cinturones abiertos',reset:'Borrar todo el prog
 std:'Tercer grado · partes iguales, fracciones como números en la recta numérica, equivalencias y comparación (3.NF.1, 3.NF.2, 3.NF.3).',
 ph_toss:'Masas al vuelo',ph_chef:'Corte del chef',ph_ninja:'Katana de pizzas',ph_deliv:'Reparto',
 how_toss:'Elige abajo el ingrediente que pide el cliente. Toca una masa para lanzarle un shuriken: cada shuriken llena una parte. Busca masas con las partes correctas.',
-how_chef:'Desliza a través del centro de la pizza para cortarla. Haz las partes iguales que pide el cliente y pulsa Servir.',
-how_ninja:'Desliza para cortar solo las pizzas que pide el pedido. Si cortas una equivocada, pierdes una vida. ¡No cortes las quemadas!',
+how_chef:'Toca el borde de la pizza donde quieras cortar (o desliza a través del centro). Haz las partes iguales que pide el cliente y pulsa Servir.',
+how_ninja:'Toca o desliza para cortar solo las pizzas que pide el pedido. Si cortas una equivocada, pierdes una vida. ¡No cortes las quemadas!',
 how_deliv:'La camioneta sale con varias cajas. Cada caja lleva la dirección del cliente como una fracción del camino, que es una recta numérica. Toca la casa correcta para cada caja. ¡Date prisa para ganar propina!',
 how_duel:'Cada jugador corta en su mitad de la pantalla. Gana quien tenga más puntos después de 6 pedidos. Cortar una equivocada resta puntos.',
 phaseOf:v=>'Fase '+v.a+' de '+v.b,prevStars:v=>'Fase anterior: ',ready:'¡Listo!',
@@ -567,7 +567,7 @@ score:'Puntos',ammo:'Shuriken',parts:v=>'Partes: '+v.n,undo:'Deshacer',serve:'Se
 order:v=>'Pedido '+v.a+' de '+v.b,
 toss_p:'Quiero',toss_w:v=>v.f+' con '+v.i,wrongIng:v=>'¡Pedí '+v.i+'!',wrongDough:v=>'Esta masa está en '+v.p,noAmmo:'¡Sin shuriken!',
 chef_parts:v=>'Córtala en '+v.k+' partes iguales',chef_unit:'Cada porción debe ser',
-chefCount:v=>'Pedí '+v.k+' partes y hay '+v.p,chefUneq:'¡Las partes no son iguales!',chefCenter:'Corta pasando por el centro',chefMax:'Ya hay muchos cortes',
+chefCount:v=>'Pedí '+v.k+' partes y hay '+v.p,chefUneq:'¡Las partes no son iguales!',chefCenter:'Corta pasando por el centro',chefEdge:'Toca más cerca del borde',chefMax:'Ya hay muchos cortes',
 p_match:'Corta las pizzas que muestran',p_equiv:'Corta las pizzas iguales a',p_whole:'Corta las pizzas enteras',p_greater:'Corta las pizzas mayores que',
 burnt:'¡Quemada! −10',thatIs:'Eso es',escaped:'Se escapó',golden:'¡Cámara lenta!',combo:v=>'¡Combo x'+v.n+'!',
 deliv_p:'Mi casa está en',deliv_w:v=>v.f+' del camino',delivOk:'¡Entregado!',delivNo:v=>'Era en '+v.f,youAt:v=>'Paraste en '+v.f,
@@ -614,8 +614,8 @@ teacher:'Teacher mode: all belts unlocked',reset:'Erase all progress',resetSure:
 std:'Grade 3 · equal parts, fractions on the number line, equivalence and comparing (3.NF.1, 3.NF.2, 3.NF.3).',
 ph_toss:'Flying dough',ph_chef:"Chef's cut",ph_ninja:'Pizza katana',ph_deliv:'Delivery',
 how_toss:'Pick the topping the customer wants below. Tap a dough to throw a shuriken: each shuriken fills one part. Look for doughs with the right parts.',
-how_chef:'Swipe through the middle of the pizza to cut it. Make the equal parts the customer asks for and press Serve.',
-how_ninja:'Swipe to slice only the pizzas the order asks for. Slice a wrong one and you lose a life. Don’t slice the burnt ones!',
+how_chef:'Tap the edge of the pizza where you want to cut (or swipe through the middle). Make the equal parts the customer asks for and press Serve.',
+how_ninja:'Tap or swipe to slice only the pizzas the order asks for. Slice a wrong one and you lose a life. Don’t slice the burnt ones!',
 how_deliv:'The truck leaves with several boxes. Each box has the customer’s address as a fraction of the road, which is a number line. Tap the right house for each box. Hurry to earn a tip!',
 how_duel:'Each player slices on their own half of the screen. Most points after 6 orders wins. Slicing a wrong one takes points away.',
 phaseOf:v=>'Stage '+v.a+' of '+v.b,prevStars:v=>'Last stage: ',ready:"I'm ready!",
@@ -623,7 +623,7 @@ score:'Points',ammo:'Shuriken',parts:v=>'Parts: '+v.n,undo:'Undo',serve:'Serve',
 order:v=>'Order '+v.a+' of '+v.b,
 toss_p:'I want',toss_w:v=>v.f+' with '+v.i,wrongIng:v=>'I asked for '+v.i+'!',wrongDough:v=>'This dough is in '+v.p,noAmmo:'Out of shuriken!',
 chef_parts:v=>'Cut it into '+v.k+' equal parts',chef_unit:'Each slice must be',
-chefCount:v=>'I asked for '+v.k+' parts, there are '+v.p,chefUneq:'The parts are not equal!',chefCenter:'Cut through the middle',chefMax:'That’s a lot of cuts',
+chefCount:v=>'I asked for '+v.k+' parts, there are '+v.p,chefUneq:'The parts are not equal!',chefCenter:'Cut through the middle',chefEdge:'Tap closer to the edge',chefMax:'That’s a lot of cuts',
 p_match:'Slice the pizzas showing',p_equiv:'Slice the pizzas equal to',p_whole:'Slice the whole pizzas',p_greater:'Slice the pizzas greater than',
 burnt:'Burnt! −10',thatIs:"That's",escaped:'Got away',golden:'Slow motion!',combo:v=>'Combo x'+v.n+'!',
 deliv_p:'My house is at',deliv_w:v=>v.f+' of the way',delivOk:'Delivered!',delivNo:v=>'It was at '+v.f,youAt:v=>'You stopped at '+v.f,
@@ -1351,7 +1351,7 @@ const Chef={
   start(){this.n=nRounds();this.i=0;this.mist=0;this.okN=0;this.k=0;$('#chefBar').hidden=false;this.next()},
   next(){
     const B=BELTS[RUN.belt],opts=B.chef.filter(k=>k!==this.k);this.k=pick(opts.length?opts:B.chef);this.unit=B.unit&&rand()<.5;this.fails=0;this.help=false;
-    this.cuts=[];this.fail=null;this.rot0=rnd(0,Math.PI);this.state='cut';this.anim=0;this.cust=newCust();this.strokes=new Map();this.orderMist=0;
+    this.hov=null;this.cuts=[];this.fail=null;this.rot0=rnd(0,Math.PI);this.state='cut';this.anim=0;this.cust=newCust();this.strokes=new Map();this.orderMist=0;
     this.full=renderFull(200,{scatter:true,ing:pick(P.ings)});
     const k=this.k,f={n:1,d:k};
     if(this.unit)ticket({cust:this.cust,no:{a:this.i+1,b:this.n},prompt:l=>tr(l,'chef_unit'),f,words:l=>fw(f,l),say:l=>tr(l,'chef_unit')+' '+fw(f,l)});
@@ -1362,16 +1362,24 @@ const Chef={
   guideAngles(){const a=[];for(let i=0;i<this.k/2;i++)a.push((this.rot0+i*TAU/this.k)%Math.PI);return a},
   snap(a){
     if(this.help){for(const g of this.guideAngles())if(angD(a,g)<14*DEG)return g;return a}
-    if(this.cuts.length){const f=this.cuts[0];for(const m of[2,3,4])for(let j=1;j<m;j++){const g=(f+j*Math.PI/m)%Math.PI;if(angD(a,g)<6*DEG)return g}}
+    if(this.cuts.length){const f=this.cuts[0];for(const m of[2,3,4])for(let j=1;j<m;j++){const g=(f+j*Math.PI/m)%Math.PI;if(angD(a,g)<10*DEG)return g}}
     return a;
   },
   down(p,id){if(this.state==='cut')this.strokes.set(id,p)},
+  /* Ángulo de un toque: el corte pasa por el centro, así que basta con un punto de la pizza (fácil con trackpad) */
+  tapAng(p){const G=this.geo(),d=Math.hypot(p.x-G.x,p.y-G.y);if(d<G.r*.22||d>G.r*1.3)return null;return this.snap(((Math.atan2(p.y-G.y,p.x-G.x)%Math.PI)+Math.PI)%Math.PI)},
+  hover(p){this.hov=p},
+  move(a,b){this.hov=b},
   up(p,id){
     const s=this.strokes.get(id);this.strokes.delete(id);if(!s||this.state!=='cut')return;const G=this.geo();
-    const dx=p.x-s.x,dy=p.y-s.y,len=Math.hypot(dx,dy);if(len<G.r*.9)return;
-    const dist=Math.abs((G.x-s.x)*dy-(G.y-s.y)*dx)/len;
-    if(dist>G.r*.35||segDist(G.x,G.y,s.x,s.y,p.x,p.y)>G.r*.4){addFloat(G.x,G.y-G.r-20,[{t:trJ('chefCenter'),s:20,c:'#ffd9d2'}],1.4);return}
-    let a=((Math.atan2(dy,dx)%Math.PI)+Math.PI)%Math.PI;a=this.snap(a);
+    const dx=p.x-s.x,dy=p.y-s.y,len=Math.hypot(dx,dy);let a;
+    if(len<G.r*.25){a=this.tapAng(p);if(a==null){if(Math.hypot(p.x-G.x,p.y-G.y)<G.r*1.3)addFloat(G.x,G.y-G.r-20,[{t:trJ('chefEdge'),s:20,c:'#ffd9d2'}],1.4);return}}
+    else{
+      if(len<G.r*.6)return;
+      const dist=Math.abs((G.x-s.x)*dy-(G.y-s.y)*dx)/len;
+      if(dist>G.r*.45||segDist(G.x,G.y,s.x,s.y,p.x,p.y)>G.r*.5){addFloat(G.x,G.y-G.r-20,[{t:trJ('chefCenter'),s:20,c:'#ffd9d2'}],1.4);return}
+      a=this.snap(((Math.atan2(dy,dx)%Math.PI)+Math.PI)%Math.PI);
+    }
     if(this.cuts.some(c=>angD(c,a)<6*DEG))return;
     if(this.cuts.length>=4){addFloat(G.x,G.y,[{t:trJ('chefMax'),s:20,c:'#ffd9d2'}]);return}
     this.cuts.push(a);SFX.cut();puff(G.x,G.y,['#f5cc52','#fff1b8'],6);hud();
@@ -1406,6 +1414,9 @@ const Chef={
     const line=(a,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(G.x-Math.cos(a)*r*1.02,G.y-Math.sin(a)*r*1.02);ctx.lineTo(G.x+Math.cos(a)*r*1.02,G.y+Math.sin(a)*r*1.02);ctx.stroke()};
     ctx.lineCap='round';
     if(this.state!=='done')for(const a of this.cuts){line(a,'rgba(60,25,5,.9)',Math.max(4,r*.035));line(a,'rgba(255,240,210,.55)',1.5)}
+    if(this.state==='cut'&&this.hov&&this.cuts.length<4){let pa=null;const st=[...this.strokes.values()][0];
+      if(st&&Math.hypot(this.hov.x-st.x,this.hov.y-st.y)>=G.r*.25){const dx=this.hov.x-st.x,dy=this.hov.y-st.y;pa=this.snap(((Math.atan2(dy,dx)%Math.PI)+Math.PI)%Math.PI)}else pa=this.tapAng(this.hov);
+      if(pa!=null&&!this.cuts.some(c=>angD(c,pa)<6*DEG)){ctx.setLineDash([12,10]);line(pa,'rgba(255,255,255,.85)',3);ctx.setLineDash([])}}
     if(this.fail){ctx.globalAlpha=Math.min(1,this.fail.t);ctx.setLineDash([10,8]);for(const a of this.fail.cuts)line(a,'#ff4a3a',5);ctx.setLineDash([]);ctx.globalAlpha=1}
     ctx.textAlign='center';ctx.textBaseline='middle';txt(prim('parts',{n:this.state==='done'?this.k:this.cuts.length*2}),G.x,Math.min(H-trayHc()-14,G.y+r*1.18+22),20,'#fff');
   },
@@ -1459,6 +1470,9 @@ const Ninja={
     const p=Object.assign({},it,{r,x:x0,y:H+r*1.2,vx:(x1-x0)/Tt,vy,rot:rnd(0,TAU),vr:rnd(-.9,.9),state:'fly',bt:0});
     if(!it.golden&&!it.burnt){p.shape=pickShape(it.f.d);p.full=p.shape==='circle'?renderFull(r,{d:it.f.d}):renderShape(p.shape,r,it.f.d);p.img=renderFrac(p)}else p.full=renderFull(r,{golden:!!it.golden,burnt:!!it.burnt,d:8});pizzas.push(p);
   },
+  /* Un toque o clic sobre la pizza también corta (más fácil con trackpad) */
+  down(p,id){if(this.state==='over')return;const pl=this.duel?(p.x<W/2?0:1):0;
+    for(const q of pizzas)if(q.state==='fly'&&q.pl===pl&&Math.hypot(q.x-p.x,q.y-p.y)<q.r*1.05){SFX.swoosh();this.hit(q,id);break}},
   move(a,b,id){
     const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<3||this.state==='over')return;const now=performance.now();if(len>18&&now-lastSw>200){lastSw=now;SFX.swoosh()}
     const pl=this.duel?(a.x<W/2?0:1):0;
