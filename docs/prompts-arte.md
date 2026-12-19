@@ -57,3 +57,17 @@ Los del 1 al 20 se perdieron del historial. Todos los de esta lista ya están he
 | 51 | `phone_idle`, `phone_ring` | Teléfono del pedido por teléfono |
 | 52 | `pan_top` | Bandeja del Rompecabezas |
 | 53 | `capi_slice` | Sensei Capi con un trozo, para «¿Cómo era la pizza entera?» |
+| 54 | `dec_neko` | Gato de la suerte |
+| 55 | `dec_taiko` | Tambor taiko |
+| 56 | `dec_armor` | Armadura samurái (premio 2.º Dan) |
+| 57 | `dec_statue` | Estatua dorada del Sensei (premio 3.er Dan) |
+| 58 | `dec_lanterns` | Farolillo de papel |
+| 59 | `kat_ice`, `kat_shadow`, `kat_jade` | Katanas nuevas |
+| 60 | `finale_dan` | Fondo de la celebración de los Dan (sin magenta) |
+| 61 | `finale.mp4` | Vídeo del gran final (Veo en Gemini) |
+| 62 | `bowl_basil/pepper/onion/tomato` | Cuencos de ingredientes (pendiente) |
+| 63 | `bowl_corn/arugula/sausage/ham` | Cuencos de ingredientes (pendiente) |
+| 64 | `dec_nobori` | Banderines nobori (pendiente) |
+| 65 | `cu_panda`, `cf_panda_n/h/a` | Cliente nuevo: panda (pendiente) |
+| 66 | `cu_monkey`, `cf_monkey_n/h/a` | Cliente nuevo: mono (pendiente) |
+

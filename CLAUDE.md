@@ -5,7 +5,7 @@ Juego educativo de fracciones para 3.º de primaria, bilingüe (ES/EN), creado p
 ## Cómo trabajar con Xavi
 
 - Responde siempre en **español**.
-- Cuando haga falta arte nuevo, dale los prompts en una **tabla al final** de la respuesta: columnas #, Archivo, Para qué, Prompt. Los prompts van en inglés y siguen la guía de `docs/prompts-arte.md`. La última numeración usada es la 53.
+- Cuando haga falta arte nuevo, dale los prompts en una **tabla al final** de la respuesta: columnas #, Archivo, Para qué, Prompt. Los prompts van en inglés y siguen la guía de `docs/prompts-arte.md`. La última numeración usada es la 66.
 - Antes de entregar, prueba el juego con Playwright: escritorio 1100×720 y móvil 390×760, sin errores de consola.
 - Cada cambio que se publica en GitHub es un commit con un mensaje claro en español. Normalmente solo cambian `index.html` e imágenes nuevas.
 
@@ -32,13 +32,14 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 **Progresión**
 - `BELTS` tiene 11 entradas: 8 kyu (de blanco a negro) y 3 Dan, con `dan:1..3`. Cada cinturón define `dens`, `ninja` (tipos de ronda), `focus` (técnica de su lección), `wholes`, `eq`, `line{max,ticks}`, `shapes`, `ops` (solo Dan: `sum`/`sub`) y `spd`.
 - Constantes: `NB=11`, `NK=8`.
-- Rayas: cada cinturón pide 2 turnos de entrenamiento (`stripePhases`) antes del examen (`shiftPhases`). Qué pruebas hay en cada uno lo decide `PLAN[b]` = [raya 1, raya 2, examen]: la raya 1 estrena la prueba nueva del cinturón, la raya 2 repasa la del anterior y el examen junta ambas. Siempre hay masa (`toss`) al principio y reparto (`deliv`) al final; desde el verde, duelo con el Ronin Rúcula (`boss`). El 3.er Dan (`PLAN[10]=null`) mezcla al azar. Ganar el negro lanza el gran final (`showFinale`) y el diploma (`showDiploma`).
+- Rayas: cada cinturón pide 2 turnos de entrenamiento (`stripePhases`) antes del examen (`shiftPhases`). Qué pruebas hay en cada uno lo decide `PLAN[b]` = [raya 1, raya 2, examen]: la raya 1 estrena la prueba nueva del cinturón, la raya 2 repasa la del anterior y el examen junta ambas. Siempre hay masa (`toss`) al principio y reparto (`deliv`) al final; desde el verde, duelo con el Ronin Rúcula (`boss`). El naranja tiene dos pruebas propias (memory y `wholes`) y el 3.er Dan la suya (`measure`). Ganar el negro lanza el gran final (`showFinale`) y el diploma (`showDiploma`).
 - `GAMES` indica en qué cinturón se desbloquea cada prueba (una nueva por cinturón). `MIDS` son las pruebas centrales. `MODS` asocia cada clave de fase con su módulo.
 - `LESSONS[b]`: lección del Sensei Capi de cada cinturón; da un pergamino. `usesFocus()` decide la etiqueta «Técnica en juego».
 
 **Pruebas**
 - Cada módulo de fase (`Toss`, `Chef`, `Ninja`, `Deliv`, `Quiz`, `Memo`, `Oven`, `Share`, `Topping`, `Phone`, `Bento`, `Puzzle`, `Whole`) implementa `start/update/draw/down/move/up/hud/cleanup` y termina llamando a `endPhase({stars,perfect})`.
 - Pruebas nuevas (dic. 2026): `Topping` (Ingredientes, verde: poner ingrediente en n/d trozos, con equivalentes y formas), `Phone` (Pedido por teléfono, marrón: escuchar y elegir; si no hay voces muestra el texto), `Bento` (Bento samurái, negro: fracción de un grupo, categoría `set`), `Puzzle` (Rompecabezas, 1.er Dan: completar el entero con trozos, en 24avos) y `Whole` (¿Cómo era la pizza entera?, 2.º Dan: de la parte al todo con pizzas rectangulares, `taglio()`).
+- `Wholes` (Pizzas enteras del horno, naranja, 3.NF.3c: 12/4 = 3, 3 = 3/1; en «¿cuántas enteras?» el horno sale cerrado hasta responder) y `Measure` (Mide el panini o la piadina, 3.er Dan, 3.MD.4: regla en medios/cuartos de pulgada y diagrama de puntos, categoría `meas`; `qtxt()` escribe medidas mixtas).
 - `#undoBtn`/`#serveBtn` (barra `#chefBar`) llaman a `PH.undo`/`PH.serve`; `useBar(serve)` y `dropBar()` la muestran u ocultan.
 - Repetir prueba: en carrera, una prueba con menos de 2 estrellas se repite (hasta 2 veces; `RUN.retry`, `RUN.redo`, texto `redoMsg`). Las monedas del intento fallido se pierden; la práctica da la mitad de monedas.
 - Corte del chef (`Chef`): se corta deslizando, como al principio. Tras 2 fallos en el mismo pedido (`easy`) se puede cortar con un clic en el borde y se ve una línea de vista previa; tras 3 (`help`) aparecen las marcas guía.
@@ -74,7 +75,7 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 - Tienda: precios altos a propósito (todo comprable hacia los Dan). Decoración nueva dibujada por código en `DECO2`/`drawDecor2` (`lanterns`, `nobori`, `neko`, `taiko`, `armor`, `statue`); si existe `dec_<id>`, se usa el sprite. Katanas nuevas `ice`, `shadow`, `jade` (icono generado con `drawKatana`). Los premios (`p:null`, `gift:b`) salen con candado.
 - Panel del maestro: `showTeach`, protegido con `needPin`/`pinKey` (contraseña en el código; es solo una protección ligera).
 - Créditos: `CREDITS` y `MUSIC_CR` (las atribuciones CC BY son obligatorias; no las quites).
-- Vídeo de intro: `tryIntro`, que reproduce `img/intro.mp4`.
+- Vídeos: `tryIntro` reproduce `img/intro.mp4`; `playVid(src,fin)` reutiliza el mismo reproductor (`#introV`) y `showFinale` lo usa para `img/finale.mp4` (vídeo de Veo, comprimido a ~1,2 MB con ffmpeg crf 30) antes de la fiesta del negro y de cada Dan.
 
 ## Convenciones
 
@@ -94,6 +95,7 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 ## Estado y pendientes
 
 - No se usa `post_tick` (el mojón de piedra parecía una lápida); sí se usa `post_whole`.
+- Arte 54–60 integrado: `dec_neko`, `dec_taiko`, `dec_armor`, `dec_statue`, `dec_lanterns`, `kat_ice/shadow/jade`, `finale_dan`. Los banderines `nobori` siguen dibujados por código.
 - Arte de las pruebas nuevas (prompts 48–53) ya integrado: `bento_tray`, `sauce_bottle`, `sauce_zig`, `bowl_pep/mush/olive/pine` (otros ingredientes no tienen cuenco y no lo muestran), `phone_idle/ring`, `pan_top`, `capi_slice`.
 - Están en `img/` pero sin usar todavía: `box_open`, `box_stack` y `deliv_truck` (furgoneta completa). Ideas: abrir la caja al entregar, o mostrar la pila de cajas en la furgoneta.
 - Las pizzas con forma en tarjetas pequeñas se ven algo pequeñas dentro del plato.
