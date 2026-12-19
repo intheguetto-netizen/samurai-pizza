@@ -51,9 +51,9 @@ Los del 1 al 20 se perdieron del historial. Todos los de esta lista ya están he
 | 45 | `life_full/empty`, `rival_leaf` | Vidas del duelo |
 | 46 | `coin` | Moneda |
 | 47 | `dec_*` | Decoración del local |
-| 48 | `bento_tray` | Caja del Bento samurái (pendiente) |
-| 49 | `sauce_bottle`, `sauce_zig` | Salsa picante del Bento (pendiente) |
-| 50 | `bowl_pep/mush/olive/pine` | Cuencos de Ingredientes (pendiente) |
-| 51 | `phone_idle`, `phone_ring` | Teléfono del pedido por teléfono (pendiente) |
-| 52 | `pan_top` | Bandeja del Rompecabezas (pendiente) |
-| 53 | `capi_slice` | Sensei Capi con un trozo, para «¿Cómo era la pizza entera?» (pendiente) |
+| 48 | `bento_tray` | Caja del Bento samurái |
+| 49 | `sauce_bottle`, `sauce_zig` | Salsa picante del Bento |
+| 50 | `bowl_pep/mush/olive/pine` | Cuencos de Ingredientes |
+| 51 | `phone_idle`, `phone_ring` | Teléfono del pedido por teléfono |
+| 52 | `pan_top` | Bandeja del Rompecabezas |
+| 53 | `capi_slice` | Sensei Capi con un trozo, para «¿Cómo era la pizza entera?» |

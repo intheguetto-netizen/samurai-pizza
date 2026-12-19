@@ -88,7 +88,7 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 ## Estado y pendientes
 
 - No se usa `post_tick` (el mojón de piedra parecía una lápida); sí se usa `post_whole`.
-- Arte pendiente (prompts 48–53): `bento_tray`, `sauce_bottle`, `sauce_zig`, `bowl_*`, `phone_idle/ring`, `pan_top`, `capi_slice`. El código ya los usa si existen; al recibirlos, añádelos a `IMGN`.
+- Arte de las pruebas nuevas (prompts 48–53) ya integrado: `bento_tray`, `sauce_bottle`, `sauce_zig`, `bowl_pep/mush/olive/pine` (otros ingredientes no tienen cuenco y no lo muestran), `phone_idle/ring`, `pan_top`, `capi_slice`.
 - Están en `img/` pero sin usar todavía: `box_open`, `box_stack` y `deliv_truck` (furgoneta completa). Ideas: abrir la caja al entregar, o mostrar la pila de cajas en la furgoneta.
 - Las pizzas con forma en tarjetas pequeñas se ven algo pequeñas dentro del plato.
 - En «Sakuya», la atribución dice CC BY 3.0 pero enlaza a la 4.0. Se dejó tal cual la dio Xavi; conviene comprobarlo en chosic.com.
