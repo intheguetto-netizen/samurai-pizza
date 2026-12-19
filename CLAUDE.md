@@ -40,6 +40,9 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 - Cada módulo de fase (`Toss`, `Chef`, `Ninja`, `Deliv`, `Quiz`, `Memo`, `Oven`, `Share`, `Topping`, `Phone`, `Bento`, `Puzzle`, `Whole`) implementa `start/update/draw/down/move/up/hud/cleanup` y termina llamando a `endPhase({stars,perfect})`.
 - Pruebas nuevas (dic. 2026): `Topping` (Ingredientes, verde: poner ingrediente en n/d trozos, con equivalentes y formas), `Phone` (Pedido por teléfono, marrón: escuchar y elegir; si no hay voces muestra el texto), `Bento` (Bento samurái, negro: fracción de un grupo, categoría `set`), `Puzzle` (Rompecabezas, 1.er Dan: completar el entero con trozos, en 24avos) y `Whole` (¿Cómo era la pizza entera?, 2.º Dan: de la parte al todo con pizzas rectangulares, `taglio()`).
 - `#undoBtn`/`#serveBtn` (barra `#chefBar`) llaman a `PH.undo`/`PH.serve`; `useBar(serve)` y `dropBar()` la muestran u ocultan.
+- Repetir prueba: en carrera, una prueba con menos de 2 estrellas se repite (hasta 2 veces; `RUN.retry`, `RUN.redo`, texto `redoMsg`). Las monedas del intento fallido se pierden; la práctica da la mitad de monedas.
+- Corte del chef (`Chef`): se corta deslizando, como al principio. Tras 2 fallos en el mismo pedido (`easy`) se puede cortar con un clic en el borde y se ve una línea de vista previa; tras 3 (`help`) aparecen las marcas guía.
+- `Puzzle` en modo `sum` (1.er Dan en adelante): trozos del mismo denominador que solo muestran el número, y el pedido dice cuántos trozos usar (`need`). Por debajo, modo `unit` con dibujos.
 - `Quiz` se usa para el duelo (`boss`) y la `kata`; sus tipos de pregunta están en `QUIZ_OLD.types/gen`.
 - `ticket({...})`: tarjeta del pedido. Acepta `f` (fracción), `ex` (expresión `{a,b,op}`), `parts` (pedido doble) y textos bilingües.
 
@@ -66,6 +69,9 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 - Pensado para Chromebook: prioriza las voces «Google…», parte las frases largas y, si una voz falla, prueba con otra.
 
 **Otros**
+- Barra superior: `#phChip` muestra la prueba en curso (lo pone `hud()`); `#cfgBtn` (tuerca) abre `#cfgOv` moviendo allí el idioma y `#voiceBox`, y pausa el juego.
+- Celebraciones: `showFinale()` para el negro y `showFinale(b)` para cada Dan (`P.danFin`), con premio exclusivo: katana `jade` (1.er Dan), decoración `armor` (2.º) y `statue` (3.º). `drawFinale` se dibuja también desde la pantalla de resultados.
+- Tienda: precios altos a propósito (todo comprable hacia los Dan). Decoración nueva dibujada por código en `DECO2`/`drawDecor2` (`lanterns`, `nobori`, `neko`, `taiko`, `armor`, `statue`); si existe `dec_<id>`, se usa el sprite. Katanas nuevas `ice`, `shadow`, `jade` (icono generado con `drawKatana`). Los premios (`p:null`, `gift:b`) salen con candado.
 - Panel del maestro: `showTeach`, protegido con `needPin`/`pinKey` (contraseña en el código; es solo una protección ligera).
 - Créditos: `CREDITS` y `MUSIC_CR` (las atribuciones CC BY son obligatorias; no las quites).
 - Vídeo de intro: `tryIntro`, que reproduce `img/intro.mp4`.
