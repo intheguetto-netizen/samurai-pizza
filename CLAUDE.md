@@ -14,7 +14,7 @@ Juego educativo de fracciones para 3.º de primaria, en español, inglés, japon
 ```
 index.html          Todo el juego: HTML + CSS + JS en un solo archivo, sin build ni dependencias
 img/                Arte en .webp (sprites con transparencia), iconos .png, vídeo intro.mp4
-music/              8 pistas .mp3 a 96 kbps (licencias CC BY, ver README y Créditos)
+music/              19 pistas .mp3 a 96 kbps, volumen igualado a unos −12 LUFS (CC BY y el pack gratuito de MOMIZizm MUSiC; ver README y Créditos)
 tools/arte/         Scripts de Python para recortar sprites sobre fondo magenta
 docs/prompts-arte.md  Guía de estilo y lista de prompts de arte
 fonts/              ABeeZee, Shantell Sans y Zen Maru Gothic (japonés, recortada) en woff2 (SIL OFL), incrustadas: el juego no pide nada a Google
@@ -30,6 +30,7 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 - `S`: ajustes globales (`lp` idioma principal y `ls` segundo idioma o `''`, que sustituyen al antiguo `lang`; `sound`, `music`, `voice`, `teacher`, `profiles[]`, `cur`, `a11y{big,cb,calm,kbd}`, `classes[{code,name}]`, `lastCls`).
 - `P`: perfil del alumno actual, creado con `PDEF()`. Campos: `done` (cinturones ganados, de 0 a 11), `sel`, `stripe` (rayas 0–2 del cinturón en curso), `coins`, `ings`, `decor`, `katanas`, `katana`, `scrolls`, `medals`, `lessons`, `stats`/`errs` (panel del maestro), `blackDate`.
 - `save()` guarda todo.
+- Al abrir el juego no hay ningún alumno elegido (`P=null`): cada uno entra con «Cargar partida» y su nombre, para que no se vea ni se juegue la partida de otro.
 
 **Progresión**
 - `BELTS` tiene 11 entradas: 8 kyu (de blanco a negro) y 3 Dan, con `dan:1..3`. Cada cinturón define `dens`, `ninja` (tipos de ronda), `focus` (técnica de su lección), `wholes`, `eq`, `line{max,ticks}`, `shapes`, `ops` (solo Dan: `sum`/`sub`) y `spd`.
@@ -59,12 +60,12 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 **Arte**
 - `IMGN` es la lista de precarga. `I(nombre)` devuelve la imagen o `null`, y casi todo dibujo tiene un **plan B dibujado por código** si la imagen falta.
 - Helpers: `sprite()`, `cover()`.
-- Personaje del alumno: `drawKid`/`HEADP` (cabeza y cinta). Unión cabeza-cuerpo: los sprites `body_*` ya no tienen la raya del borde del cuello; `drawPizzero` pinta un cuello del color `SKIN` detrás (`BODY[pose].neck`) y recorta el borde rosado de la cabeza (`HNB`). En el local, el cuerpo se dibuja con `drawPizzero`/`BODY`: es un sprite cuya piel y cinturón se recolorean con las capas `_sk` y `_bl`, la piel según `SKIN[face]` y el cinturón según su color. La posición en cada local está en `KIDP`.
+- Personaje del alumno: `drawKid`/`HEADP` (cabeza y cinta). Unión cabeza-cuerpo: los sprites `body_*` ya no tienen la raya del borde del cuello y las cabezas `head*` ya no tienen el borde rosado del cuello; `drawPizzero` pinta detrás un cuello del color exacto de cada cara (`NECKC`) con el ancho de su cuello (`HNL`/`HNR`), que dentro del cuello del gi ocupa toda la abertura (`BODY[pose].neck`), y recorta el final de la cabeza (`HNB`). La piel del cuerpo se colorea con la base en grises (`bodyCanvas`), para que coincida con la cara. En el local, el cuerpo se dibuja con `drawPizzero`/`BODY`: es un sprite cuya piel y cinturón se recolorean con las capas `_sk` y `_bl`, la piel según `SKIN[face]` y el cinturón según su color. La posición en cada local está en `KIDP`.
 - La katana equipada se dibuja con `drawKatana`. En las pruebas de cortar es el cursor (`drawKat`); en las de tocar, cada toque hace un tajo (`kswing`) y cada acierto (`statOk`) un destello (`katFlash`), todo dibujado en `drawSwings`. El icono de la katana sale en `#beltChip`.
 - Clientes (`CUST`): gata, oso, rana, mapache, lechuza, panda y mono; cada uno con `cu_<id>` (cuerpo) y `cf_<id>_n/h/a` (caras). `avatar()` usa las caras `cf_*` si existen. Decoración del local: `drawDecor`.
 
 **Sonido**
-- Música real en mp3: `Mus`, `musWant()`. Grupos `MPOOL` (menu, play, action, boss; `MACT` dice qué pruebas son de acción): la pista cambia en cada prueba y al terminar (ya no hay bucle), y el punto de partida depende del cinturón. Para añadir música: mp3 en `music/`, su nombre en `MPOOL` y la atribución en `MUSIC_CR` y el README. `PHM` ya no se usa.
+- Música real en mp3: `Mus`, `musWant()`. Grupos `MPOOL` (menu, play, action, boss y calm para lecciones y libro; `MACT` dice qué pruebas son de acción): la pista cambia en cada prueba y al terminar (ya no hay bucle), y el punto de partida depende del cinturón. Para añadir música: mp3 en `music/`, su nombre en `MPOOL` y la atribución en `MUSIC_CR` y el README. `PHM` ya no se usa.
 - Efectos sintetizados: `SFX`, `Snd.motor`.
 
 **Idiomas**
@@ -87,7 +88,7 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 - `S.teachers=[{id,name,s,h,classes}]`. Crear una cuenta pide antes una multiplicación de 3×2 cifras (`tpwShow('adult')`), como barrera para alumnos. La antigua contraseña única `S.tpw` se convierte en la primera cuenta al cargar.
 - Sesión `SESS` (`{role:'teacher',tid}` o `{role:'admin'}`); se cierra al salir del panel. `needPin(cb)` pide entrar.
 - Maestro: ve y gestiona solo a los alumnos de sus clases (`myCodes`, `teachList`): crear, renombrar, editar cinturón/rayas/monedas, reiniciar y borrar (`stuEditor`).
-- Administrador: `ADMIN_KEY` (PBKDF2-SHA256, `pbkdf2$iteraciones$sal$hash`) incrustado, igual en todos los dispositivos. Se genera abriendo el juego con `#admin` al final de la dirección. Ve todo (también alumnos sin clase o de clases sin maestro), cambia de clase a los alumnos, restablece o borra cuentas de maestro y tiene la partida de pruebas `S.adminP` (no sale en la lista de alumnos; `S.cur='__admin'` se descarta al cargar).
+- Administrador: `ADMIN_KEY` (PBKDF2-SHA256, `pbkdf2$iteraciones$sal$hash`) incrustado, igual en todos los dispositivos. Se genera abriendo el juego con `#admin` al final de la dirección (ya está puesto el de Xavi; para cambiar la contraseña, generar otro y sustituirlo). Ve todo (también alumnos sin clase o de clases sin maestro), cambia de clase a los alumnos, restablece o borra cuentas de maestro y tiene la partida de pruebas `S.adminP` (no sale en la lista de alumnos; `S.cur='__admin'` se descarta al cargar).
 
 **Clases**
 - El maestro crea clases en su panel (`teachClasses`: código tipo `ABC-123`, `newClsCode`). El alumno escribe el código al crear su samurái (`#pcls`) o en «Mi clase» (`#clsOv`, `showCls`), y se guarda en `P.cls`.
@@ -124,7 +125,7 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 - Arte 54–60 integrado: `dec_neko`, `dec_taiko`, `dec_armor`, `dec_statue`, `dec_lanterns`, `kat_ice/shadow/jade`, `finale_dan`. Los banderines `nobori` siguen dibujados por código.
 - Arte de las pruebas nuevas (prompts 48–53) ya integrado: `bento_tray`, `sauce_bottle`, `sauce_zig`, `bowl_pep/mush/olive/pine` (otros ingredientes no tienen cuenco y no lo muestran), `phone_idle/ring`, `pan_top`, `capi_slice`.
 - Resultados: «Repetir» a la izquierda y «Volver al dojo» (rojo) a la derecha.
-- Están en `img/` pero sin usar todavía: `box_open`, `box_stack` y `deliv_truck` (furgoneta completa). Ideas: abrir la caja al entregar, o mostrar la pila de cajas en la furgoneta.
+- Reparto: `box_stack` (o `box_closed` si queda una) delante de la pizzería con las cajas pendientes; `box_open` sale delante de la casa al entregar bien (`Deliv.pop`); `deliv_truck` es la imagen de la tarjeta de instrucciones y el plan B si faltan las piezas animadas.
 - Las pizzas con forma en tarjetas pequeñas se ven algo pequeñas dentro del plato.
 - Vídeo demo (para el distrito y CUE SF): no está en el repo; se graba con un script de Playwright que avanza el reloj del juego paso a paso.
 - «Sakuya»: la atribución dice CC BY 3.0 y enlaza la 4.0 porque así la da chosic.com (Xavi lo comprobó); se copia tal cual.

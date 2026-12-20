@@ -49,6 +49,13 @@ Abre `index.html` en Chrome, o la dirección de GitHub Pages del repositorio. Fu
 - Bloom by Roa | https://roa-music.com · Music promoted by https://www.chosic.com/free-music/all/ · Creative Commons CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/
 - Ronin by yoitrax | https://soundcloud.com/yoitrax · Music promoted on https://www.chosic.com/free-music/all/ · Creative Commons Attribution 3.0 Unported (CC BY 3.0) · https://creativecommons.org/licenses/by/3.0/
 - Konnichiwa by Alex-Productions | https://onsound.eu/ · Music promoted by https://www.chosic.com/free-music/all/ · Creative Commons CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/
+- "Samurai" by TAD · https://opengameart.org/content/samurai · Creative Commons CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+- "Kawarayu" by Yubatake · https://opengameart.org/content/kawarayu · Creative Commons CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+- "Retro Samurai (8-Bit)" by FoxSynergy · https://opengameart.org/content/retro-samurai-8-bit · Creative Commons CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/
+- "Japanese Modern Loop" by F_kaiba (Zuki_desu) · https://soundcloud.com/sebas-castro-3 · https://opengameart.org/content/japanese-modern-loop · Creative Commons CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+- "Mysterious Kyoto", "Shamisen Samurai Rock", "Dream Sakura", "Honobono Teahouse", "Moonlight Japanese Harp", "Mountain Gods Shrine" y "Voice of Evening Calm" · Free Music : MOMIZizm MUSiC · https://music.storyinvention.com/en/ · Free Japanese Fantasy Music Pack (https://momiziba.itch.io/free-japanese-music-pack)
+
+Las pistas nuevas se convirtieron a mp3 de 96 kbps y se igualó su volumen (también el de «Ishikari Lore» y «Senbazuru»), sin otros cambios.
 
 ### Fuentes
 
