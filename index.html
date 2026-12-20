@@ -20,8 +20,10 @@
 /* Fuentes incluidas en el juego (SIL Open Font License 1.1, ver fonts/): no se carga nada de Google */
 @font-face{font-family:ABeeZee;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/abeezee-400.woff2) format('woff2')}
 @font-face{font-family:"Shantell Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/shantell-sans-700.woff2) format('woff2')}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/zenmaru-500.woff2) format('woff2')}
+@font-face{font-family:"Zen Maru Gothic";font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/zenmaru-700.woff2) format('woff2')}
 @font-face{font-family:"Shantell Sans";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/shantell-sans-800.woff2) format('woff2')}
-:root{color-scheme:dark;--tomato:#c8321f;--tomato-d:#8f1f12;--cheese:#ffc93c;--paper:#fffaf2;--ink:#2a1608;--muted:#7d604c;--line:#e8d9c4;--f:ABeeZee,Verdana,serif;--h:"Shantell Sans",Verdana,serif}
+:root{color-scheme:dark;--tomato:#c8321f;--tomato-d:#8f1f12;--cheese:#ffc93c;--paper:#fffaf2;--ink:#2a1608;--muted:#7d604c;--line:#e8d9c4;--f:ABeeZee,"Zen Maru Gothic",Verdana,serif;--h:"Shantell Sans","Zen Maru Gothic",Verdana,serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -35,7 +37,12 @@ header{flex:none;display:flex;align-items:center;gap:10px;padding:calc(6px + env
 .brand svg{width:34px;height:34px;flex:none}
 #phChip{font:700 16px/1.1 var(--h);background:rgba(0,0,0,.22);padding:6px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
 @media(max-width:640px){#phChip{font-size:13px;padding:5px 9px;max-width:30vw}}@media(max-width:430px){body.ingame #whoChip,body.ingame #beltChip,body.ingame #coinChip{display:none}#phChip{max-width:40vw}}
-#cfgOv .panel{width:min(520px,100%)}.redo{background:#fff0d6;border:3px solid #ff9a3c;border-radius:14px;padding:10px 12px;font-weight:700;color:#8f3a12;margin:0}
+#cfgOv .panel{width:min(520px,100%)}
+body.big .ov .panel,body.big .tk{zoom:1.15}body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+body.cb .opt.yes{border-color:#1f6fd1!important}body.cb .opt.no{border-color:#e08a00!important}
+#a11yBox h2{margin-top:16px}.clsCode{font:800 22px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;background:#fff1c9;color:#5a3a10;padding:4px 10px;border-radius:8px;display:inline-block}
+.cls{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.cls .row{flex-wrap:wrap;gap:8px}.cls h3{margin:0 0 6px}#clsOv input,#newCls,#pcls{width:100%;min-height:48px;font:20px var(--f);padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text;text-transform:uppercase}
+#teachFilter{min-height:44px;font:16px var(--f);border-radius:10px;padding:0 10px;margin:6px 0}.redo{background:#fff0d6;border:3px solid #ff9a3c;border-radius:14px;padding:10px 12px;font-weight:700;color:#8f3a12;margin:0}
 .own.lock{background:#efe6d8;color:#7d604c}
 @media(max-width:640px){#brandName{display:none}}
 .chip{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;background:rgba(0,0,0,.2);font-size:14px;white-space:nowrap}
@@ -44,7 +51,7 @@ header{flex:none;display:flex;align-items:center;gap:10px;padding:calc(6px + env
 @media(max-width:480px){#beltChip span{display:none}#beltChip{padding:4px 6px}}
 #hudGame{display:flex;align-items:center;gap:10px}
 .stat{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05}
-.stat small{font-size:13px;opacity:.85}
+.stat small{font-size:13px;opacity:.85;white-space:nowrap}
 .stat b{font:400 22px var(--f)}
 .hearts{display:flex;gap:2px;align-items:center;font-size:14px}
 .hearts svg{width:24px;height:24px}
@@ -106,6 +113,9 @@ h2 small.alt{display:inline;margin-left:6px;font-family:var(--f)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.flag svg{width:26px;height:17px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25);display:block}.lsel button{display:inline-flex;align-items:center;gap:7px}.lsel button:disabled{opacity:.35}.lph{margin:10px 0 4px;font-weight:700}
+#langBtn{display:inline-flex;align-items:center;gap:2px;width:auto;padding:0 8px}#langBtn .f2{transform:scale(.75);margin-left:-6px;margin-top:10px}
+.tpanel .langpick{margin-top:12px}.tpanel .lsel{justify-content:center}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pbtn{min-height:52px;text-align:left;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font:700 16px/1.15 var(--h)}
 .pbtn small.alt{font:400 13px var(--f)}
@@ -259,6 +269,7 @@ h1.logo{margin:0}h1.logo img{display:block;width:min(230px,70%);height:auto;marg
   <div class="chip" id="beltChip"></div>
   <div class="chip" id="coinChip"></div>
   <div id="hudGame"></div>
+  <button class="ib" id="langBtn" aria-label="Idioma"></button>
   <button class="ib" id="cfgBtn" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
   <button class="ib" id="sndBtn" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="slash" d="M16 9l6 6M22 9l-6 6"/></svg></button>
   <button class="ib" id="musBtn" aria-pressed="true" aria-label="Música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/><path class="off" d="M3 3l18 18"/></svg></button>
@@ -293,11 +304,7 @@ h1.logo{margin:0}h1.logo img{display:block;width:min(230px,70%);height:auto;marg
       <button class="play" id="tNew" data-k="newGame"></button>
       <button class="play sec" id="tLoad" data-k="loadGame"></button>
       <button class="play sec" id="tCred" data-k="credits"></button>
-      <div class="seg lang">
-        <button data-lang="es" id="tl-es">Español</button>
-        <button data-lang="en" id="tl-en">English</button>
-        <button data-lang="both" id="tl-both">Los dos · Both</button>
-      </div>
+      <div class="langpick"></div>
     </div>
   </div>
 
@@ -326,19 +333,15 @@ h1.logo{margin:0}h1.logo img{display:block;width:min(230px,70%);height:auto;marg
         <button class="play sec mid" id="duelBtn" data-k="duel"></button>
         <button class="play sec mid" id="shopBtn" data-k="shop"></button>
         <button class="play sec mid" id="whoBtn" data-k="change"></button>
+        <button class="play sec mid" id="clsBtn" data-k="clsBtn"></button>
       </div>
       <h2 data-k="langH"></h2>
-      <div class="seg lang">
-        <button data-lang="es" id="lang-es">Español</button>
-        <button data-lang="en" id="lang-en">English</button>
-        <button data-lang="both" id="lang-both">Los dos · Both</button>
-      </div>
+      <div class="langpick"></div>
       <details class="set">
         <summary data-k="settings"></summary>
         <div id="voiceBox">
         <label class="chk"><input type="checkbox" id="voice"><span data-k="voiceOpt"></span></label>
-        <div class="vrow"><label for="ves" data-k="voiceEs"></label><div class="vsel"><select id="ves"></select><button class="mini" id="vtes" data-k="test"></button></div></div>
-        <div class="vrow"><label for="ven" data-k="voiceEn"></label><div class="vsel"><select id="ven"></select><button class="mini" id="vten" data-k="test"></button></div></div>
+        <div class="vrow"><button class="mini" id="vtest" data-k="test"></button> <small id="vInfo"></small></div>
         <p class="note" data-k="voiceNote"></p>
         </div>
         <button class="link" id="toTitleBtn" data-k="backTitle"></button><br>
@@ -374,6 +377,8 @@ h1.logo{margin:0}h1.logo img{display:block;width:min(230px,70%);height:auto;marg
           <input id="pname" maxlength="14" autocomplete="off" spellcheck="false">
           <div class="lbl" data-k="faceL"></div><div class="sw faces" id="swFace"></div>
           <div class="lbl" data-k="hbL"></div><div class="sw" id="swHb"></div>
+          <label for="pcls" class="lbl" data-k="clsCodeL"></label>
+          <input id="pcls" maxlength="10" autocomplete="off" spellcheck="false" placeholder="ABC-123">
         </div>
       </div>
       <div class="row">
@@ -488,11 +493,7 @@ h1.logo{margin:0}h1.logo img{display:block;width:min(230px,70%);height:auto;marg
     <div class="panel">
       <h1 data-k="paused"></h1>
       <h2 data-k="langH"></h2>
-      <div class="seg lang">
-        <button data-lang="es" id="plang-es">Español</button>
-        <button data-lang="en" id="plang-en">English</button>
-        <button data-lang="both" id="plang-both">Los dos · Both</button>
-      </div>
+      <div class="langpick"></div>
       <div class="row">
         <button class="play" id="resumeBtn" data-k="resume"></button>
         <button class="play sec" id="exitBtn" data-k="exit"></button>
@@ -500,12 +501,36 @@ h1.logo{margin:0}h1.logo img{display:block;width:min(230px,70%);height:auto;marg
     </div>
   </div>
 
+  <div class="ov" id="clsOv" hidden>
+    <div class="panel">
+      <h1 data-k="clsH"></h1>
+      <p id="clsCur"></p>
+      <label for="clsCode" class="lbl" data-k="clsCodeL"></label>
+      <input id="clsCode" maxlength="10" autocomplete="off" spellcheck="false" placeholder="ABC-123">
+      <button class="play sec" id="clsJoin" data-k="clsJoin"></button>
+      <p class="note" id="clsMsg"></p>
+      <h2 data-k="clsSendH"></h2>
+      <p class="note" data-k="clsSendNote"></p>
+      <button class="play" id="clsSend" data-k="clsSend"></button>
+      <button class="play sec" id="clsLoadMine" data-k="clsLoadMine"></button>
+      <input type="file" id="clsFile" accept=".json,application/json" hidden>
+      <button class="play sec" id="clsClose" data-k="cfgClose"></button>
+    </div>
+  </div>
+
+  <div class="ov" id="langOv" hidden>
+    <div class="panel">
+      <h1 data-k="langH"></h1>
+      <div class="langpick"></div>
+      <button class="play" id="langClose" data-k="cfgClose"></button>
+    </div>
+  </div>
+
   <div class="ov" id="cfgOv" hidden>
     <div class="panel">
       <h1 data-k="settings"></h1>
-      <h2 data-k="langH"></h2>
-      <div id="cfgLang"></div>
       <div id="cfgVoice"></div>
+      <div id="a11yBox"></div>
       <button class="play" id="cfgClose" data-k="cfgClose"></button>
     </div>
   </div>
@@ -540,18 +565,22 @@ h1.logo{margin:0}h1.logo img{display:block;width:min(230px,70%);height:auto;marg
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const cv=$('#cv'),ctx=cv.getContext('2d'),stage=$('#stage');
-const TAU=Math.PI*2,FONT='ABeeZee, Verdana, serif',HFONT='"Shantell Sans", Verdana, serif',DEG=Math.PI/180;
+let OKC='#3d9a3f',BADC='#e0533f';const TAU=Math.PI*2,FONT='ABeeZee, "Zen Maru Gothic", Verdana, serif',HFONT='"Shantell Sans", "Zen Maru Gothic", Verdana, serif',DEG=Math.PI/180;
 let W=0,H=0,DPR=1;
 const rand=(()=>{const b=new Uint32Array(512);let i=512;const c=window.crypto||window.msCrypto;return()=>{if(!c||!c.getRandomValues)return Math.random();if(i>=512){c.getRandomValues(b);i=0}return b[i++]/4294967296}})();
 
 /* ================= estado guardado ================= */
-const DEF={lang:'both',sound:true,music:true,voice:true,teacher:false,profiles:[],cur:null,vn:{es:'',en:''}};
+/* Idiomas: principal (S.lp) + segundo opcional (S.ls). Para añadir uno: LANGS, LNAME, LOC, FLAG, T.<código> y los campos <código> de las listas (ver I18N). */
+const LANGS=['es','en','ja','it'],LNAME={es:'Español',en:'English',ja:'日本語',it:'Italiano'},LOC={es:'es-ES',en:'en-US',ja:'ja-JP',it:'it-IT'};
+const DEF={lang:'both',lp:'es',ls:'en',a11y:{big:false,cb:false,calm:false,kbd:false},classes:[],sound:true,music:true,voice:true,teacher:false,profiles:[],cur:null,vn:{es:'',en:''}};
 const PDEF=()=>({id:'p'+Date.now().toString(36)+Math.floor(rand()*1e5),name:'',skin:0,hair:0,face:0,hb:0,done:0,sel:0,coins:0,ings:['pep','mush','olive'],decor:[],best:{},
   katanas:['basic'],katana:'basic',scrolls:[],medals:[],stats:{},errs:{},failed:[],kata:{last:'',streak:0,best:0},lessons:[],stripe:0,blackDate:''});
 const S=JSON.parse(JSON.stringify(DEF));let P=null;
 function loadAll(src){
   if(src&&src.profiles)Object.assign(S,src);
   else if(src&&'done' in src){const q=Object.assign(PDEF(),{name:'Samurái 1'});for(const k of['done','sel','coins','ings','decor','best'])if(src[k]!==undefined)q[k]=src[k];for(const k of['lang','sound','voice','teacher'])if(src[k]!==undefined)S[k]=src[k];S.profiles=[q];S.cur=q.id}
+  S.a11y=Object.assign({big:false,cb:false,calm:false,kbd:false},S.a11y||{});S.classes=Array.isArray(S.classes)?S.classes:[];
+  if(src&&!src.lp&&src.lang){S.lp=src.lang==='en'?'en':'es';S.ls=src.lang==='both'?'en':''}if(!LANGS.includes(S.lp))S.lp='es';if(S.ls&&(!LANGS.includes(S.ls)||S.ls===S.lp))S.ls='';
   S.profiles=(S.profiles||[]).map(q=>Object.assign(PDEF(),q,{face:q.face===undefined?((q.skin||0)*2+(q.hair||0))%8:q.face}));P=S.profiles.find(q=>q.id===S.cur)||null;
 }
 /* Guardado: clave principal + copia de la versión anterior (samuraiPizza1_bak). Si la principal está dañada, se recupera la copia. */
@@ -564,7 +593,7 @@ const BELTS=[
 {es:'blanco',en:'white',c:'#f7f4ec',dens:[2,4],ninja:['match'],burnt:0,chef:[2,4],unit:0,eq:0,line:{max:1,ticks:1},spd:.8,focus:'parts'},
 {es:'amarillo',en:'yellow',c:'#f5c518',dens:[2,3,4],ninja:['match'],burnt:0,chef:[2,4],unit:0,eq:0,line:{max:1,ticks:1},spd:.85,focus:'ident'},
 {es:'naranja',en:'orange',c:'#f08a24',dens:[2,3,4,6],ninja:['match','whole','whole'],burnt:1,chef:[2,4,6],unit:0,eq:0,line:{max:1,ticks:1},spd:.9,focus:'whole',wholes:1},
-{es:'verde',en:'green',c:'#3d9a3f',dens:[2,3,4,6,8],ninja:['match','unit','unit','whole'],burnt:1,chef:[2,4,6,8],unit:0,eq:0,line:{max:1,ticks:1},spd:.95,focus:'unit',wholes:1,shapes:['circle','circle','square']},
+{es:'verde',en:'green',c:OKC,dens:[2,3,4,6,8],ninja:['match','unit','unit','whole'],burnt:1,chef:[2,4,6,8],unit:0,eq:0,line:{max:1,ticks:1},spd:.95,focus:'unit',wholes:1,shapes:['circle','circle','square']},
 {es:'azul',en:'blue',c:'#2f6fd6',dens:[2,3,4,6,8],ninja:['equiv','equiv','match','unit'],burnt:1,chef:[2,4,6,8],unit:1,eq:1,line:{max:1,ticks:1},spd:1,focus:'equiv',wholes:1,shapes:['circle','square','rect']},
 {es:'morado',en:'purple',c:'#7d3cc8',dens:[2,3,4,6,8],ninja:['greaterD','greaterD','equiv','match'],burnt:1,chef:[2,4,6,8],unit:1,eq:1,line:{max:1,ticks:0},spd:1.05,focus:'compare',wholes:1,shapes:['circle','square','rect','tri']},
 {es:'marrón',en:'brown',c:'#7a4a24',dens:[2,3,4,6,8],ninja:['greaterD','equiv','match','unit'],burnt:1,chef:[2,4,6,8],unit:1,eq:1,line:{max:2,ticks:1},spd:1.1,focus:'line2',wholes:1,shapes:['circle','square','rect','tri']},
@@ -741,14 +770,20 @@ const NUM={es:['cero','un','dos','tres','cuatro','cinco','seis','siete','ocho','
            en:['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen']};
 const DEN={es:{2:['medio','medios'],3:['tercio','tercios'],4:['cuarto','cuartos'],6:['sexto','sextos'],8:['octavo','octavos']},
            en:{2:['half','halves'],3:['third','thirds'],4:['fourth','fourths'],6:['sixth','sixths'],8:['eighth','eighths']}};
-const L=()=>S.lang==='both'?['es','en']:[S.lang];
-const tr=(l,k,v)=>{const s=T[l][k];return typeof s==='function'?s(v||{}):s};
-const prim=(k,v)=>tr(S.lang==='en'?'en':'es',k,v);
+NUM.it=['zero','un','due','tre','quattro','cinque','sei','sette','otto','nove','dieci','undici','dodici','tredici','quattordici','quindici','sedici'];NUM.ja=NUM.en;
+DEN.it={2:['mezzo','mezzi'],3:['terzo','terzi'],4:['quarto','quarti'],6:['sesto','sesti'],8:['ottavo','ottavi']};DEN.ja={2:['分の1','分の1'],3:['分の1','分の1'],4:['分の1','分の1'],6:['分の1','分の1'],8:['分の1','分の1']};
+const PL=()=>S.lp||'es';
+const L=()=>S.ls&&S.ls!==PL()?[PL(),S.ls]:[PL()];
+const tr=(l,k,v)=>{let s=T[l]&&T[l][k];if(s===undefined)s=T.en[k];return typeof s==='function'?s(v||{}):s};
+const prim=(k,v)=>tr(PL(),k,v);
 const trJ=(k,v)=>L().map(l=>tr(l,k,typeof v==='function'?v(l):v)).join(' / ');
 function setBi(el,k,v){el.textContent='';L().forEach((l,i)=>{const s=document.createElement(i?'small':'span');if(i)s.className='alt';s.textContent=tr(l,k,typeof v==='function'?v(l):v);el.appendChild(s)})}
-function setBiF(el,fn){el.textContent='';const LL=L();if(LL.length===2&&fn('es')===fn('en'))LL.pop();LL.forEach((l,i)=>{const s=document.createElement(i?'small':'span');if(i)s.className='alt';s.textContent=fn(l);el.appendChild(s)})}
-const fw=(f,l)=>f.d===1?(f.n===1?T[l].whole:NUM[l][f.n]+(l==='es'?' enteros':' wholes')):NUM[l][f.n]+' '+DEN[l][f.d][f.n===1?0:1];
-const ew=(x,l)=>fw(x.a,l)+(x.op==='+'?(l==='es'?' más ':' plus '):(l==='es'?' menos ':' minus '))+fw(x.b,l);
+function setBiF(el,fn){el.textContent='';const LL=L();if(LL.length===2&&fn(LL[0])===fn(LL[1]))LL.pop();LL.forEach((l,i)=>{const s=document.createElement(i?'small':'span');if(i)s.className='alt';s.textContent=fn(l);el.appendChild(s)})}
+const WHOLES={es:' enteros',en:' wholes',it:' interi',ja:''};
+/* japonés: «4分の3» (primero el denominador); resto: número + nombre de la parte */
+const fw=(f,l)=>l==='ja'?(f.d===1?(f.n===1?tr(l,'whole'):f.n+'つ'):f.d+'分の'+f.n):f.d===1?(f.n===1?tr(l,'whole'):NUM[l][f.n]+WHOLES[l]):NUM[l][f.n]+' '+DEN[l][f.d][f.n===1?0:1];
+const OPW={es:[' más ',' menos '],en:[' plus ',' minus '],it:[' più ',' meno '],ja:[' たす ',' ひく ']};
+const ew=(x,l)=>fw(x.a,l)+OPW[l][x.op==='+'?0:1]+fw(x.b,l);
 const et=x=>ft(x.a)+' '+(x.op==='+'?'+':'−')+' '+ft(x.b);
 const eres=x=>({n:x.op==='+'?x.a.n+x.b.n:x.a.n-x.b.n,d:x.a.d});
 const ft=f=>f.d===1?String(f.n):f.n+'/'+f.d;
@@ -1206,9 +1241,9 @@ function burst(p){
   puff(p.x,p.y,['#f5cc52','#bf3820','#e9a94f','#fff1b8'],14);
   splats.push({x:p.x,y:p.y,life:3.5,b:Array.from({length:7},()=>({dx:rnd(-1,1)*p.r*.8,dy:rnd(-1,1)*p.r*.8,r:rnd(.15,.45)*p.r}))});
 }
-function puff(x,y,cols,n,big){for(let i=0;i<n;i++){const a=rnd(0,TAU),s=H*rnd(.1,.5)*(big?.5:1);crumbs.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-H*.1*(big?2:1),r:rnd(1.5,4)*(big?3:1),c:pick(cols),life:rnd(.4,.8)*(big?1.6:1),g:big?-.2:1})}}
+function puff(x,y,cols,n,big){if(S.a11y&&S.a11y.calm)n=Math.ceil(n/4);for(let i=0;i<n;i++){const a=rnd(0,TAU),s=H*rnd(.1,.5)*(big?.5:1);crumbs.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-H*.1*(big?2:1),r:rnd(1.5,4)*(big?3:1),c:pick(cols),life:rnd(.4,.8)*(big?1.6:1),g:big?-.2:1})}}
 function addFloat(x,y,items,life){floats.push({x:clamp(x,80,W-80),y:clamp(y,70,H-60),items,life:life||1.1,max:life||1.1})}
-function txt(t,x,y,s,c,h){ctx.font=(h?'800 ':'')+s+'px '+(h?HFONT:FONT);ctx.lineJoin='round';ctx.lineWidth=Math.max(3,s*.22);ctx.strokeStyle='rgba(45,16,5,.92)';ctx.strokeText(t,x,y);ctx.fillStyle=c;ctx.fillText(t,x,y)}
+function txt(t,x,y,s,c,h){if(S.a11y&&S.a11y.big)s=Math.round(s*1.15);ctx.font=(h?'800 ':'')+s+'px '+(h?HFONT:FONT);ctx.lineJoin='round';ctx.lineWidth=Math.max(3,s*.22);ctx.strokeStyle='rgba(45,16,5,.92)';ctx.strokeText(t,x,y);ctx.fillStyle=c;ctx.fillText(t,x,y)}
 function fracC(f,x,y,s){
   if(f.d===1){txt(String(f.n),x,y+s*1.1,s*1.3,'#fff');return}
   ctx.font=s+'px '+FONT;const w=Math.max(ctx.measureText(String(f.n)).width,ctx.measureText(String(f.d)).width)+s*.35;
@@ -1242,7 +1277,7 @@ function drawParticles(){
     ctx.strokeStyle=cl[0];ctx.lineWidth=16*q;ctx.beginPath();ctx.moveTo(a.x,a.y+j);ctx.lineTo(b.x,b.y-j);ctx.stroke();
     ctx.strokeStyle=cl[1];ctx.lineWidth=5*q+1;ctx.beginPath();ctx.moveTo(a.x,a.y+j);ctx.lineTo(b.x,b.y-j);ctx.stroke()}
   drawKat();
-  if(flash>0){ctx.strokeStyle='rgba(235,40,25,'+flash+')';ctx.lineWidth=26;ctx.strokeRect(0,0,W,H)}
+  if(flash>0&&!(S.a11y&&S.a11y.calm)){ctx.strokeStyle='rgba(235,40,25,'+flash+')';ctx.lineWidth=26;ctx.strokeRect(0,0,W,H)}
 }
 
 /* ================= ticket / clientes ================= */
@@ -1252,7 +1287,7 @@ function ticket(o){TK=o;renderTicket(true);speak()}
 function renderTicket(anim){
   if(!TK)return;const tk=$('#ticket');
   $('#tkAv').innerHTML=TK.cust.svg?TK.cust.svg(TK.mood||'neutral'):avatar(TK.cust.id,TK.mood||'neutral');
-  {const pl=S.lang==='en'?'en':'es';$('#tkNo').textContent=TK.cust[pl]+(TK.no?' · '+tr(pl,TK.no.k||'order',TK.no):'')}
+  {const pl=PL();$('#tkNo').textContent=TK.cust[pl]+(TK.no?' · '+tr(pl,TK.no.k||'order',TK.no):'')}
   setBiF($('#tkPrompt'),TK.prompt);
   const fr=$('#tkFrac');fr.textContent='';
   if(TK.pre){const g=document.createElement('span');g.className=TK.pre==='>'?'gt':'eq';g.textContent=TK.pre;fr.append(g)}
@@ -1275,7 +1310,7 @@ function fracEl(f){const s=document.createElement('span');if(f.d===1){s.textCont
 function hud(){
   const wc=$('#whoChip');wc.hidden=!P;if(!P){$('#beltChip').hidden=$('#coinChip').hidden=true;$('#hudGame').textContent='';$('#pauseBtn').hidden=true;return}$('#beltChip').hidden=$('#coinChip').hidden=false;
   wc.innerHTML=avatarHTML(P);{const sp=document.createElement('span');sp.className='wn';sp.textContent=P.name;wc.append(sp)}wc.setAttribute('aria-label',P.name);
-  const bc=$('#beltChip');bc.innerHTML=P.done>0?beltSVG(P.done-1):beltSVG(0,true);const sp=document.createElement('span');sp.textContent=P.done>0?prim('beltName',{b:bname(P.done-1,S.lang==='en'?'en':'es')}):prim('apprentice');bc.append(sp);if(P.done<NB&&P.stripe)bc.insertAdjacentHTML('beforeend',stripesHTML(P.stripe));
+  const bc=$('#beltChip');bc.innerHTML=P.done>0?beltSVG(P.done-1):beltSVG(0,true);const sp=document.createElement('span');sp.textContent=P.done>0?prim('beltName',{b:bname(P.done-1,PL())}):prim('apprentice');bc.append(sp);if(P.done<NB&&P.stripe)bc.insertAdjacentHTML('beforeend',stripesHTML(P.stripe));
   $('#coinChip').innerHTML=COIN;const cs=document.createElement('span');cs.textContent=P.coins;$('#coinChip').append(cs);
   {const pc=$('#phChip'),k=RUN&&!RUN.done&&RUN.phases?RUN.phases[RUN.pi]:null;pc.hidden=!k;if(k)pc.textContent=prim(RUN.kind==='duel'?'duel':'ph_'+k);document.body.classList.toggle('ingame',!!k)}
   const hg=$('#hudGame');hg.textContent='';
@@ -1320,7 +1355,7 @@ const Toss={
   hover(p){this.hov=p},
   hit(d,s){
     const f=this.f,T2=this.two;
-    if(T2){const ingN=l=>INGS[T2.i1][l]+(l==='es'?' y ':' and ')+INGS[T2.i2][l];
+    if(T2){const ingN=l=>INGS[T2.i1][l]+({es:' y ',en:' and ',it:' e ',ja:'と'}[l])+INGS[T2.i2][l];
       if(s.ing!==T2.i1&&s.ing!==T2.i2){statBad('ident','tip_tossIng');this.mist++;this.orderMist++;d.wob=.5;flash=.35;SFX.bad();mood('angry');addFloat(d.x,d.y-d.r,[{t:trJ('wrongIng',l=>({i:ingN(l)})),s:20,c:'#ffd9d2'}],1.6);bounceStar(s);return}
       if(d.d!==f.d){statBad('ops','tip_sum');this.mist++;this.orderMist++;d.wob=.5;flash=.35;SFX.bad();mood('angry');addFloat(d.x,d.y-d.r,[{t:trJ('wrongDough',l=>({p:DEN[l][d.d][1]})),s:20,c:'#ffd9d2'}],1.7);bounceStar(s);return}
       const want=s.ing===T2.i1?T2.a.n:T2.b.n;if(d.filled.filter(x=>x===s.ing).length>=want){statBad('ops','tip_sum');this.mist++;this.orderMist++;d.wob=.5;flash=.35;SFX.bad();mood('angry');addFloat(d.x,d.y-d.r,[{t:trJ('tooMuch',l=>({i:INGS[s.ing][l]})),s:20,c:'#ffd9d2'}],1.6);bounceStar(s);return}
@@ -1383,7 +1418,7 @@ function trayH(){const t=$('#tray');return t.hidden?0:t.offsetHeight}
 function buildTray(){
   const t=$('#tray');t.textContent='';
   (Toss.tray||P.ings).forEach((id,i)=>{const b=document.createElement('button');b.className='ing';b.id='ing-'+id;b.setAttribute('aria-pressed',Toss.sel===id);
-    const im=document.createElement('img');im.src=ingIcon(id);im.alt='';const sp=document.createElement('span');sp.textContent=INGS[id][S.lang==='en'?'en':'es'];const kb=document.createElement('kbd');kb.textContent=i+1;
+    const im=document.createElement('img');im.src=ingIcon(id);im.alt='';const sp=document.createElement('span');sp.textContent=INGS[id][PL()];const kb=document.createElement('kbd');kb.textContent=i+1;
     b.append(im,sp,kb);b.onclick=()=>{Toss.sel=id;buildTray()};t.append(b)});
   t.hidden=false;
 }
@@ -1593,7 +1628,7 @@ const wantTxt=q=>q.ex?et(q.ex):q.type==='greater'?'> '+ft(q.target):q.type==='eq
 function fracStr(v,d){const n=Math.round(v*d);return n+'/'+d}
 
 /* ================= ACADEMIA: personajes ================= */
-const SKINS=['#f7d7bd','#e3ad84','#b97b52','#7b4c30'],HAIRS=['#2b1b12','#6b3d1f','#1d1d1f','#a0522d'],HBC=['#c8321f','#f5c518','#2f6fd6','#7d3cc8','#3d9a3f','#1d1d1f'];
+const SKINS=['#f7d7bd','#e3ad84','#b97b52','#7b4c30'],HAIRS=['#2b1b12','#6b3d1f','#1d1d1f','#a0522d'],HBC=['#c8321f','#f5c518','#2f6fd6','#7d3cc8',OKC,'#1d1d1f'];
 function kidSVG(p,mood){
   const sk=SKINS[p.skin||0],h=p.hair||0,hc=HAIRS[h],hb=HBC[p.hb||0];let s='<svg viewBox="0 0 64 64" aria-hidden="true">';
   if(h===1)s+='<path d="M11 30q-1 26 11 30h20q12-4 11-30z" fill="'+hc+'"/>';
@@ -1786,7 +1821,7 @@ const QUIZ_OLD={
   },
   next(){
     this.qn++;this.q=this.gen();this.state='play';this.pick=-1;this.limit=this.boss?clamp(11-RUN.belt*.6,6,11):0;this.tl=this.limit;const q=this.q;
-    const ti=ri(0,3),cu=this.boss?Object.assign({},RIVAL,{es:RIVAL.es+' · '+T.es.bossTaunt[ti],en:RIVAL.en+' · '+T.en.bossTaunt[ti]}):SENSEI;
+    const ti=ri(0,3),cu=this.boss?Object.assign({},RIVAL,Object.fromEntries(LANGS.map(l=>[l,RIVAL[l]+' · '+tr(l,'bossTaunt')[ti]]))):SENSEI;
     ticket({cust:cu,mood:this.boss?'smug':'talk',no:this.boss?null:{a:this.qn,b:this.n,k:'qnum'},prompt:l=>tr(l,q.ask),pre:q.pre,f:q.f,words:l=>q.f?fw(q.f,l):'',say:l=>tr(l,q.ask)+(q.f?' '+fw(q.f,l):'')});
     hud();
   },
@@ -1836,7 +1871,7 @@ const QUIZ_OLD={
     G.rects.forEach((r,i)=>{const o=this.q.opts[i],sel=this.state!=='play'&&(i===this.q.ok||i===this.pick),bob=this.state==='play'?Math.sin(t*2+i)*3:0;
       ctx.fillStyle='rgba(0,0,0,.25)';rrect(ctx,r.x+3,r.y+6+bob,r.w,r.h,16);ctx.fill();
       ctx.fillStyle='#fffaf2';rrect(ctx,r.x,r.y+bob,r.w,r.h,16);ctx.fill();
-      ctx.lineWidth=sel?6:2;ctx.strokeStyle=sel?(i===this.q.ok?'#3d9a3f':'#e0533f'):'#e8d9c4';rrect(ctx,r.x,r.y+bob,r.w,r.h,16);ctx.stroke();
+      ctx.lineWidth=sel?6:2;ctx.strokeStyle=sel?(i===this.q.ok?OKC:BADC):'#e8d9c4';rrect(ctx,r.x,r.y+bob,r.w,r.h,16);ctx.stroke();
       const cw=o.cv.width/DPR,ch=o.cv.height/DPR,sc=Math.min((r.w-12)/cw,(r.h-12)/ch);ctx.drawImage(o.cv,r.x+r.w/2-cw*sc/2,r.y+bob+r.h/2-ch*sc/2,cw*sc,ch*sc)});
     drawSplats();
   },
@@ -1891,16 +1926,16 @@ function katIconOld(id){const c=document.createElement('canvas');c.width=c.heigh
 /* ================= perfiles ================= */
 let NP=null;
 function showWho(){hideOv();$('#who').hidden=false;const box=$('#whoList');box.textContent='';
-  for(const q of S.profiles){const b=document.createElement('button');b.className='whob';b.id='who-'+q.id;b.innerHTML=avatarHTML(q);const n=document.createElement('b');n.textContent=q.name;const sub=document.createElement('span');sub.className='bl';sub.innerHTML=q.done>0?beltSVG(q.done-1):beltSVG(0,true);const bt=document.createElement('small');bt.textContent=q.done>0?BELTS[q.done-1][S.lang==='en'?'en':'es']:prim('apprentice');sub.append(bt);b.append(n,sub);
+  for(const q of S.profiles){const b=document.createElement('button');b.className='whob';b.id='who-'+q.id;b.innerHTML=avatarHTML(q);const n=document.createElement('b');n.textContent=q.name;const sub=document.createElement('span');sub.className='bl';sub.innerHTML=q.done>0?beltSVG(q.done-1):beltSVG(0,true);const bt=document.createElement('small');bt.textContent=q.done>0?BELTS[q.done-1][PL()]:prim('apprentice');sub.append(bt);b.append(n,sub);
     b.onclick=()=>{S.cur=q.id;P=q;save();toHub()};box.append(b)}
   if(!S.profiles.length){const p=document.createElement('p');p.className='note';setBi(p,'noStudents');box.append(p)}hud()}
-function showNew(){hideOv();NP={name:'',face:ri(0,7),hb:ri(0,5)};$('#pname').value='';$('#newp').hidden=false;renderNew();setTimeout(()=>$('#pname').focus({preventScroll:true}),50)}
+function showNew(){hideOv();NP={name:'',face:ri(0,7),hb:ri(0,5)};$('#pname').value='';$('#pcls').value=S.lastCls||'';$('#newp').hidden=false;renderNew();setTimeout(()=>$('#pname').focus({preventScroll:true}),50)}
 function renderNew(){$('#npAv').innerHTML=avatarHTML(NP);
   const sw=(box,list,key,draw)=>{box.textContent='';list.forEach((v,i)=>{const b=document.createElement('button');b.className='swb';b.id=key+i;b.setAttribute('aria-pressed',NP[key]===i);b.setAttribute('aria-label',key+' '+(i+1));draw(b,v,i);b.onclick=()=>{NP[key]=i;renderNew()};box.append(b)})};
   sw($('#swFace'),HEADS,'face',(b,v,i)=>{b.innerHTML='<img src="img/head'+i+'.webp" alt="">'});
   sw($('#swHb'),HBC,'hb',(b,v)=>{b.style.background=v})}
 $('#createBtn').addEventListener('click',()=>{const n=$('#pname').value.trim().slice(0,14);if(!n){const i=$('#pname');i.classList.remove('no');void i.offsetWidth;i.classList.add('no');i.focus();return}
-  const q=Object.assign(PDEF(),NP,{name:n});S.profiles.push(q);S.cur=q.id;P=q;save();toHub()});
+  const q=Object.assign(PDEF(),NP,{name:n,cls:normCls($('#pcls').value)});S.profiles.push(q);S.cur=q.id;P=q;save();toHub()});
 $('#cancelNew').addEventListener('click',showTitle);
 $('#whoBack').addEventListener('click',showTitle);
 $('#newBtn').addEventListener('click',showNew);
@@ -1908,7 +1943,7 @@ $('#whoChip').addEventListener('click',()=>{if(!RUN)showWho()});
 
 /* ================= libro samurái ================= */
 function scrollSVG(i,on){const c=on?BELTS[i].c:'#ddd5c9',k=on?'#7a4a24':'#bbb2a5';return'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="10" width="36" height="44" fill="'+(on?'#fff6e0':'#eee8de')+'" stroke="'+k+'" stroke-width="2"/><rect x="10" y="6" width="44" height="7" rx="3.5" fill="'+k+'"/><rect x="10" y="51" width="44" height="7" rx="3.5" fill="'+k+'"/><path d="M20 22h24M20 29h24M20 36h16" stroke="'+(on?'#c9b79b':'#d8d0c4')+'" stroke-width="2.5"/><circle cx="40" cy="42" r="7" fill="'+c+'" stroke="'+k+'" stroke-width="1.5"/></svg>'}
-function showBook(){hideOv();$('#book').hidden=false;const lg=S.lang==='en'?'en':'es',head=(id,key,a,b)=>setBiF($(id),l=>tr(l,key)+' · '+tr(l,'count',{a,b}));
+function showBook(){hideOv();$('#book').hidden=false;const lg=PL(),head=(id,key,a,b)=>setBiF($(id),l=>tr(l,key)+' · '+tr(l,'count',{a,b}));
   $('#bookSum').textContent=trJ('bookSub',{s:P.scrolls.length,m:P.medals.length,k:P.katanas.length});
   const bb=$('#bookBelts');bb.textContent='';const nShow=P.done>=NK||S.teacher?NB:NK;
   for(let i=0;i<nShow;i++){const on=i<P.done,d=document.createElement('div');d.className='bk'+(on?'':' off');d.innerHTML=on?beltSVG(i):'<img src="img/belt'+i+'.webp" alt="">';const n=document.createElement('span');n.textContent=BELTS[i][lg];d.append(n);if(i===P.done&&P.stripe)d.insertAdjacentHTML('beforeend',stripesHTML(P.stripe));bb.append(d)}
@@ -1930,30 +1965,36 @@ $('#bookClose').addEventListener('click',toHub);
 /* ================= panel del sensei (maestro) ================= */
 const CONCEPTS=['parts','ident','whole','equiv','compare','line','ops','set','meas'];
 let delArm={};
-function backupFile(){const data=JSON.parse(JSON.stringify(S));delete data.tpw;const blob=new Blob([JSON.stringify({app:'samurai-pizza',v:2,date:dstr(new Date()),data},null,1)],{type:'application/json'});
+/* Copias: archivo JSON con firma ligera (detecta archivos retocados a mano). backupFile(perfiles, nombre) */
+const SIG_SEED=73313;const sigOf=ps=>pwHash(JSON.stringify(ps),SIG_SEED);
+function downloadJSON(obj,name){const blob=new Blob([JSON.stringify(obj,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function backupFile(list,fname){const profiles=JSON.parse(JSON.stringify(list||S.profiles));downloadJSON({app:'samurai-pizza',v:3,date:dstr(new Date()),sig:sigOf(profiles),data:{profiles}},fname||('samurai-pizza-'+dstr(new Date())+'.json'))}
+function oldBackupFile(){const data=JSON.parse(JSON.stringify(S));delete data.tpw;const blob=new Blob([JSON.stringify({app:'samurai-pizza',v:2,date:dstr(new Date()),data},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='samurai-pizza-'+dstr(new Date())+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 /* Juntar copias: cada alumno se busca por su id; si ya existe, se queda la versión con más progreso */
-function mergeBackup(o){if(!o||o.app!=='samurai-pizza'||!o.data||!Array.isArray(o.data.profiles))return -1;let n=0;
+function mergeBackup(o){if(!o||o.app!=='samurai-pizza'||!o.data||!Array.isArray(o.data.profiles))return -1;if(o.sig&&o.sig!==sigOf(o.data.profiles))return -2;let n=0;
   for(const q0 of o.data.profiles){if(!q0||!q0.id)continue;const q=Object.assign(PDEF(),q0),i=S.profiles.findIndex(x=>x.id===q.id),score=x=>(x.done||0)*100000+(x.stripe||0)*10000+(x.coins||0);
     if(i<0){S.profiles.push(q);n++}else if(score(q)>score(S.profiles[i])){S.profiles[i]=q;n++}}
   if(!P&&S.profiles.length){S.cur=S.profiles[0].id}P=S.profiles.find(q=>q.id===S.cur)||P;save();return n}
 function showTeach(){hideOv();$('#teach').hidden=false;const box=$('#teachBody');box.textContent='';
   {const bx=document.createElement('div');bx.className='bkp';const h=document.createElement('h2');setBi(h,'bkH');const p=document.createElement('p');p.className='note';setBi(p,'bkNote');
-   const b1=document.createElement('button');b1.className='play';b1.id='bkSave';setBi(b1,'bkSave');b1.onclick=backupFile;
-   const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.id='bkFile';inp.hidden=true;
+   const b1=document.createElement('button');b1.className='play';b1.id='bkSave';setBi(b1,'bkSave');b1.onclick=()=>backupFile(teachList());
+   const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.multiple=true;inp.id='bkFile';inp.hidden=true;
    const b2=document.createElement('button');b2.className='play sec';b2.id='bkLoad';setBi(b2,'bkLoad');b2.onclick=()=>inp.click();const msg=document.createElement('p');msg.className='note';msg.id='bkMsg';
-   inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let n=-1;try{n=mergeBackup(JSON.parse(r.result))}catch(e){}msg.textContent=n<0?trJ('bkBad'):trJ('bkOk',{n});if(n>0)setTimeout(showTeach,1200)};r.readAsText(f)};
+   inp.onchange=async()=>{const fs=[...(inp.files||[])];if(!fs.length)return;let n=0,bad=0,tam=0;for(const f of fs){let k=-1;try{k=mergeBackup(JSON.parse(await f.text()))}catch(e){}if(k===-2)tam++;else if(k<0)bad++;else n+=k}
+     msg.textContent=trJ('bkOk',{n})+(bad?' '+trJ('bkBadN',{n:bad}):'')+(tam?' '+trJ('bkTamper',{n:tam}):'');if(n>0)setTimeout(showTeach,1800)};
    bx.append(h,p,b1,b2,inp,msg);box.append(bx)}
-  if(!S.profiles.length){const p=document.createElement('p');setBi(p,'noStudents');box.append(p);return}
+  teachClasses(box);
+  if(!teachList().length){const p=document.createElement('p');setBi(p,'noStudents');box.append(p);return}
   const wrap=document.createElement('div');wrap.className='tw';const tb=document.createElement('table');tb.className='stack';const th=document.createElement('thead'),hr=document.createElement('tr');
-  ['student','beltCol','streak','medals',...CONCEPTS.map(c=>'c_'+c)].forEach(k=>{const h=document.createElement('th');h.textContent=prim(k);hr.append(h)});th.append(hr);tb.append(th);const bd=document.createElement('tbody');
-  for(const q of S.profiles){const r=document.createElement('tr');const cell=(t,cls)=>{const d=document.createElement('td');d.textContent=t;if(cls)d.className=cls;r.append(d);return d};
-    cell(q.name,'nm');cell(q.done>0?BELTS[q.done-1][S.lang==='en'?'en':'es']:prim('apprentice'));cell(String(q.kata.streak||0));cell(q.medals.length+'/'+MEDALS.length);
+  ['student','clsCol','beltCol','streak','medals',...CONCEPTS.map(c=>'c_'+c)].forEach(k=>{const h=document.createElement('th');h.textContent=prim(k);hr.append(h)});th.append(hr);tb.append(th);const bd=document.createElement('tbody');
+  for(const q of teachList()){const r=document.createElement('tr');const cell=(t,cls)=>{const d=document.createElement('td');d.textContent=t;if(cls)d.className=cls;r.append(d);return d};
+    cell(q.name,'nm');cell(q.cls?clsLabel(q.cls):'—');cell(q.done>0?BELTS[q.done-1][PL()]:prim('apprentice'));cell(String(q.kata.streak||0));cell(q.medals.length+'/'+MEDALS.length);
     for(const c of CONCEPTS){const st=q.stats[c],tot=st?st.ok+st.bad:0;if(!tot)cell('—');else{const pc=Math.round(st.ok/tot*100);cell(pc+'% ('+tot+')',pc<60?'lo':pc>=85?'hi':'')}}
     bd.append(r)}
   tb.append(bd);bd.querySelectorAll('tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=hr.cells[i].textContent));wrap.append(tb);box.append(wrap);
   const h=document.createElement('h2');setBi(h,'topErr');box.append(h);
-  for(const q of S.profiles){const d=document.createElement('div');d.className='terr';const n=document.createElement('b');n.textContent=q.name;d.append(n);
+  for(const q of teachList()){const d=document.createElement('div');d.className='terr';const n=document.createElement('b');n.textContent=q.name;d.append(n);
     const top=Object.entries(q.errs||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);const ul=document.createElement('ul');ul.className='rev';
     if(!top.length){const li=document.createElement('li');li.textContent='—';ul.append(li)}
     for(const[k,cnt]of top){try{const[key,ve,vn]=JSON.parse(k);const li=document.createElement('li');setBiF(li,l=>tr(l,key,l==='es'?ve:vn)+' ×'+cnt);ul.append(li)}catch(e){}}
@@ -1994,7 +2035,7 @@ function showFinale(dan){hideOv();FIN={t0:performance.now()/1000,fw:[],sp:0,conf
     setBiF($('#finS'),l=>tr(l,'danSub',{n:P.name,b:bname(dan,l)}));setBiF($('#finU'),l=>tr(l,'danGift',{g:g.k?KATANAS.find(q=>q.id===g.k).n[l]:DECOR.find(q=>q.id===g.d)[l]})+(dan===NB-1?' '+tr(l,'master'):''));$('#finDip').hidden=true}
   playVid('img/finale.mp4',()=>{if(!FIN)return;FIN.t0=performance.now()/1000;$('#finale').hidden=false;SFX.belt();setTimeout(()=>SFX.belt(),900);($('#finDip').hidden?$('#finGo'):$('#finDip')).focus({preventScroll:true})})}
 function showDiploma(fromFinale){$('#dipN').textContent=P.name;setBi($('#dipS2'),'dipSign2sub');setBiF($('#dipS2'),l=>'Ronin Rúcula '+tr(l,'dipSign2sub'));
-  const dd=P.blackDate?P.blackDate.split('-').map(Number):null,dt=dd?new Date(dd[0],dd[1]-1,dd[2]):new Date();$('#dipD').textContent=trJ('dipDate',l=>({d:dt.toLocaleDateString(l==='es'?'es-ES':'en-US',{year:'numeric',month:'long',day:'numeric'})}));
+  const dd=P.blackDate?P.blackDate.split('-').map(Number):null,dt=dd?new Date(dd[0],dd[1]-1,dd[2]):new Date();$('#dipD').textContent=trJ('dipDate',l=>({d:dt.toLocaleDateString(LOC[l],{year:'numeric',month:'long',day:'numeric'})}));
   $('#diploma').hidden=false;$('#diploma').dataset.from=fromFinale?'fin':'book';$('#dipClose').focus({preventScroll:true})}
 $('#finDip').addEventListener('click',()=>showDiploma(true));
 $('#finGo').addEventListener('click',()=>{FIN=null;toHub()});
@@ -2005,7 +2046,7 @@ function drawFinale(t){const F=FIN||{t0:t,fw:[],sp:0,conf:[]};if(!FIN)FIN=F;cons
   F.sp-=dt;if(F.sp<=0){F.sp=rnd(.12,.35);F.fw.push({x:rnd(.12,.88)*W,y:H,vy:-H*rnd(.9,1.2),ty:rnd(.1,.42)*H,h:ri(0,360),st:'up',p:[]})}
   for(let i=F.fw.length-1;i>=0;i--){const f=F.fw[i];if(f.st==='up'){f.y+=f.vy*dt;ctx.fillStyle='#ffe9b0';circ(ctx,f.x,f.y,3);ctx.fill();if(f.y<=f.ty){f.st='boom';SFX.boom();const n=ri(28,46),hue=f.h;for(let j=0;j<n;j++){const a=j/n*TAU,s=H*rnd(.18,.32);f.p.push({x:f.x,y:f.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:rnd(1,1.6),c:'hsl('+((hue+ri(-20,20))%360)+',100%,'+ri(60,75)+'%)'})}}}
     else{let alive=0;for(const q of f.p){q.vy+=H*.25*dt;q.vx*=.985;q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt;if(q.l>0){alive++;ctx.globalAlpha=Math.min(1,q.l);ctx.fillStyle=q.c;circ(ctx,q.x,q.y,2.6);ctx.fill()}}ctx.globalAlpha=1;if(!alive)F.fw.splice(i,1)}}
-  if(F.conf.length<110&&rand()<.8)F.conf.push({x:rnd(0,W),y:-20,vy:rnd(50,110),vx:rnd(-25,25),r:rnd(0,6),vr:rnd(-4,4),im:pick(['pt_petal','pt_gold','pt_petal','pt_rainbow','c']),c:pick(['#ff5a4a','#ffd23a','#5ad1ff','#ff8ad8','#8cf07a','#ffffff'])});
+  if(F.conf.length<(S.a11y.calm?25:110)&&rand()<(S.a11y.calm?.2:.8))F.conf.push({x:rnd(0,W),y:-20,vy:rnd(50,110),vx:rnd(-25,25),r:rnd(0,6),vr:rnd(-4,4),im:pick(['pt_petal','pt_gold','pt_petal','pt_rainbow','c']),c:pick(['#ff5a4a','#ffd23a','#5ad1ff','#ff8ad8','#8cf07a','#ffffff'])});
   for(let i=F.conf.length-1;i>=0;i--){const c=F.conf[i];c.x+=c.vx*dt+Math.sin(k*2+i)*.6;c.y+=c.vy*dt;c.r+=c.vr*dt;const im=c.im==='c'?null:I(c.im);ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.r);if(im)ctx.drawImage(im,-9,-9,18,18);else{ctx.fillStyle=c.c;ctx.fillRect(-6,-3.5,12,7)}ctx.restore();if(c.y>H+20)F.conf.splice(i,1)}
   const fin=$('.fin'),fh=fin&&!$('#finale').hidden?fin.offsetHeight+24:0,base=H-fh,gs=Math.min(H*.3,W*.2);
   const par=[['capy_cheer',1],['c:cat',.5],['c:frog',.5],['fox_laugh',1.05],['c:bear',.5],['c:owl',.5],['capy_pizza',1],['c:racc',.5],['fox_bow',1.05]],gap=W/4.2,tot=par.length*gap;
@@ -2016,7 +2057,7 @@ function drawFinale(t){const F=FIN||{t0:t,fw:[],sp:0,conf:[]};if(!FIN)FIN=F;cons
   ctx.save();ctx.globalAlpha=.4+.3*Math.sin(k*3);g=ctx.createRadialGradient(W/2,by,bs*.3,W/2,by,bs*1.2);g.addColorStop(0,'rgba(255,215,90,.9)');g.addColorStop(1,'rgba(255,215,90,0)');ctx.fillStyle=g;circ(ctx,W/2,by,bs*1.2);ctx.fill();ctx.restore();
   ctx.fillStyle='rgba(255,250,242,.95)';ctx.strokeStyle='#ffc93c';ctx.lineWidth=5;circ(ctx,W/2,by,bs*.56);ctx.fill();ctx.stroke();drawKid(P,W/2,by-Math.abs(Math.sin(k*4))*bs*.06,bs*.98,'happy');
   const bi=I('belt'+(F.dan!=null?F.dan:7));if(bi)ctx.drawImage(bi,W/2-bs*.32,by+bs*.42,bs*.64,bs*.64*bi.naturalHeight/bi.naturalWidth);
-  ctx.textAlign='center';ctx.textBaseline='middle';const ts=Math.min(W*.075,H*.085,58)*(.7+.3*e);ctx.save();ctx.translate(W/2,Math.max(ts*.9,by-bs*.78));ctx.rotate(Math.sin(k*2)*.02);txt(F.dan!=null?prim('danTitle',{b:bname(F.dan,S.lang==='en'?'en':'es')}):prim('finTitle'),0,0,ts,'#ffd24a',1);ctx.restore();}
+  ctx.textAlign='center';ctx.textBaseline='middle';const ts=Math.min(W*.075,H*.085,58)*(.7+.3*e);ctx.save();ctx.translate(W/2,Math.max(ts*.9,by-bs*.78));ctx.rotate(Math.sin(k*2)*.02);txt(F.dan!=null?prim('danTitle',{b:bname(F.dan,PL())}):prim('finTitle'),0,0,ts,'#ffd24a',1);ctx.restore();}
 
 /* ================= progresión de pruebas ================= */
 const GAMES={toss:0,deliv:0,chef:0,ninja:1,memory:2,wholes:2,boss:3,topping:3,oven:4,share:5,phone:6,bento:7,puzzle:8,whole:9,measure:10};
@@ -2047,7 +2088,8 @@ function cardsDraw(rects,opts,ok,pk,state,t){
   rects.forEach((r,i)=>{const o=opts[i];if(!o)return;const sel=state!=='play'&&(i===ok||i===pk),bob=state==='play'?Math.sin(t*2+i)*3:0;
     ctx.fillStyle='rgba(0,0,0,.25)';rrect(ctx,r.x+3,r.y+6+bob,r.w,r.h,16);ctx.fill();
     ctx.fillStyle='#fffaf2';rrect(ctx,r.x,r.y+bob,r.w,r.h,16);ctx.fill();
-    ctx.lineWidth=sel?6:2;ctx.strokeStyle=sel?(i===ok?'#3d9a3f':'#e0533f'):'#e8d9c4';rrect(ctx,r.x,r.y+bob,r.w,r.h,16);ctx.stroke();
+    ctx.lineWidth=sel?6:2;ctx.strokeStyle=sel?(i===ok?OKC:BADC):'#e8d9c4';rrect(ctx,r.x,r.y+bob,r.w,r.h,16);ctx.stroke();
+    if(sel){const bx=r.x+r.w-6,by=r.y+bob+6,br=Math.max(13,r.w*.11);ctx.fillStyle=i===ok?OKC:BADC;circ(ctx,bx,by,br);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(3,br*.28);ctx.lineCap='round';ctx.beginPath();if(i===ok){ctx.moveTo(bx-br*.45,by);ctx.lineTo(bx-br*.1,by+br*.38);ctx.lineTo(bx+br*.5,by-br*.4)}else{ctx.moveTo(bx-br*.4,by-br*.4);ctx.lineTo(bx+br*.4,by+br*.4);ctx.moveTo(bx+br*.4,by-br*.4);ctx.lineTo(bx-br*.4,by+br*.4)}ctx.stroke()}
     const cw=o.cv.width/DPR,ch=o.cv.height/DPR,sc=Math.min((r.w-12)/cw,(r.h-12)/ch);ctx.drawImage(o.cv,r.x+r.w/2-cw*sc/2,r.y+bob+r.h/2-ch*sc/2,cw*sc,ch*sc)});
 }
 function wrapLines(text,font,maxW){ctx.font=font;const words=String(text).split(' '),out=[];let line='';for(const w of words){const tt=line?line+' '+w:w;if(ctx.measureText(tt).width>maxW&&line){out.push(line);line=w}else line=tt}if(line)out.push(line);return out}
@@ -2076,7 +2118,7 @@ const Quiz={
   next(){
     this.qn++;this.q=this.gen();this.state='play';this.pick=-1;this.limit=this.boss?clamp(12-RUN.belt*.6,6.5,12):0;this.tl=this.limit;const q=this.q,wd=this.wide();
     const ti=ri(0,3);let cu=this.boss?RIVAL:SENSEI;this.say=null;
-    if(this.boss){if(wd)this.say={lines:l=>T[l].bossTaunt[ti],t:2.6};else cu=Object.assign({},RIVAL,{es:RIVAL.es+' · '+T.es.bossTaunt[ti],en:RIVAL.en+' · '+T.en.bossTaunt[ti]})}
+    if(this.boss){if(wd)this.say={lines:l=>T[l].bossTaunt[ti],t:2.6};else cu=Object.assign({},RIVAL,Object.fromEntries(LANGS.map(l=>[l,RIVAL[l]+' · '+tr(l,'bossTaunt')[ti]])))}
     ticket({cust:cu,mood:this.boss?'smug':'talk',no:this.boss?null:{a:this.qn,b:this.n,k:'qnum'},prompt:l=>tr(l,q.ask),pre:q.pre,f:q.f,ex:q.ex,words:l=>q.ex?ew(q.ex,l):q.f?fw(q.f,l):'',say:l=>tr(l,q.ask)+(q.ex?' '+ew(q.ex,l):q.f?' '+fw(q.f,l):'')});
     hud();
   },
@@ -2177,14 +2219,14 @@ const Memo={
     c.open=true;this.open.push(c);SFX.flip();if(this.open.length===2)this.checkT=.85},
   update(dt){for(const c of this.cards)c.fl+=((c.open||c.done?1:0)-c.fl)*Math.min(1,dt*9);
     if(this.checkT>0){this.checkT-=dt;if(this.checkT<=0){const[a,b]=this.open;this.open=[];
-      if(a.id===b.id){a.done=b.done=true;a.open=b.open=false;this.found++;statOk(a.c);SFX.good();const R2=this.layout();for(const c of[a,b]){const r=R2[this.cards.indexOf(c)];puff(r.x+r.w/2,r.y+r.h/2,['#f5cc52','#fff','#3d9a3f'],10)}
+      if(a.id===b.id){a.done=b.done=true;a.open=b.open=false;this.found++;statOk(a.c);SFX.good();const R2=this.layout();for(const c of[a,b]){const r=R2[this.cards.indexOf(c)];puff(r.x+r.w/2,r.y+r.h/2,['#f5cc52','#fff',OKC],10)}
         if(this.found>=this.pairs){this.state='end';this.wait=1.3;mood('happy',true);SFX.done()}}
       else{a.open=b.open=false;this.mist++;statBad(a.c,a.c==='equiv'?'tip_equiv':a.c==='whole'?'tip_whole':a.c==='ops'?'tip_sum':'tip_match');SFX.bad();mood('angry')}hud()}}
     if(this.state==='end'){this.wait-=dt;if(this.wait<=0){this.state='x';const N=this.pairs;endPhase({stars:this.mist<=N*.5?3:this.mist<=N*1.25?2:1,perfect:this.mist===0})}}},
   draw(t){gameBg();const R2=this.layout();
     this.cards.forEach((c,i)=>{const r=R2[i],sx=Math.abs(Math.cos(Math.PI*c.fl)),face=c.fl>.5;ctx.save();ctx.translate(r.x+r.w/2,r.y+r.h/2);ctx.scale(Math.max(.02,sx),1);
       ctx.fillStyle='rgba(0,0,0,.28)';rrect(ctx,-r.w/2+3,-r.h/2+6,r.w,r.h,14);ctx.fill();
-      if(face){ctx.fillStyle='#fffaf2';rrect(ctx,-r.w/2,-r.h/2,r.w,r.h,14);ctx.fill();ctx.lineWidth=c.done?6:2;ctx.strokeStyle=c.done?'#3d9a3f':'#e8d9c4';ctx.stroke();
+      if(face){ctx.fillStyle='#fffaf2';rrect(ctx,-r.w/2,-r.h/2,r.w,r.h,14);ctx.fill();ctx.lineWidth=c.done?6:2;ctx.strokeStyle=c.done?OKC:'#e8d9c4';ctx.stroke();
         const cw=c.cv.width/DPR,ch=c.cv.height/DPR,sc=Math.min((r.w-14)/cw,(r.h-14)/ch);ctx.drawImage(c.cv,-cw*sc/2,-ch*sc/2,cw*sc,ch*sc)}
       else if(I('card_back')){const cb=I('card_back'),s2=Math.max(r.w,r.h)*1.02;ctx.save();rrect(ctx,-r.w/2,-r.h/2,r.w,r.h,14);ctx.clip();ctx.drawImage(cb,-s2/2,-s2/2,s2,s2);ctx.restore()}
       else{const g=ctx.createLinearGradient(0,-r.h/2,0,r.h/2);g.addColorStop(0,'#d8432c');g.addColorStop(1,'#a3261a');ctx.fillStyle=g;rrect(ctx,-r.w/2,-r.h/2,r.w,r.h,14);ctx.fill();
@@ -2236,8 +2278,8 @@ const Oven={
     for(let k=0;k<=this.max;k++){const x=this.vx(k,G);ctx.strokeStyle='#3a2418';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,ly-22);ctx.lineTo(x,ly+22);ctx.stroke();txt(String(k),x,ly+44,28,'#fff')}
     const mx=this.vx(this.pos,G),pli=I('peel');if(pli){const ph=Math.min(84,Math.max(56,H*.1)),pw=ph*138/420;ctx.drawImage(pli,mx-pw/2,ly-6-ph,pw,ph)}else{ctx.save();ctx.translate(mx,ly-30);ctx.fillStyle='#c78a4f';ctx.strokeStyle='#5a2e16';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(0,-30,18,22,0,0,TAU);ctx.fill();ctx.stroke();
     ctx.fillRect(-4,-10,8,22);ctx.strokeRect(-4,-10,8,22);ctx.fillStyle='#ffc93c';ctx.beginPath();ctx.moveTo(-10,14);ctx.lineTo(10,14);ctx.lineTo(0,26);ctx.closePath();ctx.fill();ctx.restore()}
-    if(this.state==='result'){const tx=this.vx(val(this.f),G);ctx.fillStyle='#3d9a3f';ctx.strokeStyle='#fff';ctx.lineWidth=3;circ(ctx,tx,ly,11);ctx.fill();ctx.stroke();
-      if(this.res!=='ok'){ctx.fillStyle='#e0533f';circ(ctx,mx,ly,9);ctx.fill();ctx.stroke()}
+    if(this.state==='result'){const tx=this.vx(val(this.f),G);ctx.fillStyle=OKC;ctx.strokeStyle='#fff';ctx.lineWidth=3;circ(ctx,tx,ly,11);ctx.fill();ctx.stroke();
+      if(this.res!=='ok'){ctx.fillStyle=BADC;circ(ctx,mx,ly,9);ctx.fill();ctx.stroke()}
       fracC(this.f,tx,ly+60,20)}
     if(this.state==='wait'){txt(trJ('ready3'),W/2,Math.max(G.top+20,topY),24,'#fff',1)}
   },
@@ -2386,6 +2428,323 @@ Object.assign(T.en,{tpwSet:'First time: create your teacher password (at least 4
   tpwChal:v=>'To create a new password, solve: '+v.q+' = ?',tpwChalBad:'Wrong answer',tpwShort:'It must have at least 4 characters',tpwDiff:'The two passwords do not match',
   bkH:'Progress backups',bkNote:'Download a backup of every student on this Chromebook, or load backups from other Chromebooks to gather the whole class. If a student is already here, the version with more progress is kept.',
   bkSave:'Download backup',bkLoad:'Load a backup',bkOk:v=>'Backup loaded: '+v.n+' new or updated students.',bkBad:'That file is not a Samurai Pizza backup.'});
+/* ================= ACCESIBILIDAD ================= */
+Object.assign(T.es,{langMain:'Idioma principal',langSecond:'Segundo idioma (a la vez)',langNone:'Ninguno',voiceSample:'¡Hola! Soy el Sensei Capi. Corta las pizzas que muestran tres cuartos.',
+  voiceNote:'Se usan las voces de Google del Chromebook, una por idioma.',
+  a11yH:'Accesibilidad',a11yBig:'Letra más grande',a11yCb:'Colores para daltonismo (azul y naranja en vez de verde y rojo)',a11yCalm:'Menos movimiento (sin destellos ni confeti)',a11yKbd:'Jugar con el teclado',
+  a11yKbdNote:'Flechas: mover el cursor · Espacio: mantener pulsado para cortar o arrastrar · Enter: tocar · 1–6: elegir una tarjeta · P o Esc: pausa.',
+  clsBtn:'Mi clase',clsH:'Mi clase',clsCodeL:'Código de clase (te lo da tu maestro)',clsJoin:'Unirme a la clase',clsIn:v=>'Estás en la clase '+v.c,clsNone:'Todavía no estás en ninguna clase.',clsJoined:v=>'¡Listo! Ahora estás en la clase '+v.c+'.',clsBadCode:'Ese código no parece correcto. Pídeselo otra vez a tu maestro.',
+  clsSendH:'Entregar mi progreso',clsSendNote:'Descarga tu archivo de progreso y súbelo a la tarea de Google Classroom de tu maestro. También sirve para seguir jugando en otro Chromebook.',
+  clsSend:'Descargar mi progreso',clsLoadMine:'Cargar mi progreso',clsLoaded:'¡Progreso cargado!',
+  clsMine:'Mis clases',clsMineNote:'Crea una clase y da su código a tus alumnos. Ellos lo escriben al crear su samurái (o en «Mi clase») y te entregan su archivo de progreso. Aquí puedes cargar todos los archivos a la vez y ver cada clase por separado.',
+  clsNewPh:'Nombre de la clase (p. ej. 3.º B)',clsCreate:'Crear clase',clsCount:v=>v.n+(v.n===1?' alumno':' alumnos'),clsCopy:'Copia de la clase',clsCsv:'Notas (hoja de cálculo)',
+  clsCol:'Clase',clsAll:'Todas las clases',clsNoClass:'Sin clase',clsShow:'Mostrar:',bkBadN:v=>v.n+(v.n===1?' archivo no era':' archivos no eran')+' de Samurai Pizza.',bkTamper:v=>v.n+(v.n===1?' archivo estaba modificado y no se cargó.':' archivos estaban modificados y no se cargaron.'),
+  stripesCol:'Rayas'});
+Object.assign(T.en,{langMain:'Main language',langSecond:'Second language (at the same time)',langNone:'None',voiceSample:'Hi! I am Sensei Capi. Slice the pizzas that show three fourths.',
+  voiceNote:'The game uses the Chromebook’s Google voices, one per language.',
+  a11yH:'Accessibility',a11yBig:'Bigger text',a11yCb:'Color-blind friendly colors (blue and orange instead of green and red)',a11yCalm:'Less motion (no flashes or confetti)',a11yKbd:'Play with the keyboard',
+  a11yKbdNote:'Arrows: move the cursor · Space: hold to cut or drag · Enter: tap · 1–6: pick a card · P or Esc: pause.',
+  clsBtn:'My class',clsH:'My class',clsCodeL:'Class code (your teacher gives it to you)',clsJoin:'Join the class',clsIn:v=>'You are in class '+v.c,clsNone:'You are not in a class yet.',clsJoined:v=>'Done! You are now in class '+v.c+'.',clsBadCode:'That code does not look right. Ask your teacher again.',
+  clsSendH:'Turn in my progress',clsSendNote:'Download your progress file and upload it to your teacher’s Google Classroom assignment. You can also use it to keep playing on another Chromebook.',
+  clsSend:'Download my progress',clsLoadMine:'Load my progress',clsLoaded:'Progress loaded!',
+  clsMine:'My classes',clsMineNote:'Create a class and give its code to your students. They type it when they create their samurai (or in “My class”) and turn in their progress file. Here you can load all the files at once and see each class separately.',
+  clsNewPh:'Class name (e.g. 3B)',clsCreate:'Create class',clsCount:v=>v.n+(v.n===1?' student':' students'),clsCopy:'Class backup',clsCsv:'Grades (spreadsheet)',
+  clsCol:'Class',clsAll:'All classes',clsNoClass:'No class',clsShow:'Show:',bkBadN:v=>v.n+(v.n===1?' file was not':' files were not')+' from Samurai Pizza.',bkTamper:v=>v.n+(v.n===1?' file had been edited and was not loaded.':' files had been edited and were not loaded.'),
+  stripesCol:'Stripes'});
+
+function applyA11y(){const a=S.a11y;document.body.classList.toggle('big',!!a.big);document.body.classList.toggle('calm',!!a.calm);document.body.classList.toggle('cb',!!a.cb);
+  OKC=a.cb?'#1f6fd1':'#3d9a3f';BADC=a.cb?'#e08a00':'#e0533f'}
+function renderA11y(){const box=$('#a11yBox');if(!box)return;box.textContent='';const h=document.createElement('h2');setBi(h,'a11yH');box.append(h);
+  for(const[k,key]of[['big','a11yBig'],['cb','a11yCb'],['calm','a11yCalm'],['kbd','a11yKbd']]){const lb=document.createElement('label');lb.className='chk';const c=document.createElement('input');c.type='checkbox';c.id='a11y_'+k;c.checked=!!S.a11y[k];
+    c.addEventListener('change',()=>{S.a11y[k]=c.checked;save();applyA11y();if(k==='kbd'&&c.checked)kcReset()});const sp=document.createElement('span');setBi(sp,key);lb.append(c,sp);box.append(lb)}
+  const n=document.createElement('p');n.className='note';setBi(n,'a11yKbdNote');box.append(n)}
+
+/* Cursor de teclado: las flechas lo mueven y Espacio/Enter hacen de dedo, así todas las pruebas se pueden jugar sin ratón */
+const KC={x:0,y:0,dn:false,id:0,last:null,keys:{},hold:0,ok:false};
+function kcReset(){KC.x=W/2;KC.y=H*.6;KC.ok=true}
+function kcPt(){return{x:KC.x,y:KC.y,t:performance.now(),id:KC.id}}
+const BLADE=()=>PH===Ninja||PH===Chef||PH===Quiz||PH===Share;
+function kcDown(){if(!PH||!RUN||RUN.paused)return;if(!KC.ok)kcReset();KC.id=++strokeN;const p=kcPt();KC.dn=true;KC.last=p;if(BLADE())blade.push(p);PH.down&&PH.down(p,KC.id)}
+function kcUp(){if(!KC.dn)return;KC.dn=false;if(PH&&RUN&&!RUN.paused&&PH.up)PH.up(kcPt(),KC.id)}
+function kcStep(dt){if(!KC.ok)kcReset();const k=KC.keys,dx=(k.ArrowRight?1:0)-(k.ArrowLeft?1:0),dy=(k.ArrowDown?1:0)-(k.ArrowUp?1:0);
+  if(!dx&&!dy){KC.hold=0;return}KC.hold+=dt;const sp=(KC.hold>.45?720:300)*dt;KC.x=clamp(KC.x+dx*sp,4,W-4);KC.y=clamp(KC.y+dy*sp,4,H-4);const p=kcPt();
+  if(RUN.paused||!PH)return;if(KC.dn){if(BLADE()){blade.push(p);bladeSpark(p);katTrack(p)}PH.move&&PH.move(KC.last,p,KC.id);KC.last=p}PH.hover&&PH.hover(p)}
+function kcDraw(t){const r=KC.dn?16:20;ctx.save();ctx.lineWidth=6;ctx.strokeStyle='rgba(30,12,4,.85)';circ(ctx,KC.x,KC.y,r);ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle=KC.dn?'#ffd24a':'#fff';circ(ctx,KC.x,KC.y,r);ctx.stroke();
+  ctx.beginPath();for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]]){ctx.moveTo(KC.x+a*(r+4),KC.y+b*(r+4));ctx.lineTo(KC.x+a*(r+12),KC.y+b*(r+12))}ctx.stroke();if(KC.dn){ctx.fillStyle='rgba(255,210,74,.35)';circ(ctx,KC.x,KC.y,r);ctx.fill()}ctx.restore()}
+/* Tecla 1–6: elegir la tarjeta (o fila) n.º n en las pruebas de elegir */
+function pickByKey(n){if(!PH||!RUN||RUN.paused||!PH.geo)return false;let G=null;try{G=PH.geo()}catch(e){return false}const list=G&&(G.rects||G.rows);if(!list||!list[n])return false;const r=list[n];
+  const p={x:r.x+r.w/2,y:r.y+r.h/2,t:performance.now(),id:++strokeN};PH.down&&PH.down(p,p.id);PH.up&&PH.up(p,p.id);return true}
+function gameKeys(e){const free=!$$('.ov:not([hidden])').length&&$('#introV').hidden;if(!free||!PH||!RUN)return false;
+  if(/^[1-6]$/.test(e.key)&&!PH.key){if(pickByKey(+e.key-1)){e.preventDefault();return true}}
+  if(!S.a11y.kbd)return false;
+  if(/^Arrow/.test(e.key)){KC.keys[e.key]=true;e.preventDefault();return true}
+  if(e.key===' '){e.preventDefault();if(!e.repeat)kcDown();return true}
+  if(e.key==='Enter'){e.preventDefault();if(!e.repeat){kcDown();kcUp()}return true}
+  return false}
+document.addEventListener('keyup',e=>{if(/^Arrow/.test(e.key))KC.keys[e.key]=false;if(e.key===' '&&S.a11y.kbd)kcUp()});
+
+/* ================= CLASES ================= */
+const normCls=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+const fmtCls=c=>c&&c.length===6?c.slice(0,3)+'-'+c.slice(3):c||'';
+function clsLabel(c){const k=S.classes.find(x=>x.code===c);return(k?k.name+' · ':'')+fmtCls(c)}
+function newClsCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ';let c;do{c='';for(let i=0;i<3;i++)c+=A[Math.floor(rand()*A.length)];c+=String(ri(100,999))}while(S.classes.some(x=>x.code===c));return c}
+let TF='*';
+function teachList(){return S.profiles.filter(q=>TF==='*'||(TF==='-'?!q.cls:q.cls===TF))}
+const safeName=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'samurai';
+function csvFile(list,tag){const esc=v=>'"'+String(v).replace(/"/g,'""')+'"',head=['student','clsCol','beltCol','stripesCol','streak','medals',...CONCEPTS.map(c=>'c_'+c)].map(k=>prim(k));
+  const rows=list.map(q=>[q.name,q.cls?clsLabel(q.cls):'',q.done>0?BELTS[q.done-1][PL()]:prim('apprentice'),q.stripe||0,q.kata.streak||0,q.medals.length,...CONCEPTS.map(c=>{const st=q.stats[c],tot=st?st.ok+st.bad:0;return tot?Math.round(st.ok/tot*100)+'%':''})]);
+  const blob=new Blob(['\ufeff'+[head,...rows].map(r=>r.map(esc).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='samurai-pizza_'+safeName(tag)+'_'+dstr(new Date())+'.csv';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function teachClasses(box){const sec=document.createElement('div');sec.className='bkp';const h=document.createElement('h2');setBi(h,'clsMine');const p=document.createElement('p');p.className='note';setBi(p,'clsMineNote');sec.append(h,p);
+  const codes=[...new Set([...S.classes.map(c=>c.code),...S.profiles.map(q=>q.cls).filter(Boolean)])];
+  for(const code of codes){const k=S.classes.find(x=>x.code===code),list=S.profiles.filter(q=>q.cls===code),d=document.createElement('div');d.className='cls';
+    const t=document.createElement('h3');t.textContent=(k?k.name:'')+' ';const cd=document.createElement('span');cd.className='clsCode';cd.textContent=fmtCls(code);t.append(cd);
+    const n=document.createElement('p');n.className='note';setBi(n,'clsCount',{n:list.length});const row=document.createElement('div');row.className='row';
+    const b1=document.createElement('button');b1.className='play sec mid';setBi(b1,'clsCopy');b1.onclick=()=>backupFile(list,'samurai-pizza_'+code+'_'+dstr(new Date())+'.json');
+    const b2=document.createElement('button');b2.className='play sec mid';setBi(b2,'clsCsv');b2.onclick=()=>csvFile(list,(k?k.name+'-':'')+code);row.append(b1,b2);d.append(t,n,row);sec.append(d)}
+  const nr=document.createElement('div');nr.className='row';const inp=document.createElement('input');inp.id='newCls';inp.maxLength=24;inp.placeholder=prim('clsNewPh');inp.style.textTransform='none';
+  inp.addEventListener('keydown',e=>e.stopPropagation());const bc=document.createElement('button');bc.className='play mid';bc.id='clsCreate';setBi(bc,'clsCreate');
+  bc.onclick=()=>{const nm=inp.value.trim().slice(0,24);if(!nm){inp.focus();return}S.classes.push({code:newClsCode(),name:nm});save();showTeach()};nr.append(inp,bc);sec.append(nr);
+  const fl=document.createElement('p');const lb=document.createElement('b');setBi(lb,'clsShow');const sel=document.createElement('select');sel.id='teachFilter';
+  for(const[v,txt]of[['*',prim('clsAll')],...codes.map(c=>[c,clsLabel(c)]),['-',prim('clsNoClass')]]){const o=document.createElement('option');o.value=v;o.textContent=txt;sel.append(o)}sel.value=codes.includes(TF)||TF==='-'?TF:'*';TF=sel.value;
+  sel.onchange=()=>{TF=sel.value;showTeach()};fl.append(lb,' ',sel);sec.append(fl);box.append(sec)}
+function showCls(){if(!P)return;hideOv();$('#clsOv').hidden=false;$('#clsCode').value=P.cls?fmtCls(P.cls):'';$('#clsMsg').textContent='';
+  if(P.cls)setBi($('#clsCur'),'clsIn',{c:fmtCls(P.cls)});else setBi($('#clsCur'),'clsNone')}
+$('#clsBtn').addEventListener('click',showCls);
+$('#clsClose').addEventListener('click',()=>{$('#clsOv').hidden=true;toHub()});
+$('#clsCode').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('#clsJoin').click()});
+$('#pcls').addEventListener('keydown',e=>e.stopPropagation());
+$('#clsJoin').addEventListener('click',()=>{const c=normCls($('#clsCode').value);if(c.length<4){$('#clsMsg').textContent=trJ('clsBadCode');SFX.bad();return}
+  P.cls=c;S.lastCls=fmtCls(c);save();SFX.good();$('#clsMsg').textContent=trJ('clsJoined',{c:fmtCls(c)});setBi($('#clsCur'),'clsIn',{c:fmtCls(c)})});
+$('#clsSend').addEventListener('click',()=>backupFile([P],'samurai-pizza_'+safeName(P.name)+'_'+(P.cls||'sin-clase')+'.json'));
+$('#clsLoadMine').addEventListener('click',()=>$('#clsFile').click());
+$('#clsFile').addEventListener('change',async()=>{const f=$('#clsFile').files[0];if(!f)return;let k=-1;try{k=mergeBackup(JSON.parse(await f.text()))}catch(e){}
+  $('#clsMsg').textContent=k===-2?trJ('bkTamper',{n:1}):k<0?trJ('bkBad'):trJ('clsLoaded');$('#clsFile').value=''});
+
+/* ================= IDIOMAS: japonés (ja) ================= */
+T.ja=T.ja||{};Object.assign(T.ja,{
+  title:'サムライ・ピザ',tagline:'ぶんすうアカデミー',pickBelt:'おびをえらぼう',beltName:v=>v.b.includes('段')?v.b:v.b+'おび',apprentice:'みならい',yourShop:'あなたのおみせ:',startShift:'しごとをはじめる',
+  exam:v=>(v.b.includes('段')?v.b:v.b+'おび')+'のしけん',review:v=>(v.b.includes('段')?v.b:v.b+'おび')+'のふくしゅう',practiceH:'じゆうれんしゅう',duel:'たいけつ: 2人',shop:'おみせ',settings:'せってい',langH:'ことば',
+  voiceOpt:'ちゅうもんをこえでよむ',teacher:'せんせいモード: ぜんぶのおびをひらく',reset:'しんちょくをぜんぶけす',resetSure:'もういちどおすと ぜんぶきえます',
+  std:'3年生 · 等しい部分、数直線の上の分数、等しい分数、分数のくらべ方 (3.NF.1, 3.NF.2, 3.NF.3)。',
+  ph_toss:'とぶピザきじ',ph_chef:'シェフのカット',ph_ninja:'ピザかたな',ph_deliv:'はいたつ',
+  how_toss:'したで おきゃくさんの ほしいトッピングを えらぼう。きじを タップすると しゅりけんが とぶよ。しゅりけん1つで 1つの ぶぶんが うまる。ちょうどいい ぶぶんの きじを さがそう。',
+  how_chef:'ピザの まんなかを とおるように スワイプして きろう。ちゅうもんどおりの 等しい ぶぶんに したら「だす」を おそう。',
+  how_ninja:'ちゅうもんの ピザだけを タップか スワイプで きろう。まちがえると ライフが へるよ。こげた ピザは きらないで!',
+  how_deliv:'トラックが はこを のせて しゅっぱつ。はこには おきゃくさんの じゅうしょが みちの ぶんすうで かいてある。みちは 数直線だよ。それぞれの はこを ただしい いえに とどけよう。はやいと チップが もらえる!',
+  how_duel:'それぞれ じぶんの がめんの はんぶんで きるよ。6つの ちゅうもんの あと てんすうが おおい ほうの かち。まちがえると てんすうが へるよ。',
+  phaseOf:v=>'ステージ '+v.a+' / '+v.b,prevStars:v=>'まえの ステージ: ',ready:'じゅんび OK!',score:'てんすう',ammo:'しゅりけん',parts:v=>'ぶぶん: '+v.n,undo:'もどす',serve:'だす',order:v=>'ちゅうもん '+v.a+' / '+v.b,
+  toss_p:'ほしいのは',toss_w:v=>v.i+'の '+v.f,wrongIng:v=>v.i+'って いったのに!',wrongDough:v=>'この きじは '+v.p+'だよ',noAmmo:'しゅりけんが ない!',
+  chef_parts:v=>v.k+'つの 等しい ぶぶんに きって',chef_unit:'1きれは これ',chefCount:v=>v.k+'つって いったのに '+v.p+'つ あるよ',chefUneq:'ぶぶんが 等しく ない!',chefCenter:'まんなかを とおって きろう',chefEdge:'もっと ふちの ちかくを タップ',chefEasy:'ヒント: ふちを クリックしても きれるよ',chefMax:'きりすぎだよ',
+  p_match:'これを しめす ピザを きろう',p_equiv:'これと 等しい ピザを きろう',p_whole:'まるごと 1まいの ピザを きろう',p_greater:'これより 大きい ピザを きろう',burnt:'こげた! −10',thatIs:'それは',escaped:'にげた',golden:'スローモーション!',combo:v=>'コンボ x'+v.n+'!',
+  deliv_p:'わたしの いえは',deliv_w:v=>'みちの '+v.f,delivOk:'とどいた!',delivNo:v=>'ほんとうは '+v.f+'だった',youAt:v=>v.f+'で とまったよ',
+  happy:['おいしい!','ありがとう!','かんぺき!','さいこう!'],angry:['ちがう!','あれれ!','うーん…','ちゅうもんと ちがう!'],
+  done:'できあがり!',doneSub:v=>v.b+'まいの うち '+v.a+'まい きったよ',perfect:'かんぺきな ちゅうもん +20',paused:'いちじていし',resume:'つづける',exit:'おみせに もどる',resTitle:'しごと おわり!',resPractice:'れんしゅう おわり!',
+  total:v=>'ほし '+v.a+' / '+v.b,coinsWon:v=>'+'+v.n+' コイン',earned:v=>(v.b.includes('段')?v.b:v.b+'おび')+'を ゲット!',needMore:v=>'おびには ほしが '+v.n+'こ ひつようだよ。もういちど!',grow:v=>'おみせが 大きく なった! いまは: '+v.v,master:'あなたは ピザの だいめいじん!',
+  again:'もういちど',toHub:'おみせに もどる',revH:'ふくしゅう',revNinja:v=>'ちゅうもん '+v.w+' → きったのは '+v.g,revDough:v=>'ちゅうもん '+v.w+' → きじは '+v.p,revDeliv:v=>'いえは '+v.w+' → とまったのは '+v.g,revChef:v=>v.k+'つの ちゅうもん → '+v.p+'つ',revUneq:v=>v.k+'つの ちゅうもん → 等しく ない',
+  p1:'プレイヤー1',p2:'プレイヤー2',wins:v=>v.p+'の かち!',tie:'ひきわけ!',duelTitle:'たいけつ おわり!',ingsH:'トッピング',decorH:'かざり',owned:'もってる',coins:'コイン',whole:'まるごと 1まい',say:'ちゅうもんを きく',sound:'おと',pause:'いちじていし',hear:'きく',
+  newGame:'はじめから',loadGame:'つづきから',credits:'クレジット',backTitle:'メインメニュー',cr_idea:'アイデアと ディレクション',cr_music:'おんがく',cr_code:'プログラムと ゲームデザイン',cr_art:'アートディレクション',cr_thanks:'スペシャルサンクス',crFoot:'3年生で ぶんすうを まなぶ ゲームです。あそんでくれて ありがとう!',
+  bossIntro:'おれは ローニン・ルッコラ! みならい、ぶんすうの ちからを みせてもらおう。',foxOuch:['いたた、ルッコラが!','まぐれだ!','ぐぬぬ!'],foxHa:['はっはっは! はずれ!','おそい おそい!','その ピザは おれのだ!'],foxWin:'はは! きょうは おれの かちだ。もっと しゅぎょうして こい。',foxLose:'まけた… おまえは ほんものの ピザざむらいだ。',
+  senseiEnd:'いい しゅぎょうだった! また あした。',tapSkip:'タップして スタート',ph_memory:'ピザの ペア',how_memory:'カードを 2まい めくろう。おなじ ぶんすうなら ひらいたまま。すくない まちがいで ペアを ぜんぶ みつけよう!',mem_p:'ペアを さがそう',mem_w1:'すうじと その ピザ',mem_w2:'すうじと その ピザ、または 等しい 2つの ピザ',pairs:'ペア',
+  ph_oven:'かんぺきな やきかげん',how_oven:'ピールが 数直線の うえを うごくよ。ちゅうもんの ぶんすうに きた しゅんかんに「だす」を おそう。なまやけも こげこげも ダメ!',oven_p:'ここで ピザを だして',oven_w:v=>'数直線の '+v.f,perfectBake:'ちょうど いい!',rawBake:'はやすぎ: なまやけ!',burntBake:'おそすぎ: こげた!',ready3:'よーい…',ovenBtn:'ピザを だす!',
+  tip_oven:'おす まえに 数直線で ぶんすうの ばしょを みつけよう。0から ジャンプを かぞえてね。',ph_share:'なかよく わけよう',how_share:'テーブルの ともだちで ピザを 等しく わけよう。1人 どれだけ もらえる?',
+  share_p:v=>'ともだちは '+v.k+'人、ピザは '+v.m+'まい。',share_w:'1人 どれだけ もらえる?',eachGets:'1人ぶんは',tip_share:'ピザを それぞれ ともだちの 人数で きろう。1人は どの ピザからも 1きれ もらえるよ。',
+  boxOf:v=>'はこ '+v.a+' / '+v.b,notMine:'これは わたしの ピザじゃない!',tipBonus:v=>'チップ +'+v.n,tipL:'チップ',deliveries:'はいたつ',newTrial:'あたらしい ちょうせん!',unlockAt:v=>(v.b.includes('段')?v.b:v.b+'おび')+'で ひらく',newIng:v=>'せんせいから あたらしい トッピング: '+v.i,
+  voiceEs:'スペインごの こえ',voiceEn:'えいごの こえ',voiceAuto:'じどう',test:'ためす',voiceNote:'Chromebook の Google の こえを つかいます。ことばごとに 1つ。',voiceSample:'こんにちは! カピせんせい だよ。4分の3を しめす ピザを きろう。',
+  qnum:v=>'もんだい '+v.a+' / '+v.b,faceL:'かおを えらぼう',who:'きょう しゅぎょうするのは だれ?',newStudent:'あたらしい せいと',nameL:'なまえ',skinL:'はだ',hairL:'かみ',hbL:'はちまき',create:'さむらいを つくる',cancel:'やめる',change:'せいとを かえる',
+  kata:'まいにちの かた',ph_kata:'まいにちの かた',kataSub:v=>(v.done?'きょうは できた · ':'')+'れんぞく: '+v.s+'日',how_kata:'せんせいと 10もんの クイズ。まいにち つづけると れんぞくきろくが のびるよ。',
+  book:'わたしの さむらいの 本',scrollsH:'わざの まきもの',medalsH:'めいよの メダル',scrollLocked:'せんせいの じゅぎょうを おえると ひらくよ',lesson:'せんせいの じゅぎょう',next:'つぎへ',tryIt:'やってみよう!',lessonOk:'よくできました! この わざの まきものを ゲット。',toTrain:'しゅぎょう しよう!',back:'もどる',
+  ph_boss:'ローニン・ルッコラと たいけつ',how_boss:'ローニン・ルッコラが ちょうせんしてくる。じかんぎれの まえに ただしい こたえを きるか タップしよう。ルッコラの はっぱを ぜんぶ とろう!',
+  bossTaunt:['これは とけないだろう!','これは むずかしいぞ!','おれには かてない!','かくごしろ!'],bossWin:'ローニン・ルッコラに かった!',bossLose:'こんかいは ローニン・ルッコラの かち',
+  q_match:'どれが これ?',q_whole:'まるごと 1まいは どれ?',q_equiv:'これと 等しいのは どれ?',q_greater:'大きいのは どれ?',q_line:'これを しめす 数直線は どれ?',q_parts:'等しい ぶぶんに なっているのは どれ?',timeUp:'じかんぎれ!',medal:v=>'めいよの メダル: '+v.m+'!',
+  teachBtn:'せんせいの パネル',teachH:'せんせいの パネル',teachNote:'せいとごとの ないようべつ せいかいりつ。データは この きかいだけに ほぞんされます。',student:'せいと',beltCol:'おび',streak:'れんぞく',medals:'メダル',topErr:'よくある まちがい',del:'せいとを けす',delSure:'ほんとうに? もういちど おすと けします',noStudents:'まだ せいとが いません。',
+  c_parts:'等しい ぶぶん',c_ident:'よみとり',c_whole:'まるごと',c_equiv:'等しい ぶんすう',c_compare:'くらべる',c_line:'数直線',katanasH:'かたな',equip:'そうび',equipped:'そうびちゅう',resetMe:'この せいとの しんちょくを けす',resKata:'かた おわり!',streakNow:v=>'れんぞく: '+v.s+'日',
+  tip_toss:'下の すうじは きじの ぶぶんの かず。上の すうじは なげる しゅりけんの かず。',tip_tossIng:'ちゅうもんの トッピングを みて、なげる まえに 下で えらぼう。',tip_chef:'まんなかを とおって きろう。1かい きると 2つに なる。4つには 2かい きるよ。',
+  tip_match:'ぜんぶの ぶぶん(下の すうじ)を かぞえて、つぎに もっている かず(上の すうじ)を かぞえよう。',tip_equiv:'きりかたが ちがっても、ピザの りょうが おなじものを さがそう。',tip_whole:'まるごと 1まいは かけていない ピザだよ。',
+  tip_greater:'下が おなじなら 上が 大きい ほうが 大きい。上が おなじなら ぶぶんが すくない ピザの ほうが 大きい。',tip_deliv:'0から ジャンプを かぞえよう。下の すうじは 1を いくつに わけたかを あらわすよ。',tip_parts:'等しい ぶぶんとは どの きれも おなじ 大きさ ということ。',
+  p_sum:'これと 等しい ピザを きろう',p_sub:'これと 等しい ピザを きろう',q_sum:'いくつ?',q_sub:'いくつ?',toss_w2:v=>v.i+'の '+v.a+' と '+v.j+'の '+v.b,tooMuch:v=>v.i+'は もう じゅうぶん!',wholeW:'(まるごと 1まい)',
+  share_inv_p:v=>'1人 '+v.f+'まい たべるよ。ピザは '+v.m+'まい。',share_inv_w:'なん人 たべられる?',share_eq_w:v=>'1人ぶんは '+v.f+'。ほかに 等しい ぶんすうは どれ?',friendsN:v=>v.n+'人',
+  tip_shareInv:'きれが ぜんぶで いくつ あるか かぞえよう。1人 1きれずつ だよ。',tip_shareEq:'すうじが ちがっても、ピザの りょうが おなじ ぶんすうを さがそう。',
+  stripeShift:v=>'しゅぎょう · ライン '+v.a+' / 2',stripeEarned:v=>(v.b.includes('段')?v.b:v.b+'おび')+'の ライン '+v.a+' / 2 を ゲット!',stripeNext:'ラインが 2本で おびの しけんが うけられるよ。',stripeL:v=>'ライン '+v.a+'/2',techTag:v=>'つかう わざ: '+v.t,
+  pinH:'せんせいの パスワード',pinSub:'せんせい せんよう。',pinBad:'パスワードが ちがいます',pinDel:'けす',cr_lorenzo:'もとの サムライ・ピザの え',cr_nb:'アートと イラスト',cr_font:'フォント',cr_lic:'ゲームの ライセンス(おんがくと フォントは それぞれの ライセンス)',
+  beltsH:'おびと だん',diplomaH:'しょうじょう',seeDiploma:'しょうじょうを みる',dipLocked:'くろおびを とると しょうじょうが もらえるよ。',count:v=>v.a+' / '+v.b,bookSub:v=>'まきもの '+v.s+' · メダル '+v.m+' · かたな '+v.k,
+  finTitle:'ピザの だいめいじん!',finSub:v=>v.n+'、くろおび ゲット!',finUnlock:'ひらいたもの: だん(ぶんすうの たしざんと ひきざん)、きんの かたな、しょうじょう。',cont:'つづける',dipTitle:'ピザだいめいじん しょうじょう',dipGiven:'この しょうじょうを おくります',
+  dipFor:'サムライ・ピザ アカデミーで ぶんすうを マスターした ことを たたえて: 等しい ぶぶん、まるごと、等しい ぶんすう、くらべかた、数直線。',dipSign2sub:'(しぶしぶ)',dipDate:v=>'ひづけ: '+v.d,music:'おんがく',skip:'イントロを とばす',unmute:'おとを だす',
+  stdDan:'だん: おなじ ぶんぼの ぶんすうの たしざんと ひきざん (4.NF.3、4年生の ないようを チャレンジとして)。',c_ops:'たしざんと ひきざん',tip_sum:'上の すうじだけ たそう。下の すうじは そのまま: きれの 大きさは かわらないよ。',tip_sub:'上の すうじだけ ひこう。下の すうじは そのまま。',danUnlocked:'だんが ひらいた!',goldBand:'きんの はちまき',
+  ph_topping:'トッピング',how_topping:'ピザは もう きってあるよ。ちゅうもんの トッピングを のせる きれを タップして、「だす」を おそう。',top_p:v=>'ピザの この ぶぶんに '+v.i+'を のせて:',topBad:v=>v.a+'って いったのに '+v.b+'だよ',topCnt:v=>'トッピングあり: '+v.a+' / '+v.b,
+  tip_topping:'下の すうじは ピザの ぶぶんの かず。上の すうじは トッピングを のせる かず。',tip_toppingEq:'ちゅうもんより きれが おおいときは 等しい ぶんすうを つかおう: 2分の1 = 4分の2 = 8分の4。',
+  ph_phone:'でんわの ちゅうもん',how_phone:'でんわが なってる! ちゅうもんを きいて ただしい ピザを えらぼう。でんわを タップすると もういちど きけるよ。',phone_p:'ちゅうもんを きいてね…',phone_w:'どの ピザを ちゅうもんした?',phone_say:v=>'もしもし! ピザを '+v.f+' ください。',phone_tap:'でんわを タップして もういちど きく',
+  tip_phone:'よく きこう: 「4分の」は 4つに わけた ぶぶん、「3分の」は 3つに わけた ぶぶん。「の」の あとの すうじが きれの かずだよ。',
+  ph_bento:'さむらい べんとう',how_bento:'ミニピザを タップして からい ソースを かけよう。ちゅうもんの ぶんすうの ぶんだけ かけて「だす」を おそう。',bento_p:v=>'ミニピザが '+v.t+'こ。からい ソースを かけるのは',bentoBad:v=>'ソースが '+v.g+'こ。それは '+v.t+'この '+v.f+'じゃないよ',bentoOk:v=>v.t+'この '+v.f+' = '+v.g,bentoCnt:v=>'ソースあり: '+v.a+' / '+v.b,
+  tip_bento:'下の すうじの かずだけ 等しい グループを つくろう。それから 上の すうじの かずの グループに ソースを かけよう。',
+  ph_puzzle:'ピザパズル',how_puzzle:'トレーの きれで ピザを うめよう。きれを タップすると おけるよ。すきまなく、せんせいが いった かずの きれで まるごと 1まいに しよう。えらぶ まえに たしざん!',puz_p:'まるごと 1まいに しよう',puz_pk:v=>v.k+'きれで まるごと 1まいに しよう',puz_wk:'きれを たそう: 下の すうじは そのまま',puzK:v=>'ちょうど '+v.k+'きれ じゃないと だめ',puzLeft:v=>'つかった きれ: '+v.a+' / '+v.b,puz_w:'すきまも あまりも なし',puzNo:'はいらない!',puzGap:'まだ すきまが あるよ',
+  tip_puzzle:'8分の(6分の、4分の)いくつが たりないか かぞえよう。上の すうじを たして ちょうど その かずに なる きれを さがそう: 8分の3 + 8分の2 = 8分の5。',
+  ph_whole:'もとの ピザは どれ?',how_whole:'カピせんせいが ピザの 1きれを もっているよ。それが なん分の いくつか おしえてくれる。もとの まるごとの ピザは どの トレー?',whole_p:'この きれは ピザの この ぶぶんだよ:',whole_w:'まるごとの ピザは どれ?',wholeOk:v=>v.f+'が '+v.k+'こで まるごと 1まい',
+  tip_wholeP:'きれが 3分の1なら まるごとの ピザは その きれ 3こぶん。3分の2なら 3分の1は その きれの はんぶん。',c_set:'あつまりの ぶんすう',redoMsg:'おしい! つづけるには ほしが 2こ ひつようだよ。おちついて もういちど。',exclGift:v=>v.b+'の ごほうび',
+  danTitle:v=>v.b.split(' · ').pop()+' たっせい!',danSub:v=>'おめでとう、'+v.n+'! これで '+v.b.split(' · ').pop()+'だよ。すごい ピザざむらい!',danGift:v=>'ごほうび: '+v.g+'。',cfgClose:'とじる',
+  tpwSet:'はじめて: せんせいの パスワードを つくって(4もじ いじょう)2かい いれて ください。せいとに みられないように。',tpwLogin:'せんせいの パスワードを いれて ください。',tpwGo:'はいる',tpwForgot:'パスワードを わすれた',tpwChal:v=>'あたらしい パスワードを つくるには とこう: '+v.q+' = ?',tpwChalBad:'こたえが ちがいます',tpwShort:'4もじ いじょうに して ください',tpwDiff:'2つの パスワードが ちがいます',
+  bkH:'しんちょくの コピー',bkNote:'この Chromebook の ぜんいんの コピーを ダウンロードしたり、ほかの Chromebook の コピーを よみこんで クラスを まとめたり できます。おなじ せいとが いたら しんちょくが おおい ほうを のこします。',bkSave:'コピーを ダウンロード',bkLoad:'コピーを よみこむ',bkOk:v=>'よみこみ かんりょう: あたらしい / こうしんした せいと '+v.n+'人。',bkBad:'その ファイルは サムライ・ピザの コピーでは ありません。',
+  ph_wholes:'オーブンの まるごとピザ',how_wholes:'オーブンから ピザが でてくるよ。まるごとの ピザが いくつ あって、それぞれ いくつに きってあるか みて こたえよう。',wh_q1:'トレーの ピザは なん分の いくつ?',wh_q2:v=>'ピザが '+v.f+'。まるごと なんまい?',wh_q3:'ピザは きってないよ。ぶんすうで いうと?',wh_w:'まるごとの ピザを かぞえよう',whOk:v=>v.a+' = '+v.b,
+  tip_wholes:'上と 下の すうじが おなじ(4分の4)なら まるごと 1まい。4分の8は 2まい、きってない ピザ 3まいは 1分の3。',
+  ph_measure:'パニーニを はかろう',how_measure:'パニーニや ピアディーナを ものさしで はかろう: おわる ところを タップ。それから ドットプロットの その ながさの うえに Xを かこう。',me_p:v=>v.n+'を ものさしで はかろう',me_w:'おわる ところで ものさしを タップ',me_plot:'こんどは ドットプロットに Xを かこう',me_in:'インチ',me_bad:'ものさしの めもりを もういちど みよう',me_badp:'ドットプロットで おなじ ながさを さがそう',me_n0:'パニーニ',me_n1:'ピアディーナ',me_tit:'ながさ(インチ)',
+  tip_measure:'ものさしの すうじと すうじの あいだには 等しい めもりが 4つ。1つは 4分の1インチ。まんなかの めもりは 2分の1。',c_meas:'はかる',
+  langMain:'メインの ことば',langSecond:'2つめの ことば(どうじに)',langNone:'なし',a11yH:'アクセシビリティ',a11yBig:'もじを 大きく',a11yCb:'しきかくに やさしい いろ(みどりと あかの かわりに あおと オレンジ)',a11yCalm:'うごきを へらす(ひかりや かみふぶき なし)',a11yKbd:'キーボードで あそぶ',
+  a11yKbdNote:'やじるし: カーソルを うごかす · スペース: おしたままで きる・ひっぱる · Enter: タップ · 1〜6: カードを えらぶ · P か Esc: いちじていし。',
+  clsBtn:'わたしの クラス',clsH:'わたしの クラス',clsCodeL:'クラスコード(せんせいに もらってね)',clsJoin:'クラスに はいる',clsIn:v=>'クラス '+v.c+' に いるよ',clsNone:'まだ クラスに はいって いないよ。',clsJoined:v=>'OK! クラス '+v.c+' に はいったよ。',clsBadCode:'その コードは ちがうみたい。せんせいに もういちど きいてね。',
+  clsSendH:'しんちょくを ていしゅつ',clsSendNote:'しんちょくの ファイルを ダウンロードして、せんせいの Google Classroom の かだいに アップロードしよう。ほかの Chromebook で つづきを あそぶ ときにも つかえるよ。',clsSend:'しんちょくを ダウンロード',clsLoadMine:'しんちょくを よみこむ',clsLoaded:'しんちょくを よみこんだよ!',
+  clsMine:'わたしの クラス(せんせい)',clsMineNote:'クラスを つくって コードを せいとに つたえましょう。せいとは さむらいを つくる ときか「わたしの クラス」で コードを いれ、しんちょくファイルを ていしゅつします。ここで ぜんぶの ファイルを まとめて よみこみ、クラスごとに みられます。',
+  clsNewPh:'クラスの なまえ(れい: 3年B組)',clsCreate:'クラスを つくる',clsCount:v=>'せいと '+v.n+'人',clsCopy:'クラスの コピー',clsCsv:'せいせき(ひょうけいさん)',clsCol:'クラス',clsAll:'すべての クラス',clsNoClass:'クラス なし',clsShow:'ひょうじ:',
+  bkBadN:v=>v.n+'この ファイルは サムライ・ピザの ものでは ありませんでした。',bkTamper:v=>v.n+'この ファイルは かきかえられていたので よみこみませんでした。',stripesCol:'ライン'
+});
+
+/* ================= IDIOMAS: italiano (it) ================= */
+T.it=T.it||{};Object.assign(T.it,{
+  title:'Samurai Pizza',tagline:'Accademia delle frazioni',pickBelt:'Scegli una cintura',beltName:v=>'Cintura '+v.b,apprentice:'Apprendista',yourShop:'La tua attività:',startShift:'Inizia il turno',
+  exam:v=>'Esame cintura '+v.b,review:v=>'Ripasso cintura '+v.b,practiceH:'Allenamento libero',duel:'Duello: 2 giocatori',shop:'Negozio',settings:'Impostazioni',langH:'Lingua',
+  voiceOpt:'Leggi gli ordini ad alta voce',teacher:'Modalità insegnante: tutte le cinture sbloccate',reset:'Cancella tutti i progressi',resetSure:'Tocca di nuovo per cancellare tutto',
+  std:'Classe terza · parti uguali, frazioni sulla linea dei numeri, equivalenza e confronto (3.NF.1, 3.NF.2, 3.NF.3).',
+  ph_toss:'Impasto volante',ph_chef:'Il taglio dello chef',ph_ninja:'Katana della pizza',ph_deliv:'Consegna',
+  how_toss:'Scegli qui sotto l’ingrediente che vuole il cliente. Tocca un impasto per lanciare uno shuriken: ogni shuriken riempie una parte. Cerca gli impasti con le parti giuste.',
+  how_chef:'Passa il dito attraverso il centro della pizza per tagliarla. Fai le parti uguali che chiede il cliente e premi Servi.',
+  how_ninja:'Tocca o striscia per tagliare solo le pizze dell’ordine. Se ne tagli una sbagliata perdi una vita. Non tagliare quelle bruciate!',
+  how_deliv:'Il furgone parte con diverse scatole. Ogni scatola ha l’indirizzo del cliente come frazione della strada, che è una linea dei numeri. Tocca la casa giusta per ogni scatola. Sbrigati per avere la mancia!',
+  how_duel:'Ogni giocatore taglia nella sua metà dello schermo. Dopo 6 ordini vince chi ha più punti. Tagliare una pizza sbagliata toglie punti.',
+  phaseOf:v=>'Prova '+v.a+' di '+v.b,prevStars:v=>'Prova precedente: ',ready:'Sono pronto!',score:'Punti',ammo:'Shuriken',parts:v=>'Parti: '+v.n,undo:'Annulla',serve:'Servi',order:v=>'Ordine '+v.a+' di '+v.b,
+  toss_p:'Voglio',toss_w:v=>v.f+' con '+v.i,wrongIng:v=>'Ho chiesto '+v.i+'!',wrongDough:v=>'Questo impasto è in '+v.p,noAmmo:'Shuriken finiti!',
+  chef_parts:v=>'Tagliala in '+v.k+' parti uguali',chef_unit:'Ogni fetta deve essere',chefCount:v=>'Ho chiesto '+v.k+' parti, ce ne sono '+v.p,chefUneq:'Le parti non sono uguali!',chefCenter:'Taglia passando dal centro',chefEdge:'Tocca più vicino al bordo',chefEasy:'Aiuto: ora puoi cliccare sul bordo per tagliare',chefMax:'Sono tanti tagli',
+  p_match:'Taglia le pizze che mostrano',p_equiv:'Taglia le pizze uguali a',p_whole:'Taglia le pizze intere',p_greater:'Taglia le pizze maggiori di',burnt:'Bruciata! −10',thatIs:'Quella è',escaped:'È scappata',golden:'Rallentatore!',combo:v=>'Combo x'+v.n+'!',
+  deliv_p:'Casa mia è a',deliv_w:v=>v.f+' della strada',delivOk:'Consegnata!',delivNo:v=>'Era a '+v.f,youAt:v=>'Ti sei fermato a '+v.f,
+  happy:['Buonissima!','Grazie!','Perfetta!','Che buona!'],angry:['No!','Oh no!','Mmm…','Non è il mio ordine!'],
+  done:'Ordine pronto!',doneSub:v=>'Hai tagliato '+v.a+' su '+v.b,perfect:'Ordine perfetto +20',paused:'In pausa',resume:'Continua',exit:'Torna al locale',resTitle:'Turno finito!',resPractice:'Allenamento finito!',
+  total:v=>v.a+' stelle su '+v.b,coinsWon:v=>'+'+v.n+' monete',earned:v=>'Hai conquistato la cintura '+v.b+'!',needMore:v=>'Servono '+v.n+' stelle per la cintura. Riprova!',grow:v=>'La tua attività è cresciuta! Ora hai: '+v.v,master:'Sei un Gran Maestro della Pizza!',
+  again:'Gioca ancora',toHub:'Torna al locale',revH:'Da ripassare',revNinja:v=>'Ordine '+v.w+' → hai tagliato '+v.g,revDough:v=>'Ordine '+v.w+' → impasto in '+v.p,revDeliv:v=>'Casa a '+v.w+' → ti sei fermato a '+v.g,revChef:v=>'Ordine di '+v.k+' parti → '+v.p+' parti',revUneq:v=>'Ordine di '+v.k+' parti → parti diverse',
+  p1:'Giocatore 1',p2:'Giocatore 2',wins:v=>'Vince '+v.p+'!',tie:'Pareggio!',duelTitle:'Duello finito!',ingsH:'Ingredienti',decorH:'Decorazioni',owned:'Ce l’hai',coins:'Monete',whole:'un intero',say:'Ascolta l’ordine',sound:'Suono',pause:'Pausa',hear:'Ascolta',
+  newGame:'Nuova partita',loadGame:'Carica partita',credits:'Riconoscimenti',backTitle:'Menu principale',cr_idea:'Idea e direzione',cr_music:'Musica',cr_code:'Programmazione e game design',cr_art:'Direzione artistica',cr_thanks:'Ringraziamenti speciali',crFoot:'Un gioco per imparare le frazioni in terza. Grazie per aver giocato!',
+  bossIntro:'Sono il Ronin Rucola! Vediamo quanto sai di frazioni, apprendista.',foxOuch:['Ahi, la mia rucola!','Fortuna del principiante!','Grrr!'],foxHa:['Ah ah! Hai sbagliato!','Troppo lento!','Quella pizza era mia!'],foxWin:'Ah! Oggi vinco io. Torna quando ti sarai allenato di più.',foxLose:'Mi hai battuto… Sei un vero samurai pizzaiolo.',
+  senseiEnd:'Bell’allenamento! A domani.',tapSkip:'Tocca per iniziare',ph_memory:'Coppie di pizze',how_memory:'Gira due carte. Se mostrano la stessa frazione restano scoperte. Trova tutte le coppie con pochi errori!',mem_p:'Trova le coppie',mem_w1:'il numero e la sua pizza',mem_w2:'il numero e la sua pizza, o due pizze equivalenti',pairs:'Coppie',
+  ph_oven:'Cottura perfetta',how_oven:'La pala si muove sulla linea dei numeri. Premi «Sforna» proprio quando arriva alla frazione dell’ordine. Né cruda né bruciata!',oven_p:'Sforna la mia pizza a',oven_w:v=>v.f+' sulla linea',perfectBake:'Perfetta!',rawBake:'Troppo presto: cruda!',burntBake:'Troppo tardi: bruciata!',ready3:'Pronti…',ovenBtn:'Sforna la pizza!',
+  tip_oven:'Prima di premere, trova dov’è la frazione sulla linea: conta i salti da 0.',ph_share:'Parti giuste',how_share:'Dividi le pizze in parti uguali tra gli amici al tavolo. Quanta pizza tocca a ogni amico?',
+  share_p:v=>'Siamo '+v.k+' amici e '+(v.m===1?'c’è 1 pizza.':'ci sono '+v.m+' pizze.'),share_w:'Quanta pizza tocca a ogni amico?',eachGets:'A ogni amico tocca',tip_share:'Taglia ogni pizza in tante parti quanti sono gli amici. Ognuno prende una fetta da ogni pizza.',
+  boxOf:v=>'Scatola '+v.a+' di '+v.b,notMine:'Questa pizza non è mia!',tipBonus:v=>'Mancia +'+v.n,tipL:'Mancia',deliveries:'Consegne',newTrial:'Nuova sfida!',unlockAt:v=>'Si apre con la cintura '+v.b,newIng:v=>'Il sensei ti regala un nuovo ingrediente: '+v.i,
+  voiceEs:'Voce spagnola',voiceEn:'Voce inglese',voiceAuto:'Automatica',test:'Prova',voiceNote:'Il gioco usa le voci Google del Chromebook, una per lingua.',voiceSample:'Ciao! Sono il Sensei Capi. Taglia le pizze che mostrano tre quarti.',
+  qnum:v=>'Domanda '+v.a+' di '+v.b,faceL:'Scegli la tua faccia',who:'Chi si allena oggi?',newStudent:'Nuovo alunno',nameL:'Nome',skinL:'Pelle',hairL:'Capelli',hbL:'Fascia',create:'Crea il samurai',cancel:'Annulla',change:'Cambia alunno',
+  kata:'Kata del giorno',ph_kata:'Kata del giorno',kataSub:v=>(v.done?'Fatto oggi · ':'')+'Serie: '+v.s+(v.s===1?' giorno':' giorni'),how_kata:'10 domande veloci con il sensei. Se lo fai più giorni di fila la tua serie cresce.',
+  book:'Il mio libro samurai',scrollsH:'Pergamene delle tecniche',medalsH:'Medaglie d’onore',scrollLocked:'Finisci la lezione del sensei per aprirla',lesson:'Lezione del sensei',next:'Avanti',tryIt:'Provaci!',lessonOk:'Bravo! Hai conquistato la pergamena di questa tecnica.',toTrain:'Ad allenarsi!',back:'Indietro',
+  ph_boss:'Duello con il Ronin Rucola',how_boss:'Il Ronin Rucola ti sfida. Taglia o tocca la risposta giusta prima che finisca il tempo. Togligli tutte le foglie di rucola!',
+  bossTaunt:['Scommetto che questa non la sai!','Questa è difficile!','Non mi batterai!','Preparati!'],bossWin:'Hai battuto il Ronin Rucola!',bossLose:'Questa volta ha vinto il Ronin Rucola',
+  q_match:'Qual è',q_whole:'Qual è 1 intero?',q_equiv:'Quale è uguale a',q_greater:'Quale è maggiore?',q_line:'Quale linea dei numeri mostra',q_parts:'Quale ha parti uguali?',timeUp:'Tempo scaduto!',medal:v=>'Medaglia d’onore: '+v.m+'!',
+  teachBtn:'Pannello del sensei (insegnante)',teachH:'Pannello del sensei',teachNote:'Risposte giuste per argomento di ogni alunno. I dati si salvano solo su questo dispositivo.',student:'Alunno',beltCol:'Cintura',streak:'Serie',medals:'Medaglie',topErr:'Errori frequenti',del:'Elimina alunno',delSure:'Sicuro? Tocca di nuovo per eliminare',noStudents:'Ancora nessun alunno.',
+  c_parts:'Parti uguali',c_ident:'Riconoscere',c_whole:'Interi',c_equiv:'Equivalenti',c_compare:'Confrontare',c_line:'Linea dei numeri',katanasH:'Katane',equip:'Equipaggia',equipped:'Equipaggiata',resetMe:'Cancella i progressi di questo alunno',resKata:'Kata completato!',streakNow:v=>'Serie: '+v.s+(v.s===1?' giorno':' giorni'),
+  tip_toss:'Il numero in basso dice quante parti deve avere l’impasto. Quello in alto, quanti shuriken lanciare.',tip_tossIng:'Guarda l’ingrediente dell’ordine e sceglilo qui sotto prima di lanciare.',tip_chef:'Taglia passando dal centro. Ogni taglio fa 2 parti: per 4 parti servono 2 tagli.',
+  tip_match:'Conta tutte le parti (numero in basso), poi le fette che hai (numero in alto).',tip_equiv:'Cerca pizze con la stessa quantità, anche se hanno più tagli.',tip_whole:'Un intero è una pizza a cui non manca nessuna fetta.',
+  tip_greater:'Stesso numero in basso: vince quello in alto più grande. Stesso numero in alto: vince la pizza con meno parti.',tip_deliv:'Conta i salti da 0. Il numero in basso dice in quanti salti è diviso ogni intero.',tip_parts:'Parti uguali vuol dire che tutte le fette sono grandi uguali.',
+  p_sum:'Taglia le pizze uguali a',p_sub:'Taglia le pizze uguali a',q_sum:'Quanto fa',q_sub:'Quanto fa',toss_w2:v=>v.a+' con '+v.i+' e '+v.b+' con '+v.j,tooMuch:v=>'Ha già abbastanza '+v.i+'!',wholeW:'(una pizza intera)',
+  share_inv_p:v=>'Ogni amico mangia '+v.f+' di pizza e '+(v.m===1?'c’è 1 pizza.':'ci sono '+v.m+' pizze.'),share_inv_w:'Quanti amici possono mangiare?',share_eq_w:v=>'A ogni amico tocca '+v.f+'. Quale altra frazione è uguale?',friendsN:v=>v.n+' amici',
+  tip_shareInv:'Conta quante fette ci sono in tutto: ogni amico ne prende una.',tip_shareEq:'Cerca la frazione con la stessa quantità di pizza, anche con altri numeri.',
+  stripeShift:v=>'Allenamento · striscia '+v.a+' di 2',stripeEarned:v=>'Hai conquistato la striscia '+v.a+' di 2 della cintura '+v.b+'!',stripeNext:'Con 2 strisce puoi fare l’esame di cintura.',stripeL:v=>'Striscia '+v.a+'/2',techTag:v=>'Tecnica in gioco: '+v.t,
+  pinH:'Password del sensei',pinSub:'Solo per insegnanti.',pinBad:'Password sbagliata',pinDel:'Cancella',cr_lorenzo:'Autore del disegno originale di Samurai Pizza',cr_nb:'Arte e illustrazioni',cr_font:'Caratteri',cr_lic:'Licenza del gioco (musica e caratteri con le loro)',
+  beltsH:'Cinture e gradi',diplomaH:'Diploma',seeDiploma:'Guarda il mio diploma',dipLocked:'Conquista la cintura nera per avere il diploma.',count:v=>v.a+' di '+v.b,bookSub:v=>v.s+' pergamene · '+v.m+' medaglie · '+v.k+' katane',
+  finTitle:'Gran Maestro della Pizza!',finSub:v=>v.n+', hai conquistato la cintura nera!',finUnlock:'Sbloccati: gradi Dan (addizioni e sottrazioni di frazioni), katana d’oro e diploma.',cont:'Continua',dipTitle:'Diploma di Gran Maestro della Pizza',dipGiven:'Conferito a',
+  dipFor:'per aver padroneggiato le frazioni all’Accademia Samurai Pizza: parti uguali, interi, frazioni equivalenti, confronto e linea dei numeri.',dipSign2sub:'(controvoglia)',dipDate:v=>'Data: '+v.d,music:'Musica',skip:'Salta l’intro',unmute:'Attiva il suono',
+  stdDan:'Gradi Dan: addizioni e sottrazioni di frazioni con lo stesso denominatore (4.NF.3, contenuto di quarta come sfida in più).',c_ops:'Addizioni e sottrazioni',tip_sum:'Somma solo i numeri in alto. Quello in basso resta uguale: le fette sono sempre della stessa grandezza.',tip_sub:'Sottrai solo i numeri in alto. Quello in basso resta uguale.',danUnlocked:'Gradi Dan sbloccati!',goldBand:'Fascia d’oro',
+  ph_topping:'Ingredienti',how_topping:'La pizza è già tagliata. Tocca le fette per mettere l’ingrediente dell’ordine e premi Servi.',top_p:v=>'Metti '+v.i+' su questa parte della pizza:',topBad:v=>'Ho chiesto '+v.a+' e hai messo '+v.b,topCnt:v=>'Con ingrediente: '+v.a+' di '+v.b,
+  tip_topping:'Il numero in basso dice in quante parti è tagliata la pizza. Quello in alto, quante hanno l’ingrediente.',tip_toppingEq:'Se la pizza ha più tagli dell’ordine, usa una frazione equivalente: 1/2 = 2/4 = 4/8.',
+  ph_phone:'Ordine al telefono',how_phone:'Squilla il telefono! Ascolta l’ordine e scegli la pizza giusta. Tocca il telefono per riascoltarlo.',phone_p:'Ascolta l’ordine…',phone_w:'Quale pizza hanno ordinato?',phone_say:v=>'Pronto! Vorrei '+v.f+' di pizza, per favore.',phone_tap:'Tocca il telefono per riascoltarlo',
+  tip_phone:'Ascolta bene: i «quarti» sono 4 parti, i «terzi» sono 3 parti. Il primo numero dice quante fette.',
+  ph_bento:'Bento samurai',how_bento:'Tocca le mini pizze per mettere la salsa piccante. Mettila solo sulla frazione che chiede l’ordine e premi Servi.',bento_p:v=>'Ci sono '+v.t+' mini pizze. Metti la salsa piccante su',bentoBad:v=>'Con salsa ce ne sono '+v.g+'. Non sono '+v.f+' di '+v.t,bentoOk:v=>v.f+' di '+v.t+' = '+v.g,bentoCnt:v=>'Con salsa: '+v.a+' di '+v.b,
+  tip_bento:'Fai tanti gruppi uguali quanto dice il numero in basso. Poi metti la salsa su tanti gruppi quanto dice il numero in alto.',
+  ph_puzzle:'Puzzle di pizza',how_puzzle:'Riempi la pizza con i pezzi del vassoio: tocca un pezzo per metterlo. Deve venire una pizza intera, senza buchi, con il numero di pezzi che chiede il Sensei. Somma prima di scegliere!',puz_p:'Completa la pizza intera',puz_pk:v=>'Completa la pizza intera con '+v.k+' pezzi',puz_wk:'Somma i pezzi: il numero in basso non cambia',puzK:v=>'Dovevano essere esattamente '+v.k+' pezzi',puzLeft:v=>'Pezzi usati: '+v.a+' di '+v.b,puz_w:'Senza buchi e senza avanzi',puzNo:'Non ci sta!',puzGap:'C’è ancora un buco',
+  tip_puzzle:'Conta quanti ottavi (o sesti, o quarti) mancano. Cerca pezzi i cui numeri in alto sommati fanno proprio quello: 3/8 + 2/8 = 5/8.',
+  ph_whole:'Com’era la pizza intera?',how_whole:'Il Sensei Capi ha un pezzo di pizza e ti dice che frazione è. Quale vassoio era la pizza intera?',whole_p:'Questo pezzo è questa parte della pizza:',whole_w:'Quale era la pizza intera?',wholeOk:v=>v.k+' parti da '+v.f+' = 1 pizza intera',
+  tip_wholeP:'Se il pezzo è 1/3, la pizza intera è lunga 3 pezzi come quello. Se è 2/3, ogni terzo è metà del pezzo.',c_set:'Frazione di un gruppo',redoMsg:'Quasi! Servono almeno 2 stelle per andare avanti. Rifai questa prova con calma.',exclGift:v=>'Premio del '+v.b,
+  danTitle:v=>v.b.split(' · ').pop()+' conquistato!',danSub:v=>'Complimenti, '+v.n+'! Ora sei '+v.b.split(' · ').pop()+'. Che grande samurai pizzaiolo!',danGift:v=>'Premio: '+v.g+'.',cfgClose:'Chiudi',
+  tpwSet:'Prima volta: crea la tua password da insegnante (almeno 4 lettere o numeri) e scrivila due volte. Non farla vedere agli alunni.',tpwLogin:'Scrivi la tua password da insegnante.',tpwGo:'Entra',tpwForgot:'Ho dimenticato la password',tpwChal:v=>'Per creare una nuova password, risolvi: '+v.q+' = ?',tpwChalBad:'Risultato sbagliato',tpwShort:'Deve avere almeno 4 caratteri',tpwDiff:'Le due password non coincidono',
+  bkH:'Copie dei progressi',bkNote:'Scarica una copia di tutti gli alunni di questo Chromebook, o carica copie di altri Chromebook per riunire tutta la classe. Se un alunno c’è già, resta la versione con più progressi.',bkSave:'Scarica copia',bkLoad:'Carica una copia',bkOk:v=>'Copia caricata: '+v.n+' alunni nuovi o aggiornati.',bkBad:'Quel file non è una copia di Samurai Pizza.',
+  ph_wholes:'Pizze intere dal forno',how_wholes:'Escono le pizze dal forno. Guarda quante pizze intere ci sono e in quante fette è tagliata ognuna, poi scegli la risposta.',wh_q1:'Che frazione di pizza c’è sul vassoio?',wh_q2:v=>'Ci sono '+v.f+' di pizza. Quante pizze intere sono?',wh_q3:'Le pizze non sono tagliate. Che frazione è?',wh_w:'Conta le pizze intere',whOk:v=>v.a+' = '+v.b,
+  tip_wholes:'Quando il numero in alto è uguale a quello in basso (4/4) è 1 pizza intera. 8/4 sono 2 pizze intere, e 3 pizze non tagliate sono 3/1.',
+  ph_measure:'Misura il panino',how_measure:'Misura ogni panino o piadina con il righello: tocca dove finisce. Poi metti una X sul diagramma a punti, sopra la sua lunghezza.',me_p:v=>'Misura '+v.n+' con il righello',me_w:'Tocca il righello proprio dove finisce',me_plot:'Ora metti la X sul diagramma a punti',me_in:'pollici',me_bad:'Guarda di nuovo le lineette del righello',me_badp:'Cerca la stessa lunghezza sul diagramma',me_n0:'il panino',me_n1:'la piadina',me_tit:'Lunghezze (pollici)',
+  tip_measure:'Tra due numeri del righello ci sono 4 lineette uguali: ognuna è 1/4 di pollice. La lineetta di mezzo è 1/2.',c_meas:'Misurare',
+  langMain:'Lingua principale',langSecond:'Seconda lingua (insieme)',langNone:'Nessuna',a11yH:'Accessibilità',a11yBig:'Testo più grande',a11yCb:'Colori per daltonici (blu e arancione invece di verde e rosso)',a11yCalm:'Meno movimento (niente lampi né coriandoli)',a11yKbd:'Gioca con la tastiera',
+  a11yKbdNote:'Frecce: muovi il cursore · Spazio: tieni premuto per tagliare o trascinare · Invio: tocca · 1–6: scegli una carta · P o Esc: pausa.',
+  clsBtn:'La mia classe',clsH:'La mia classe',clsCodeL:'Codice della classe (te lo dà l’insegnante)',clsJoin:'Entra nella classe',clsIn:v=>'Sei nella classe '+v.c,clsNone:'Non sei ancora in nessuna classe.',clsJoined:v=>'Fatto! Ora sei nella classe '+v.c+'.',clsBadCode:'Quel codice non sembra giusto. Chiedilo di nuovo all’insegnante.',
+  clsSendH:'Consegna i miei progressi',clsSendNote:'Scarica il file dei tuoi progressi e caricalo nel compito di Google Classroom del tuo insegnante. Serve anche per continuare a giocare su un altro Chromebook.',clsSend:'Scarica i miei progressi',clsLoadMine:'Carica i miei progressi',clsLoaded:'Progressi caricati!',
+  clsMine:'Le mie classi',clsMineNote:'Crea una classe e dai il suo codice agli alunni. Lo scrivono quando creano il loro samurai (o in «La mia classe») e ti consegnano il file dei progressi. Qui puoi caricare tutti i file insieme e vedere ogni classe a parte.',
+  clsNewPh:'Nome della classe (es. 3ª B)',clsCreate:'Crea classe',clsCount:v=>v.n+(v.n===1?' alunno':' alunni'),clsCopy:'Copia della classe',clsCsv:'Voti (foglio di calcolo)',clsCol:'Classe',clsAll:'Tutte le classi',clsNoClass:'Senza classe',clsShow:'Mostra:',
+  bkBadN:v=>v.n+(v.n===1?' file non era':' file non erano')+' di Samurai Pizza.',bkTamper:v=>v.n+(v.n===1?' file era stato modificato e non è stato caricato.':' file erano stati modificati e non sono stati caricati.'),stripesCol:'Strisce'
+});
+
+/* ================= IDIOMAS: listas (cinturones, lecciones, medallas…) en japonés e italiano ================= */
+const I18N_DATA={
+ 'BELTS.0':['しろ','bianca'],'BELTS.1':['きいろ','gialla'],'BELTS.2':['オレンジ','arancione'],'BELTS.3':['みどり','verde'],'BELTS.4':['あお','blu'],'BELTS.5':['むらさき','viola'],'BELTS.6':['ちゃいろ','marrone'],'BELTS.7':['くろ','nera'],
+ 'BELTS.8':['くろ · 初段','nera · 1º Dan'],'BELTS.9':['くろ · 二段','nera · 2º Dan'],'BELTS.10':['くろ · 三段','nera · 3º Dan'],
+ 'VENUES.0':['キッチンカー','Furgoncino'],'VENUES.1':['いちばの やたい','Bancarella al mercato'],'VENUES.2':['ピザやさん','Pizzeria'],'VENUES.3':['サムライ・ピザ道場','Dojo Samurai Pizza'],
+ 'INGS.pep':['ペパロニ','salamino'],'INGS.mush':['マッシュルーム','funghi'],'INGS.olive':['オリーブ','olive'],'INGS.basil':['バジル','basilico'],'INGS.pepper':['ピーマン','peperone'],'INGS.onion':['たまねぎ','cipolla'],
+ 'INGS.tomato':['トマト','pomodoro'],'INGS.corn':['コーン','mais'],'INGS.arugula':['ルッコラ','rucola'],'INGS.sausage':['ソーセージ','salsiccia'],'INGS.pine':['パイナップル','ananas'],'INGS.ham':['ハム','prosciutto cotto'],
+ 'DECOR.0':['いろとりどりの ライト','Lucine colorate'],'DECOR.1':['バジルの うえきばち','Vasi di basilico'],'DECOR.2':['かみの ちょうちん','Lanterne di carta'],'DECOR.3':['パラソル つき テーブル','Tavolo con ombrellone'],'DECOR.4':['のぼり','Stendardi nobori'],
+ 'DECOR.5':['ネオンかんばん','Insegna al neon'],'DECOR.6':['まねきねこ','Gatto portafortuna'],'DECOR.7':['たいこ','Tamburo taiko'],'DECOR.8':['よろい','Armatura samurai'],'DECOR.9':['せんせいの きんの ぞう','Statua d’oro del Sensei'],
+ 'CUST.0':['ねこの ミーシャ','Gatta Misha'],'CUST.1':['くまの ブルーノ','Orso Bruno'],'CUST.2':['かえるの リラ','Rana Lila'],'CUST.3':['アライグマの ロッコ','Procione Rocco'],'CUST.4':['ふくろうの ローラ','Civetta Lola'],'CUST.5':['パンダの パオ','Panda Pao'],'CUST.6':['さるの キコ','Scimmia Kiko'],
+ 'RIVAL':['ローニン・ルッコラ','Ronin Rucola'],'SENSEI':['カピせんせい','Sensei Capi'],
+ 'LESSONS.0.t':['等しい ぶぶん','Parti uguali'],
+ 'LESSONS.0.steps.0.s':['アカデミーへ ようこそ! ピザざむらいは いつも 等しい ぶぶんに きる。どの きれも おなじ 大きさ。','Benvenuto all’accademia! Un samurai pizzaiolo taglia sempre parti UGUALI: tutte le fette grandi uguali.'],
+ 'LESSONS.0.steps.0.p.0.cap':['等しい ぶぶん','parti uguali'],'LESSONS.0.steps.0.p.1.cap':['等しく ない ぶぶん','parti diverse'],
+ 'LESSONS.0.steps.1.s':['ピザが 2つの 等しい ぶぶんなら、1つは 2分の1 (1/2)。','Se la pizza ha 2 parti uguali, ogni parte è un mezzo: 1/2.'],'LESSONS.0.steps.1.p.0.cap':['1/2','1/2'],
+ 'LESSONS.0.steps.2.s':['4つの 等しい ぶぶんなら、1つは 4分の1 (1/4)。3つで 4分の3 (3/4)。','Con 4 parti uguali, ogni parte è un quarto: 1/4. Tre parti sono 3/4.'],'LESSONS.0.steps.2.p.0.cap':['1/4','1/4'],'LESSONS.0.steps.2.p.1.cap':['3/4','3/4'],
+ 'LESSONS.0.q.a':['等しい ぶぶんに きってある ピザは どれ?','Quale pizza è tagliata in parti uguali?'],'LESSONS.0.q.h':['どの きれも おなじ 大きさか みてみよう。','Controlla se tutte le fette sono grandi uguali.'],
+ 'LESSONS.1.t':['上と 下','Sopra e sotto'],
+ 'LESSONS.1.steps.0.s':['下の すうじは ピザが いくつの 等しい ぶぶんか を あらわす。','Il numero in basso dice quante parti uguali ha la pizza.'],'LESSONS.1.steps.0.p.0.cap':['3つの ぶぶん','3 parti'],
+ 'LESSONS.1.steps.1.s':['上の すうじは その うち いくつ もっているか。ここでは 3つの うち 2つ: 3分の2 (2/3)。','Il numero in alto dice quante di quelle parti hai. Qui ne hai 2 su 3: 2/3.'],'LESSONS.1.steps.1.p.0.cap':['2/3','2/3'],
+ 'LESSONS.1.q.a':['3分の2 (2/3) は どれ?','Qual è 2/3?'],'LESSONS.1.q.h':['下は 3: 3つの ぶぶんの ピザを さがそう。上は 2: 2きれ。','In basso c’è 3: cerca la pizza con 3 parti. In alto c’è 2: con 2 fette.'],
+ 'LESSONS.2.t':['まるごと 1まい','Un intero'],
+ 'LESSONS.2.steps.0.s':['ぶぶんが ぜんぶ そろうと、まるごと 1まいの ピザ。','Quando hai tutte le parti, hai 1 pizza intera.'],'LESSONS.2.steps.0.p.0.cap':['4/4 = 1','4/4 = 1'],'LESSONS.2.steps.0.p.1.cap':['6/6 = 1','6/6 = 1'],
+ 'LESSONS.2.steps.1.s':['上と 下の すうじが おなじなら、まるごと 1まい!','Se il numero in alto e quello in basso sono uguali, è un intero!'],'LESSONS.2.steps.1.p.0.cap':['3/3 = 1','3/3 = 1'],
+ 'LESSONS.2.q.a':['まるごと 1まいは どれ?','Qual è 1 intero?'],'LESSONS.2.q.h':['かけている きれが ない ピザを さがそう。','Cerca la pizza a cui non manca nessuna fetta.'],
+ 'LESSONS.3.t':['ぶぶんが おおいと きれは 小さい','Più parti, fette più piccole'],
+ 'LESSONS.3.steps.0.s':['ピザを たくさんの ぶぶんに きるほど、1きれは 小さく なる。','Se tagli la pizza in più parti, ogni fetta è più piccola.'],'LESSONS.3.steps.0.p.0.cap':['1/2','1/2'],'LESSONS.3.steps.0.p.1.cap':['1/4','1/4'],'LESSONS.3.steps.0.p.2.cap':['1/8','1/8'],
+ 'LESSONS.3.q.a':['大きい きれは どれ?','Quale fetta è più grande?'],'LESSONS.3.q.h':['ぶぶんが すくない = きれが 大きい。','Meno parti = fette più grandi.'],
+ 'LESSONS.4.t':['等しい ぶんすう','Frazioni equivalenti'],
+ 'LESSONS.4.steps.0.s':['ピザの りょうが おなじなら、2つの ぶんすうは 等しい。','Due frazioni sono equivalenti se hanno la stessa quantità di pizza.'],'LESSONS.4.steps.0.p.0.cap':['1/2','1/2'],'LESSONS.4.steps.0.p.1.cap':['2/4','2/4'],'LESSONS.4.steps.0.p.2.cap':['4/8','4/8'],
+ 'LESSONS.4.steps.1.s':['きりかたは ちがうけど、たべる りょうは おなじ: 1/2 = 2/4 = 4/8。','Hanno tagli diversi, ma mangi la stessa quantità: 1/2 = 2/4 = 4/8.'],
+ 'LESSONS.4.q.a':['3分の1 (1/3) と 等しいのは どれ?','Quale è uguale a 1/3?'],'LESSONS.4.q.h':['きれが おおくても、1/3と おなじ りょうの ピザを さがそう。','Cerca quella con la stessa quantità di pizza di 1/3, anche con più tagli.'],
+ 'LESSONS.5.t':['ぶんすうを くらべる','Confrontare frazioni'],
+ 'LESSONS.5.steps.0.s':['どちらも おなじ ぶぶんなら、きれが おおい ほうが 大きい: 5/8は 3/8より 大きい。','Se le due pizze hanno le stesse parti, è maggiore quella con più fette: 5/8 è maggiore di 3/8.'],'LESSONS.5.steps.0.p.0.cap':['3/8','3/8'],'LESSONS.5.steps.0.p.1.cap':['5/8','5/8'],
+ 'LESSONS.5.steps.1.s':['数直線では 0が はじめ、1が おわり。めもりが なくても 1/2は ちょうど まんなか。','Sulla linea dei numeri lo 0 è all’inizio e l’1 alla fine. 1/2 è proprio a metà, anche senza segni.'],'LESSONS.5.steps.1.p.0.cap':['1/2','1/2'],
+ 'LESSONS.5.q.a':['4/6より 大きいのは どれ?','Quale è maggiore di 4/6?'],'LESSONS.5.q.h':['どれも 6つの ぶぶん: 4きれより おおいものを さがそう。','Hanno tutte 6 parti: cerca quella con più di 4 fette.'],
+ 'LESSONS.6.t':['1より 大きい','Più di un intero'],
+ 'LESSONS.6.steps.0.s':['ピザが 1まいより おおい ことも ある。5/4は 4分の4 (まるごと 1まい) と もう 4分の1。','A volte c’è più di una pizza. 5/4 sono 4 quarti (1 intero) più 1 altro quarto.'],'LESSONS.6.steps.0.p.0.cap':['4/4','4/4'],'LESSONS.6.steps.0.p.1.cap':['+ 1/4','+ 1/4'],
+ 'LESSONS.6.steps.1.s':['数直線では 5/4は 1の あと 小さな ジャンプ 1つ。','Sulla linea dei numeri, 5/4 è un saltino dopo l’1.'],'LESSONS.6.steps.1.p.0.cap':['5/4','5/4'],
+ 'LESSONS.6.q.a':['3/2を しめす 数直線は どれ?','Quale linea dei numeri mostra 3/2?'],'LESSONS.6.q.h':['3/2は 2分の1が 3つ: 0から 2分の1の ジャンプを 3かい かぞえよう。','3/2 sono tre mezzi: conta 3 salti da un mezzo partendo da 0.'],
+ 'LESSONS.7.t':['上が おなじ','Stesso numero in alto'],
+ 'LESSONS.7.steps.0.s':['上の すうじが おなじなら 下を みよう: ぶぶんが おおい = きれが 小さい。2/3は 2/8より 大きい。','Se il numero in alto è uguale, guarda quello in basso: più parti = fette più piccole. 2/3 è maggiore di 2/8.'],'LESSONS.7.steps.0.p.0.cap':['2/3','2/3'],'LESSONS.7.steps.0.p.1.cap':['2/8','2/8'],
+ 'LESSONS.7.steps.1.s':['ほんとうの めいじんは もう えが いらない: きれの 大きさを かんがえよう。','Un vero maestro non ha più bisogno dei disegni: pensa alla grandezza delle fette.'],
+ 'LESSONS.7.q.a':['大きいのは どれ?','Quale è maggiore?'],'LESSONS.7.q.h':['上が おなじ: ぶぶんが すくない ほう、つまり 下が 小さい ほうの かち。','Stesso numero in alto: vince quella con meno parti, cioè il numero in basso più piccolo.'],
+ 'LESSONS.8.t':['きれを あわせる','Unire le fette'],
+ 'LESSONS.8.steps.0.s':['初段! 1/4と 2/4を あわせたら きれを かぞえよう: 1 + 2 = 3。4分の3 (3/4) だね。','Primo Dan! Se unisci 1/4 e 2/4, conta le fette: 1 + 2 = 3. Sono 3 quarti: 3/4.'],'LESSONS.8.steps.0.p.0.cap':['1/4','1/4'],'LESSONS.8.steps.0.p.1.cap':['+ 2/4','+ 2/4'],'LESSONS.8.steps.0.p.2.cap':['= 3/4','= 3/4'],
+ 'LESSONS.8.steps.1.s':['ちゅうい! 下の すうじは たさない: きれは 4分の1の まま。1/4 + 2/4 は 3/8 じゃないよ。','Attenzione! Il numero in basso NON si somma: le fette sono sempre quarti. 1/4 + 2/4 non fa 3/8.'],'LESSONS.8.steps.1.p.0.cap':['= 3/4','= 3/4'],
+ 'LESSONS.8.q.a':['2/6 + 3/6 は いくつ?','Quanto fa 2/6 + 3/6?'],'LESSONS.8.q.h':['きれ(上)だけ たそう。下は 6分の の まま。','Somma solo le fette (in alto). In basso restano sesti.'],
+ 'LESSONS.9.t':['きれを へらす','Togliere fette'],
+ 'LESSONS.9.steps.0.s':['ピザが 5/6 あって 2/6 たべた。のこりの きれを かぞえよう: 5 − 2 = 3。3/6 のこっている。','Avevi 5/6 di pizza e ne mangi 2/6. Conta le fette rimaste: 5 − 2 = 3. Restano 3/6.'],'LESSONS.9.steps.0.p.0.cap':['5/6','5/6'],'LESSONS.9.steps.0.p.1.cap':['5/6 − 2/6 = 3/6','5/6 − 2/6 = 3/6'],
+ 'LESSONS.9.steps.1.s':['たしざんと おなじで 下の すうじは かわらない: きれは 6分の1の まま。','Come nell’addizione, il numero in basso non cambia: le fette sono sempre sesti.'],
+ 'LESSONS.9.q.a':['7/8 − 3/8 は いくつ?','Quanto fa 7/8 − 3/8?'],'LESSONS.9.q.h':['7きれから 3きれ とると いくつ のこる? 下は 8分の の まま。','Togli 3 fette da 7: quante ne restano? In basso restano ottavi.'],
+ 'LESSONS.10.t':['1を こえて','Oltre l’intero'],
+ 'LESSONS.10.steps.0.s':['3/4と 2/4を あわせると 4分の5 (5/4)。ピザ 1まいより おおい! 4/4で まるごと 1まい、のこりは 1/4。','Se unisci 3/4 e 2/4 hai 5 quarti: 5/4. È più di una pizza! 4/4 fanno 1 intero e avanza 1/4.'],'LESSONS.10.steps.0.p.0.cap':['4/4 = 1','4/4 = 1'],'LESSONS.10.steps.0.p.1.cap':['+ 1/4','+ 1/4'],
+ 'LESSONS.10.steps.1.s':['数直線では 5/4は 1の あと 小さな ジャンプ 1つ。','Sulla linea dei numeri, 5/4 è un saltino dopo l’1.'],'LESSONS.10.steps.1.p.0.cap':['3/4 + 2/4 = 5/4','3/4 + 2/4 = 5/4'],
+ 'LESSONS.10.q.a':['3/4 + 3/4 を しめす 数直線は どれ?','Quale linea dei numeri mostra 3/4 + 3/4?'],'LESSONS.10.q.h':['4分の3と 4分の3で 4分の6: 0から 4分の1の ジャンプを 6かい かぞえよう。','3 quarti più 3 quarti fanno 6 quarti: conta 6 salti da un quarto partendo da 0.'],
+ 'MEDALS.0.n':['ねばりづよさ','Perseveranza'],'MEDALS.0.d':['もういちど ちょうせんして おびを とった。','Hai conquistato una cintura dopo averci riprovato.'],
+ 'MEDALS.1.n':['せいかくさ','Precisione'],'MEDALS.1.d':['まちがい なしで ステージを おえた。','Hai finito una prova senza errori.'],
+ 'MEDALS.2.n':['はやさ','Velocità'],'MEDALS.2.d':['かたなで x3 コンボを した。','Hai fatto una combo x3 con la katana.'],
+ 'MEDALS.3.n':['つづける ちから','Costanza'],'MEDALS.3.d':['まいにちの かたを 3日 つづけた。','Hai fatto il kata del giorno 3 giorni di fila.'],
+ 'MEDALS.4.n':['ゆうき','Coraggio'],'MEDALS.4.d':['ローニン・ルッコラに かった。','Hai battuto il Ronin Rucola.'],
+ 'MEDALS.5.n':['ちえ','Saggezza'],'MEDALS.5.d':['わざの まきものを 4つ あつめた。','Hai raccolto 4 pergamene delle tecniche.'],
+ 'MEDALS.6.n':['しょうばいの さいのう','Spirito d’impresa'],'MEDALS.6.d':['おみせで はじめて かいものを した。','Hai fatto il primo acquisto nel negozio.'],
+ 'MEDALS.7.n':['けんきょさ','Umiltà'],'MEDALS.7.d':['せんせいの じゅぎょうを もういちど みた。','Hai ripassato una lezione del sensei.'],
+ 'KATANAS.0.n':['きの かたな','Katana di legno'],'KATANAS.1.n':['ほのおの かたな','Katana di fuoco'],'KATANAS.2.n':['さくらの かたな','Katana dei ciliegi'],'KATANAS.3.n':['こおりの かたな','Katana di ghiaccio'],'KATANAS.4.n':['いなずまの かたな','Katana del fulmine'],
+ 'KATANAS.5.n':['かげの かたな','Katana dell’ombra'],'KATANAS.6.n':['にじの かたな','Katana arcobaleno'],'KATANAS.7.n':['きんの かたな','Katana d’oro'],'KATANAS.8.n':['ひすいの りゅうの かたな','Katana del drago di giada']
+};
+(function(){const roots={BELTS,VENUES,INGS,DECOR,CUST,RIVAL,SENSEI,LESSONS,MEDALS,KATANAS};
+  for(const[p,[ja,it]]of Object.entries(I18N_DATA)){const ks=p.split('.');let o=roots[ks[0]];for(const k of ks.slice(1))o=o&&o[k];if(o&&typeof o==='object'){o.ja=ja;o.it=it}}
+  /* respaldo: cualquier texto bilingüe que se quede sin japonés o italiano usa el inglés */
+  const seen=new Set(),walk=o=>{if(!o||typeof o!=='object'||seen.has(o))return;seen.add(o);if('es' in o&&'en' in o){for(const l of LANGS)if(o[l]===undefined)o[l]=o.en}for(const k of Object.keys(o))if(!LANGS.includes(k))walk(o[k])};
+  for(const r of Object.values(roots))walk(r)})();
+
 const DPAL=['#ffe08a','#bfe3ff','#ffc4d6','#c8f0c0','#e2d0ff','#ffd3a8'];
 function phaseStars(mist){return mist<=1?3:mist<=3?2:1}
 function plainPizza(r){return renderFull(r,{plain:true})}
@@ -2594,7 +2953,7 @@ const Whole={
     {const fs=Math.min(26,G.bh*.5);ctx.textAlign='center';ctx.textBaseline='middle';fracC(f,G.x0+pw+fs+12,py+G.bh/2-fs*1.1,fs)}
     G.rows.forEach((r,i)=>{const sel=this.state!=='play'&&(i===this.ok||i===this.pick),bob=this.state==='play'?Math.sin(t*2+i)*2:0;
       ctx.fillStyle='rgba(0,0,0,.25)';rrect(ctx,r.x+3,r.y+5+bob,r.w,r.h,10);ctx.fill();taglio(ctx,r.x,r.y+bob,r.w,r.h,this.seed+i*7);
-      if(sel){ctx.strokeStyle=i===this.ok?'#3d9a3f':'#e0533f';ctx.lineWidth=5;rrect(ctx,r.x-3,r.y-3+bob,r.w+6,r.h+6,12);ctx.stroke()}
+      if(sel){ctx.strokeStyle=i===this.ok?OKC:BADC;ctx.lineWidth=5;rrect(ctx,r.x-3,r.y-3+bob,r.w+6,r.h+6,12);ctx.stroke()}
       if(this.state!=='play'&&i===this.ok){ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=3;ctx.setLineDash([7,5]);for(let k=1;k<this.opts[i];k++){const x=r.x+k*u;ctx.beginPath();ctx.moveTo(x,r.y+2);ctx.lineTo(x,r.y+r.h-2);ctx.stroke()}ctx.setLineDash([])}})},
   hud(){},cleanup(){}
 };
@@ -2684,7 +3043,7 @@ const Measure={
     ctx.textAlign='right';ctx.font='700 12px '+FONT;ctx.fillStyle='#5a3a10';ctx.fillText('in',x0+6*ppi+12,G.ry+G.rh-14);
     /* panini o piadina, empezando en el 0 */
     this.food(x0,G.ry-G.ph-4,this.q/4*ppi,G.ph);
-    if(this.mark!=null){const x=x0+this.mark/4*ppi,ok=this.mark===this.q;ctx.strokeStyle=ok?'#3d9a3f':'#e0533f';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,G.ry-G.ph-14);ctx.lineTo(x,G.ry+G.rh+6);ctx.stroke()}
+    if(this.mark!=null){const x=x0+this.mark/4*ppi,ok=this.mark===this.q;ctx.strokeStyle=ok?OKC:BADC;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,G.ry-G.ph-14);ctx.lineTo(x,G.ry+G.rh+6);ctx.stroke()}
     if(this.state==='plot'){ctx.textAlign='center';ctx.textBaseline='middle';txt(prim('me_plot'),W/2,(G.ry+G.rh+G.py)/2-24,19,'#ffe27a')}
     /* diagrama de puntos */
     ctx.strokeStyle='#fff';ctx.fillStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0-10,G.py);ctx.lineTo(x0+6*ppi+10,G.py);ctx.stroke();ctx.textAlign='center';ctx.textBaseline='top';
@@ -2704,19 +3063,17 @@ function vScore(v,lang){const n=(v.name||'').toLowerCase(),lg=(v.lang||'').toLow
   else{if(/en-us/.test(lg))s+=10;if(/samantha|aria|jenny|guy|ava|allison|emma|andrew|brian|michelle|zoe/.test(n))s+=12}
   if(/compact|espeak|eloquence|grandma|grandpa|zarvox|whisper|bells|bad news|albert|jester|organ|trinoids|cellos|bubbles|boing|wobble|superstar|ralph|fred|junior|kathy|rocko|shelley|sandy|flo|reed|bahh|hysterical|good news/.test(n))s-=90;
   if(v.localService===false)s+=5;return s}
-function voicesFor(lang){return VOICES.filter(v=>(v.lang||'').toLowerCase().startsWith(lang)&&!BADV.has(v.name)).sort((a,b)=>vScore(b,lang)-vScore(a,lang))}
-function bestVoice(lang){const pref=S.vn&&S.vn[lang];if(pref&&!BADV.has(pref)){const v=VOICES.find(v=>v.name===pref);if(v)return v}return voicesFor(lang)[0]||null}
-function utter(text,l){const u=new SpeechSynthesisUtterance(text),v=bestVoice(l);if(v){u.voice=v;u.lang=v.lang}else u.lang=l==='es'?'es-ES':'en-US';const nat=v&&/natural|neural|online|premium|enhanced|siri/i.test(v.name),goo=v&&/google/i.test(v.name);u.rate=l==='es'?(nat?1.12:goo?1.1:1.06):(nat?1:goo?.98:.95);u.pitch=nat||goo?1:1.05;u.volume=1;
+function voicesFor(lang){const all=VOICES.filter(v=>(v.lang||'').toLowerCase().startsWith(lang)&&!BADV.has(v.name)),goo=all.filter(v=>/google/i.test(v.name));return(goo.length?goo:all).sort((a,b)=>vScore(b,lang)-vScore(a,lang))}
+function bestVoice(lang){return voicesFor(lang)[0]||null}
+function utter(text,l){const u=new SpeechSynthesisUtterance(text),v=bestVoice(l);if(v){u.voice=v;u.lang=v.lang}else u.lang=LOC[l]||'en-US';const nat=v&&/natural|neural|online|premium|enhanced|siri/i.test(v.name),goo=v&&/google/i.test(v.name);u.rate=l==='es'?(nat?1.12:goo?1.1:1.06):l==='ja'?(goo?1.05:1):l==='it'?(goo?1.05:1):(nat?1:goo?.98:.95);u.pitch=nat||goo?1:1.05;u.volume=1;
   u.onerror=e=>{const er=e&&e.error;if(v&&er&&er!=='interrupted'&&er!=='canceled'){BADV.add(v.name);try{if(!BADV.has('__retry'+text)){BADV.add('__retry'+text);window.speechSynthesis.speak(utter(text,l))}}catch(_){}}};return u}
-function fillVoices(){for(const l of['es','en']){const sel=$('#v'+l);if(!sel)continue;const cur=(S.vn&&S.vn[l])||'';sel.textContent='';
-  const o0=document.createElement('option');o0.value='';o0.textContent=prim('voiceAuto');sel.append(o0);
-  for(const v of voicesFor(l)){const o=document.createElement('option');o.value=v.name;o.textContent=v.name+(vScore(v,l)>=50?' ★':'');sel.append(o)}sel.value=cur}}
+function fillVoices(){const n=$('#vInfo');if(!n)return;n.textContent=L().map(l=>LNAME[l]+': '+((bestVoice(l)||{}).name||'—')).join(' · ')}
 try{if(window.speechSynthesis){speechSynthesis.onvoiceschanged=loadVoices;loadVoices()}}catch(e){}
 
 /* ================= pantalla de inicio y créditos ================= */
 function showTitle(){if(RUN){RUN=null;PH=null}hideTicket();hush();$('#tray').hidden=true;$('#chefBar').hidden=true;$('#ovenBar').hidden=true;$('#tip').hidden=true;pizzas.length=0;wedges.length=0;floats.length=0;
   hideOv();$('#title').hidden=false;$('#tLoad').disabled=!S.profiles.length;hud();$('#tNew').focus({preventScroll:true})}
-const CREDITS=[['cr_idea','Xavi'],['cr_code','Claude Code'],['cr_nb','Nano Banana 3'],['cr_font','ABeeZee (Anja Meiners) · Shantell Sans (Shantell Martin, Arrow Type) · SIL OFL 1.1'],['cr_lic','CC BY-NC-SA 4.0']];
+const CREDITS=[['cr_idea','Xavi'],['cr_code','Claude Code'],['cr_nb','Nano Banana 3'],['cr_font','ABeeZee (Anja Meiners) · Shantell Sans (Shantell Martin, Arrow Type) · Zen Maru Gothic (Yoshimichi Ohira) · SIL OFL 1.1'],['cr_lic','CC BY-NC-SA 4.0']];
 function showCredits(){hideOv();$('#credits').hidden=false;const box=$('#crList');box.textContent='';
   for(const[k,n,why,img]of CREDITS){const d=document.createElement('div');d.className='crr';const r=document.createElement('span');setBi(r,k);const b=document.createElement('b');b.textContent=n;d.append(r,b);
     if(why){const w=document.createElement('p');w.className='crwhy';setBi(w,why);d.append(w)}
@@ -2836,7 +3193,7 @@ const Deliv={
       ctx.lineWidth=cur?4:2;ctx.strokeStyle=cur?'#ffc93c':'#8a5a32';ctx.stroke();{const bci=I('box_closed');if(bci){const iw=Math.min(30,bw*.3);ctx.drawImage(bci,x+4,y-bob+4,iw,iw*220/345)}else{ctx.fillStyle='#c8321f';circ(ctx,x+16,y-bob+16,8);ctx.fill()}}
       if(b.st==='todo'||cur){if(b.ex)exprC(b.ex,x+bw/2+6,y-bob+G.bh/2-G.bh*.36,G.bh*.24);else fracC(b.f,x+bw/2+8,y-bob+G.bh/2-G.bh*.42,G.bh*.3)}
       else if(I('stamp_ok')){const si=I(b.st==='ok'&&!b.wrong?'stamp_ok':'stamp_no'),ss=Math.min(bw,G.bh)*.82;ctx.save();ctx.translate(x+bw/2,y+G.bh/2);ctx.rotate(-.18);ctx.drawImage(si,-ss/2,-ss/2,ss,ss);ctx.restore()}
-      else{ctx.lineWidth=6;ctx.strokeStyle=b.st==='ok'?'#3d9a3f':'#e0a000';ctx.beginPath();ctx.moveTo(x+bw*.3,y+G.bh*.52);ctx.lineTo(x+bw*.45,y+G.bh*.68);ctx.lineTo(x+bw*.72,y+G.bh*.32);ctx.stroke()}});
+      else{ctx.lineWidth=6;ctx.strokeStyle=b.st==='ok'?OKC:'#e0a000';ctx.beginPath();ctx.moveTo(x+bw*.3,y+G.bh*.52);ctx.lineTo(x+bw*.45,y+G.bh*.68);ctx.lineTo(x+bw*.72,y+G.bh*.32);ctx.stroke()}});
     // propina
     {const tw=Math.min(180,W*.36),x=W-tw-14,y=G.top+8,u=this.tip/this.tipMax;ctx.fillStyle='rgba(0,0,0,.3)';rrect(ctx,x,y,tw,12,6);ctx.fill();ctx.fillStyle=u>.35?'#ffc93c':'#ff7a4a';rrect(ctx,x,y,tw*u,12,6);ctx.fill();const tj=I('tip_jar');if(tj){ctx.drawImage(tj,x-36,y-14,32,32*200/163);ctx.textAlign='right';txt(prim('tipL'),x-40,y+7,14,'#fff')}else{ctx.textAlign='right';txt(prim('tipL'),x-6,y+7,14,'#fff')}}
   },
@@ -2866,7 +3223,11 @@ function showIntro(){
   $('#intro').hidden=false;hud();$('#readyBtn').focus({preventScroll:true});
 }
 function usesFocus(k,b){const f=BELTS[b].focus;return({parts:['chef','toss','boss','kata','topping'],ident:['toss','ninja','memory','boss','kata','topping','phone'],whole:['toss','memory','deliv','ninja','oven','boss','kata','puzzle','whole','wholes'],unit:['ninja','boss','kata','share','puzzle','whole','bento'],equiv:['toss','ninja','memory','share','boss','kata','deliv','topping','phone'],compare:['ninja','oven','boss','kata'],line2:['deliv','oven','boss','kata'],sameN:['ninja','boss','kata'],sum:['puzzle','toss','ninja','memory','deliv','oven','boss','kata'],sub:['ninja','memory','deliv','oven','boss','kata'],sum2:['ninja','memory','deliv','oven','boss','kata','toss']}[f]||[]).includes(k)}
-function beginPhase(){$('#intro').hidden=true;RUN.coinsPhase=0;badRun=0;PH=MODS[RUN.phases[RUN.pi]];PH.start();hud()}
+/* Vídeo del Ronin Rúcula (img/fox_duel.mp4): sale la primera vez que el alumno llega al duelo en cada cinturón; se puede saltar. */
+function beginPhase(){const key=RUN.phases[RUN.pi];P.foxV=P.foxV||[];
+  if(key==='boss'&&RUN.kind==='career'&&!P.foxV.includes(RUN.belt)&&!S.a11y.calm&&!window.__noVid){P.foxV.push(RUN.belt);save();$('#intro').hidden=true;RUN.paused=true;const run=RUN;playVid('img/fox_duel.mp4',()=>{if(RUN!==run)return;RUN.paused=false;beginPhase2()});return}
+  beginPhase2()}
+function beginPhase2(){$('#intro').hidden=true;RUN.coinsPhase=0;badRun=0;PH=MODS[RUN.phases[RUN.pi]];PH.start();hud()}
 function endPhase(r){
   if(!RUN||!PH)return;PH.cleanup&&PH.cleanup();hideTicket();hush();
   if(r.duel){PH=null;showDuelResult(r.duel);return}
@@ -2942,6 +3303,7 @@ function frame(ts){
   else if(I('dojo')){cover(I('dojo'),0,0,W,H);ctx.fillStyle='rgba(30,12,4,.2)';ctx.fillRect(0,0,W,H)}
   else gameBg();
   if(RUN)drawParticles();
+  if(S.a11y.kbd&&PH&&RUN&&!RUN.done){kcStep(dt);kcDraw(t)}
   }catch(e){console.error(e)}
 }
 function resize(){W=stage.clientWidth;H=stage.clientHeight;DPR=Math.min(2,window.devicePixelRatio||1);cv.width=Math.ceil(W*DPR);cv.height=Math.ceil(H*DPR);bgKey=''}
@@ -2954,9 +3316,9 @@ function renderHub(){
   const hv=$('#hubVenue');hv.textContent='';setBiF(hv,l=>tr(l,'yourShop')+' '+VENUES[venueIdx()][l]);
   const box=$('#belts');box.textContent='';
   BELTS.forEach((B,i)=>{if(i>=NK&&P.done<NK&&!S.teacher)return;const b=document.createElement('button');b.className='belt';b.id='belt'+i;const lk=!unlocked(i);b.disabled=lk;b.setAttribute('aria-pressed',P.sel===i);
-    b.innerHTML=beltSVG(i,lk);const n=document.createElement('span');n.textContent=B[S.lang==='en'?'en':'es'];b.append(n);
+    b.innerHTML=beltSVG(i,lk);const n=document.createElement('span');n.textContent=B[PL()];b.append(n);
     const st=document.createElement('span');st.className='st';const best=P.best['b'+i]||0;st.textContent=i<P.done?'★':'';if(i===P.done&&P.stripe)st.innerHTML=stripesHTML(P.stripe);b.append(st);
-    b.setAttribute('aria-label',prim('beltName',{b:B[S.lang==='en'?'en':'es']}));
+    b.setAttribute('aria-label',prim('beltName',{b:B[PL()]}));
     b.onclick=()=>{P.sel=i;save();renderHub();$('#belt'+i).focus()};box.append(b)});
   if(!unlocked(P.sel))P.sel=Math.min(P.done,NB-1);
   const cb=$('#careerBtn');cb.textContent='';const a=document.createElement('span');setBi(a,'startShift');const sub=document.createElement('span');sub.className='sub';
@@ -2964,7 +3326,7 @@ function renderHub(){
   {const bb=$('#bookBtn');bb.innerHTML='<img src="img/ic_book.webp" alt="">';const d=document.createElement('span'),a2=document.createElement('span');setBi(a2,'book');const s2=document.createElement('span');s2.className='sub';s2.textContent=trJ('bookSub',{s:P.scrolls.length,m:P.medals.length,k:P.katanas.length});d.append(a2,s2);bb.append(d)}
   const pg=$('#pgrid');pg.textContent='';
   ALLG.forEach(k=>{const b=document.createElement('button');b.className='pbtn';b.id='pr-'+k;const open=gameOpen(k);b.disabled=!open;setBi(b,'ph_'+k);
-    if(!open){const sm=document.createElement('small');sm.className='alt';sm.textContent=prim('unlockAt',{b:BELTS[GAMES[k]][S.lang==='en'?'en':'es']});b.append(sm)}b.onclick=()=>startRun('practice',k);pg.append(b)});
+    if(!open){const sm=document.createElement('small');sm.className='alt';sm.textContent=prim('unlockAt',{b:BELTS[GAMES[k]][PL()]});b.append(sm)}b.onclick=()=>startRun('practice',k);pg.append(b)});
   const kb=$('#kataBtn');kb.innerHTML='<img src="img/ic_flame.webp" alt="">';const kd=document.createElement('span');kb.append(kd);const ka=document.createElement('span');setBi(ka,'kata');const ks=document.createElement('span');ks.className='sub';const st=P.kata.last===dstr(new Date())||P.kata.last===(()=>{const y=new Date();y.setDate(y.getDate()-1);return dstr(y)})()?P.kata.streak:0;
   ks.textContent=trJ('kataSub',{s:st,done:kataToday()});kd.append(ka,ks);
 }
@@ -3001,15 +3363,32 @@ function renderShop(){
     else{const b=document.createElement('button');b.id='eq-'+k.id;b.className='eqb';setBi(b,'equip');b.onclick=()=>{P.katana=k.id;save();renderShop()};it.append(b)}bk.append(it)});
 }
 function applyLang(){
-  document.documentElement.lang=S.lang==='en'?'en':'es';
+  document.documentElement.lang=PL();document.body.classList.toggle('lang-ja',L().includes('ja'));
   for(const el of $$('[data-k]'))setBi(el,el.dataset.k);
-  for(const b of $$('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===S.lang);
+  renderLangPicks();renderA11y();applyA11y();
   $('#brandName').textContent=prim('title');$('#sndBtn').setAttribute('aria-label',prim('sound'));$('#musBtn').setAttribute('aria-label',prim('music'));$('#pauseBtn').setAttribute('aria-label',prim('pause'));
   renderHub();hud();if(TK)renderTicket(false);if(PH===Toss)buildTray();
   fillVoices();if(!$('#credits').hidden)showCredits();if(!$('#title').hidden)$('#tLoad').disabled=!S.profiles.length;
   if(!$('#who').hidden)showWho();if(!$('#newp').hidden)renderNew();if(!$('#book').hidden)showBook();if(!$('#teach').hidden)showTeach();if(LS)renderLesson();
 }
-for(const b of $$('[data-lang]'))b.addEventListener('click',()=>{S.lang=b.dataset.lang;save();applyLang()});
+/* Banderas dibujadas en SVG (no dependen de los emojis del sistema) */
+const FLAG={es:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>',
+ en:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/>'+[0,2,4,6,8,10,12].map(i=>'<rect y="'+(i*20/13)+'" width="30" height="'+(20/13)+'" fill="#b22234"/>').join('')+'<rect width="13" height="'+(140/13)+'" fill="#3c3b6e"/></svg>',
+ ja:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>',
+ it:'<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>'};
+function renderLangPicks(){
+  for(const box of $$('.langpick')){box.textContent='';
+    for(const row of['lp','ls']){const h=document.createElement('p');h.className='lph';setBi(h,row==='lp'?'langMain':'langSecond');const g=document.createElement('div');g.className='seg lsel';
+      const opts=row==='ls'?['',...LANGS]:LANGS;
+      for(const l of opts){const b=document.createElement('button');b.type='button';b.dataset.lp=l;const on=row==='lp'?S.lp===l:(S.ls||'')===l;b.setAttribute('aria-pressed',on);
+        if(l){b.innerHTML='<span class="flag">'+FLAG[l]+'</span>';const t=document.createElement('span');t.textContent=LNAME[l];b.append(t);if(row==='ls'&&l===S.lp)b.disabled=true}else{const t=document.createElement('span');setBi(t,'langNone');b.append(t)}
+        b.addEventListener('click',()=>{if(row==='lp'){S.lp=l;if(S.ls===l)S.ls=''}else S.ls=l;save();applyLang()});g.append(b)}
+      box.append(h,g)}}
+  const fb=$('#langBtn');if(fb){fb.innerHTML='<span class="flag">'+FLAG[PL()]+'</span>'+(L()[1]?'<span class="flag f2">'+FLAG[L()[1]]+'</span>':'');fb.setAttribute('aria-label',L().map(l=>LNAME[l]).join(' + '))}}
+let LOV=null;
+$('#langBtn').addEventListener('click',()=>{if(LOV){closeLangOv();return}LOV={paused:!!(RUN&&!RUN.paused&&PH)};if(LOV.paused){RUN.paused=true;hush()}renderLangPicks();$('#langOv').hidden=false;$('#langClose').focus({preventScroll:true})});
+function closeLangOv(){if(!LOV)return;$('#langOv').hidden=true;if(LOV.paused&&RUN){RUN.paused=false;last=0}LOV=null}
+$('#langClose').addEventListener('click',closeLangOv);
 $('#voice').addEventListener('change',e=>{S.voice=e.target.checked;save()});
 $('#teacher').addEventListener('change',e=>{if(e.target.checked){e.target.checked=false;needPin(()=>{$('#teacher').checked=true;S.teacher=true;save();renderHub()});return}S.teacher=false;if(P)P.sel=Math.min(P.sel,P.done,NB-1);save();renderHub()});
 let resetArm=0;$('#resetBtn').addEventListener('click',()=>{const b=$('#resetBtn');if(!P)return;if(Date.now()-resetArm<4000){Object.assign(P,PDEF(),{id:P.id,name:P.name,skin:P.skin,hair:P.hair,hb:P.hb});save();resetArm=0;setBi(b,'resetMe');renderHub();hud()}else{resetArm=Date.now();setBi(b,'resetSure');setTimeout(()=>setBi(b,'resetMe'),4000)}});
@@ -3031,9 +3410,9 @@ $('#musBtn').addEventListener('click',()=>{ac();S.music=S.music===false;save();$
 $('#pauseBtn').addEventListener('click',()=>RUN&&RUN.paused?resume():pause())
 /* Tuerca: ajustes (idioma y voz) en una ventana; se mueven los controles del local y se devuelven al cerrar */
 let CFG=null;
-$('#cfgBtn').addEventListener('click',()=>{if(CFG)return closeCfg();const lang=$('#hub .seg.lang'),vb=$('#voiceBox');CFG={lang,vb,lp:lang.parentNode,ln:lang.nextSibling,vp:vb.parentNode,vn:vb.nextSibling,paused:!!(RUN&&!RUN.paused&&PH)};
-  if(CFG.paused){RUN.paused=true;hush()}$('#cfgLang').append(lang);$('#cfgVoice').append(vb);$('#cfgOv').hidden=false;$('#cfgClose').focus({preventScroll:true})});
-function closeCfg(){if(!CFG)return;CFG.lp.insertBefore(CFG.lang,CFG.ln);CFG.vp.insertBefore(CFG.vb,CFG.vn);$('#cfgOv').hidden=true;if(CFG.paused&&RUN){RUN.paused=false;last=0}CFG=null}
+$('#cfgBtn').addEventListener('click',()=>{if(CFG)return closeCfg();const vb=$('#voiceBox');CFG={vb,vp:vb.parentNode,vn:vb.nextSibling,paused:!!(RUN&&!RUN.paused&&PH)};
+  if(CFG.paused){RUN.paused=true;hush()}renderA11y();$('#cfgVoice').append(vb);$('#cfgOv').hidden=false;$('#cfgClose').focus({preventScroll:true})});
+function closeCfg(){if(!CFG)return;CFG.vp.insertBefore(CFG.vb,CFG.vn);$('#cfgOv').hidden=true;if(CFG.paused&&RUN){RUN.paused=false;last=0}CFG=null}
 $('#cfgClose').addEventListener('click',closeCfg);
 $('#tpwGo').addEventListener('click',tpwOk);$('#tpwCancel').addEventListener('click',()=>{$('#tpw').hidden=true;PINcb=null});$('#tpwForgot').addEventListener('click',()=>tpwShow('forgot'));
 for(const id of['tpwA','tpwB'])$('#'+id).addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')tpwOk();if(e.key==='Escape'){$('#tpw').hidden=true;PINcb=null}});;
@@ -3041,7 +3420,7 @@ $('#resumeBtn').addEventListener('click',resume);
 $('#exitBtn').addEventListener('click',toHub);
 $('#undoBtn').addEventListener('click',()=>{if(PH&&PH.undo)PH.undo()});
 $('#serveBtn').addEventListener('click',()=>{if(PH&&PH.serve)PH.serve()});
-document.addEventListener('keydown',e=>{if(!$('#pin').hidden){if(/^[0-9]$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('<');else if(e.key==='Escape')pinKey('x');return}if(!$('#introV').hidden&&(e.key==='Escape'||e.key===' ')){$('#ivSkip').click();return}if(e.key==='Escape'||e.key==='p'){RUN&&RUN.paused?resume():pause()}else if(PH&&PH.key)PH.key(e)});
+document.addEventListener('keydown',e=>{if(!$('#pin').hidden){if(/^[0-9]$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('<');else if(e.key==='Escape')pinKey('x');return}if(!$('#introV').hidden&&(e.key==='Escape'||e.key===' ')){$('#ivSkip').click();return}if(gameKeys(e))return;if(e.key==='Escape'||e.key==='p'){RUN&&RUN.paused?resume():pause()}else if(PH&&PH.key)PH.key(e)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
 $('#tNew').addEventListener('click',()=>{ac();showNew()});
@@ -3051,8 +3430,7 @@ $('#crBack').addEventListener('click',showTitle);
 $('#toTitleBtn').addEventListener('click',showTitle);
 $('.brand').addEventListener('click',()=>{if(!RUN)showTitle()});
 $('#ovenBtn').addEventListener('click',()=>Oven.fire());
-for(const l of['es','en']){$('#v'+l).addEventListener('change',e=>{S.vn=S.vn||{es:'',en:''};S.vn[l]=e.target.value;save()});
-  $('#vt'+l).addEventListener('click',()=>{try{const sy=window.speechSynthesis;speakList([{text:l==='es'?'¡Hola! Soy el Sensei Capi. Corta las pizzas que muestran tres cuartos.':'Hi! I am Sensei Capi. Slice the pizzas that show three fourths.',l}])}catch(e){}})}
+$('#vtest').addEventListener('click',()=>{try{speakList(L().map(l=>({text:tr(l,'voiceSample'),l})))}catch(e){}});
 function start(data){
   if(data&&data.S)loadAll(data.S);
   $('#voice').checked=S.voice;$('#teacher').checked=S.teacher;$('#sndBtn').setAttribute('aria-pressed',S.sound);$('#musBtn').setAttribute('aria-pressed',S.music!==false);

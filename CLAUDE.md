@@ -1,6 +1,6 @@
 # Samurai Pizza: guía del proyecto para Claude
 
-Juego educativo de fracciones para 3.º de primaria, bilingüe (ES/EN), creado por **Xavi** (maestro) con Claude. Lo juegan sus alumnos en **Chromebooks** y se publica con **GitHub Pages**. Xavi crea el arte con **Nano Banana 3** a partir de prompts que le escribe Claude.
+Juego educativo de fracciones para 3.º de primaria, en español, inglés, japonés e italiano (dos a la vez), creado por **Xavi** (maestro) con Claude. Lo juegan sus alumnos en **Chromebooks** y se publica con **GitHub Pages**. Xavi crea el arte con **Nano Banana 3** a partir de prompts que le escribe Claude.
 
 ## Cómo trabajar con Xavi
 
@@ -17,7 +17,7 @@ img/                Arte en .webp (sprites con transparencia), iconos .png, víd
 music/              8 pistas .mp3 a 96 kbps (licencias CC BY, ver README y Créditos)
 tools/arte/         Scripts de Python para recortar sprites sobre fondo magenta
 docs/prompts-arte.md  Guía de estilo y lista de prompts de arte
-fonts/              ABeeZee y Shantell Sans en woff2 (SIL OFL), incrustadas: el juego no pide nada a Google
+fonts/              ABeeZee, Shantell Sans y Zen Maru Gothic (japonés, recortada) en woff2 (SIL OFL), incrustadas: el juego no pide nada a Google
 LICENSE.md          CC BY-NC-SA 4.0 para código, textos y arte; la música y las fuentes, con las suyas
 .nojekyll           Para que GitHub Pages sirva los archivos tal cual
 ```
@@ -27,7 +27,7 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 ## Arquitectura de `index.html` (busca estos nombres)
 
 **Estado**
-- `S`: ajustes globales (`lang` es/en/both, `sound`, `music`, `voice`, `teacher`, `profiles[]`, `cur`, `vn` voz elegida).
+- `S`: ajustes globales (`lp` idioma principal y `ls` segundo idioma o `''`, que sustituyen al antiguo `lang`; `sound`, `music`, `voice`, `teacher`, `profiles[]`, `cur`, `a11y{big,cb,calm,kbd}`, `classes[{code,name}]`, `lastCls`).
 - `P`: perfil del alumno actual, creado con `PDEF()`. Campos: `done` (cinturones ganados, de 0 a 11), `sel`, `stripe` (rayas 0–2 del cinturón en curso), `coins`, `ings`, `decor`, `katanas`, `katana`, `scrolls`, `medals`, `lessons`, `stats`/`errs` (panel del maestro), `blackDate`.
 - `save()` guarda todo.
 
@@ -67,22 +67,39 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 - Música real en mp3: `Mus`, `PHM` (pista por prueba), `musWant()` (qué suena en cada pantalla).
 - Efectos sintetizados: `SFX`, `Snd.motor`.
 
+**Idiomas**
+- `LANGS=['es','en','ja','it']`, `LNAME`, `LOC`. `PL()` es el idioma principal y `L()` la lista que se muestra (uno o dos). `tr` usa el inglés si falta una clave.
+- Textos: `T.es`/`T.en` y `Object.assign(T.ja,…)`/`Object.assign(T.it,…)` (bloque «IDIOMAS»). Toda clave nueva necesita los 4 idiomas; en italiano usa ’ dentro de cadenas con comillas simples.
+- Listas (`BELTS`, `VENUES`, `INGS`, `DECOR`, `CUST`, `RIVAL`, `SENSEI`, `LESSONS`, `MEDALS`, `KATANAS`): campos `ja`/`it` desde `I18N_DATA` por ruta; si falta alguno, se copia el inglés.
+- Fracciones en japonés: `fw` escribe «4分の3». `NUM`/`DEN` tienen `it`.
+- Selector: `#langBtn` (banderas `FLAG` en la barra roja) abre `#langOv`; `renderLangPicks()` dibuja las dos filas (principal y segundo). `applyLang()` lo actualiza todo.
+- La fuente japonesa está recortada a los caracteres del juego. Si añades texto japonés con kanji nuevos, rehaz el recorte: junta los caracteres CJK de `index.html` + hiragana/katakana y ejecuta `pyftsubset ZenMaruGothic-Medium.ttf --text-file=chars.txt --flavor=woff2 --output-file=fonts/zenmaru-500.woff2` (igual con Bold → `zenmaru-700`; necesita fonttools y brotli; el TTF está en github.com/google/fonts, ofl/zenmarugothic).
+
 **Voz**
-- `bestVoice`, `utter`, `speakList` y `BADV`. El español suena más rápido.
-- Pensado para Chromebook: prioriza las voces «Google…», parte las frases largas y, si una voz falla, prueba con otra.
+- `voicesFor(l)` (prefiere las voces «Google…»), `bestVoice`, `utter`, `speakList` y `BADV`. Ya no hay selector de voz: `#vtest` prueba la voz y `#vInfo` dice cuál se usa.
+- Pensado para Chromebook: parte las frases largas y, si una voz falla, prueba con otra.
+
+**Accesibilidad** (`S.a11y`, casillas en la tuerca, `renderA11y`/`applyA11y`)
+- `big`: texto más grande (`body.big`, y `txt()` escala ×1,15). `cb`: colores para daltonismo (`OKC`/`BADC` pasan a azul/naranja, `body.cb`) y marcas ✓/✗ en las tarjetas. `calm`: menos partículas, sin destellos, sin vídeo del zorro.
+- `kbd`: cursor de teclado `KC` (`kcStep`/`kcDraw` en el bucle): flechas para mover, Espacio mantenido para cortar o arrastrar, Enter para tocar. Las teclas 1–6 eligen tarjeta siempre (`pickByKey`, usa `PH.geo().rects/rows`). `gameKeys(e)` va primero en el keydown.
+
+**Clases**
+- El maestro crea clases en su panel (`teachClasses`: código tipo `ABC-123`, `newClsCode`). El alumno escribe el código al crear su samurái (`#pcls`) o en «Mi clase» (`#clsOv`, `showCls`), y se guarda en `P.cls`.
+- El alumno descarga su archivo de progreso (`#clsSend`) y lo entrega en Google Classroom. El maestro carga muchos a la vez (`#bkFile` múltiple), filtra por clase (`TF`, `teachList`) y exporta CSV (`csvFile`, con BOM para Excel).
+- Archivos v3: `{app,v:3,date,sig,data:{profiles}}`, con firma `sigOf` (`pwHash` + `SIG_SEED`). `mergeBackup` devuelve -2 si la firma no cuadra (archivo editado a mano). Es protección ligera, no seguridad real.
 
 **Otros**
-- Barra superior: `#phChip` muestra la prueba en curso (lo pone `hud()`); `#cfgBtn` (tuerca) abre `#cfgOv` moviendo allí el idioma y `#voiceBox`, y pausa el juego.
+- Barra superior: `#phChip` muestra la prueba en curso (lo pone `hud()`); `#langBtn` abre los idiomas; `#cfgBtn` (tuerca) abre `#cfgOv` (voz `#cfgVoice` y accesibilidad `#a11yBox`). Los dos pausan el juego.
 - Celebraciones: `showFinale()` para el negro y `showFinale(b)` para cada Dan (`P.danFin`), con premio exclusivo: katana `jade` (1.er Dan), decoración `armor` (2.º) y `statue` (3.º). `drawFinale` se dibuja también desde la pantalla de resultados.
 - Tienda: precios altos a propósito (todo comprable hacia los Dan). Decoración nueva dibujada por código en `DECO2`/`drawDecor2` (`lanterns`, `nobori`, `neko`, `taiko`, `armor`, `statue`); si existe `dec_<id>`, se usa el sprite. Katanas nuevas `ice`, `shadow`, `jade` (icono generado con `drawKatana`). Los premios (`p:null`, `gift:b`) salen con candado.
 - Panel del maestro: `showTeach`, protegido con `needPin`. Cada maestro crea su contraseña la primera vez (`#tpw`, mínimo 4 caracteres); se guarda `S.tpw={s,h}` con `pwHash` (hash con sal, no texto). Si se olvida, «He olvidado la contraseña» pide resolver una multiplicación de 3×2 cifras y deja crear otra. Protección ligera, pensada para alumnos de 8–9 años. El teclado antiguo `#pin` ya no se usa.
 - Créditos: `CREDITS` y `MUSIC_CR` (las atribuciones CC BY son obligatorias; no las quites).
-- Vídeos: `tryIntro` reproduce `img/intro.mp4`; `playVid(src,fin)` reutiliza el mismo reproductor (`#introV`) y `showFinale` lo usa para `img/finale.mp4` (vídeo de Veo, comprimido a ~1,2 MB con ffmpeg crf 30) antes de la fiesta del negro y de cada Dan.
+- Vídeos: `tryIntro` reproduce `img/intro.mp4`; `playVid(src,fin)` reutiliza el mismo reproductor (`#introV`) y `showFinale` lo usa para `img/finale.mp4` (vídeo de Veo, comprimido a ~1,2 MB con ffmpeg crf 30) antes de la fiesta del negro y de cada Dan. `img/fox_duel.mp4` (vídeo de Gemini recortado a 7,5 s) sale antes del duelo con Ronin Rúcula la primera vez en cada cinturón (`beginPhase` → `beginPhase2`, `P.foxV`).
 
 ## Convenciones
 
-- Todo lo visible es bilingüe (ES + EN), salvo las atribuciones de música, que van tal cual.
-- Fuentes: ABeeZee (texto) y Shantell Sans (títulos), con letras bien distinguibles para niños. Terminan en `Verdana, serif`.
+- Todo lo visible existe en los 4 idiomas, salvo las atribuciones de música, que van tal cual.
+- Fuentes: ABeeZee (texto) y Shantell Sans (títulos), con letras bien distinguibles para niños, y Zen Maru Gothic para el japonés. Terminan en `Verdana, serif`.
 - Si añades una imagen, súmala a `IMGN` y deja un plan B dibujado por código.
 - Nombres de archivo en ASCII y minúsculas.
 - El aleatorio usa `rand()` (crypto), no `Math.random`.
@@ -102,5 +119,6 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 - Arte de las pruebas nuevas (prompts 48–53) ya integrado: `bento_tray`, `sauce_bottle`, `sauce_zig`, `bowl_pep/mush/olive/pine` (otros ingredientes no tienen cuenco y no lo muestran), `phone_idle/ring`, `pan_top`, `capi_slice`.
 - Están en `img/` pero sin usar todavía: `box_open`, `box_stack` y `deliv_truck` (furgoneta completa). Ideas: abrir la caja al entregar, o mostrar la pila de cajas en la furgoneta.
 - Las pizzas con forma en tarjetas pequeñas se ven algo pequeñas dentro del plato.
+- Vídeo demo (para el distrito y CUE SF): no está en el repo; se graba con un script de Playwright que avanza el reloj del juego paso a paso.
 - «Sakuya»: la atribución dice CC BY 3.0 y enlaza la 4.0 porque así la da chosic.com (Xavi lo comprobó); se copia tal cual.
 - `img/cover.webp` e `icon*.png` son el icono del juego (favicon, vista previa al compartir y README).

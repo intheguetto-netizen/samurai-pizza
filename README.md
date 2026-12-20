@@ -1,7 +1,7 @@
 # Samurai Pizza 🍕⚔️
 
-**Academia de fracciones para tercer grado, en español y en inglés.**
-*A bilingual (Spanish / English) fraction academy game for third grade.*
+**Academia de fracciones para tercer grado, en español, inglés, japonés e italiano (con dos idiomas a la vez).**
+*A fraction academy game for third grade in Spanish, English, Japanese and Italian — two languages at once.*
 
 ![Samurai Pizza](img/cover.webp)
 
@@ -22,6 +22,16 @@ Contenidos: Common Core 3.NF.1, 3.NF.2, 3.NF.3 y 3.G.2. Los grados Dan añaden s
 
 Abre `index.html` en Chrome, o la dirección de GitHub Pages del repositorio. Funciona en Chromebooks, ordenadores, tabletas y móviles. El progreso de cada alumno se guarda en el navegador del dispositivo donde juega.
 
+- **Idiomas:** la bandera de la barra roja deja elegir un idioma principal y otro opcional que se muestra a la vez.
+- **Accesibilidad** (tuerca): texto más grande, colores para daltonismo, menos movimiento y juego solo con teclado (flechas, Espacio, Enter y teclas 1–6).
+
+## Para maestros
+
+1. Abre el **Panel del sensei** y crea tu contraseña la primera vez.
+2. En **Mis clases**, crea una clase y da su código (por ejemplo `KTP-482`) a tus alumnos.
+3. Cada alumno escribe el código al crear su samurái, o en **Mi clase**, y descarga su archivo de progreso para entregarlo en Google Classroom.
+4. En el panel, **Cargar una copia** admite todos los archivos a la vez. Luego puedes filtrar por clase y descargar las notas en una hoja de cálculo (CSV).
+
 ## Créditos
 
 - **Idea y dirección:** Xavi
@@ -41,7 +51,7 @@ Abre `index.html` en Chrome, o la dirección de GitHub Pages del repositorio. Fu
 
 ### Fuentes
 
-- ABeeZee (Anja Meiners) y Shantell Sans (Shantell Martin, Arrow Type), incluidas en `fonts/` con la SIL Open Font License 1.1. El juego no carga nada de Google ni de otros servidores.
+- ABeeZee (Anja Meiners), Shantell Sans (Shantell Martin, Arrow Type) y Zen Maru Gothic (Yoshimichi Ohira), incluidas en `fonts/` con la SIL Open Font License 1.1. El juego no carga nada de Google ni de otros servidores.
 
 ## Licencia
 
@@ -49,5 +59,5 @@ Samurai Pizza © 2026 Xavi. Código, textos y arte: **CC BY-NC-SA 4.0** (se pued
 
 ## Privacidad
 
-El juego no recoge ni envía ningún dato: no hay cuentas, servidor ni analítica. El progreso se guarda solo en el navegador de cada Chromebook (`localStorage`), y el maestro puede descargar o juntar copias desde su panel.
+El juego no recoge ni envía ningún dato: no hay cuentas, servidor ni analítica. El progreso se guarda solo en el navegador de cada Chromebook (`localStorage`), y solo sale de ahí si el alumno descarga su archivo para entregarlo (por ejemplo, en Google Classroom) o si el maestro descarga una copia desde su panel. Los archivos llevan una firma para detectar si alguien los ha editado a mano.
 
