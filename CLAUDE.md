@@ -126,6 +126,7 @@ No hay servidor ni base de datos. El progreso se guarda en `localStorage`, en la
 - Arte de las pruebas nuevas (prompts 48–53) ya integrado: `bento_tray`, `sauce_bottle`, `sauce_zig`, `bowl_pep/mush/olive/pine` (otros ingredientes no tienen cuenco y no lo muestran), `phone_idle/ring`, `pan_top`, `capi_slice`.
 - Resultados: «Repetir» a la izquierda y «Volver al dojo» (rojo) a la derecha.
 - Decoración del dojo: su línea de suelo (`VB[3]`) está a la altura de los pies del pizzero, para que el taiko, la armadura y el gato no floten.
+- Decoración del local en pantallas estrechas (Chromebook): `decoLayout` reparte lo del suelo dentro de la parte visible (`hubFree`, sin el panel) y a los dos lados del pizzero cuando está de pie (`pz`); si no cabe, lo junta y lo encoge. Las guirnaldas usan el ancho del local (`lw`, `lx`) y los farolillos solo se meten en lo visible (`CL`). Probado a 1100, 1366, 2576 de ancho y en móvil.
 - Reparto: `box_stack` (o `box_closed` si queda una) delante de la pizzería con las cajas pendientes; `box_open` sale delante de la casa al entregar bien (`Deliv.pop`); `deliv_truck` es la imagen de la tarjeta de instrucciones y el plan B si faltan las piezas animadas.
 - Las pizzas con forma en tarjetas pequeñas se ven algo pequeñas dentro del plato.
 - Vídeo demo (para el distrito y CUE SF): no está en el repo; se graba con un script de Playwright que avanza el reloj del juego paso a paso.
