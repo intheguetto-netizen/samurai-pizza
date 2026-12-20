@@ -814,7 +814,7 @@ function avatarHTML(p){const g=avGeom(p),pc=v=>(v*100).toFixed(2)+'%';
   return'<span class="kav"><img src="img/head'+g.f+'.webp" alt="" style="left:'+pc(g.hx)+';top:'+pc(g.hy)+';width:'+pc(g.hw)+'"><img src="img/hbf'+((p.hb||0)%6)+'.webp" alt="" style="left:'+pc(g.bx)+';top:'+pc(g.by)+';width:'+pc(g.bw)+'"></span>'}
 function drawKid(p,x,y,s,mood){const g=avGeom(p),h=I('head'+g.f),b=I('hbf'+((p.hb||0)%6));if(!h){drawSvg(kidSVG(p,mood),x,y,s);return}
   const x0=x-s/2,y0=y-s/2;ctx.drawImage(h,x0+g.hx*s,y0+g.hy*s,g.hw*s,g.hh*s);if(b)ctx.drawImage(b,x0+g.bx*s,y0+g.by*s,g.bw*s,g.bh*s)}
-const VSIGN=[[.355,.235,.595,.325],[.33,.215,.565,.33],[.37,.215,.635,.33],[.385,.33,.615,.43]],VB=[[.22,.79,.36,.89],[.21,.81,.37,.82],[.21,.79,.36,.83],[.09,.92,.5,.83]];
+const VSIGN=[[.355,.235,.595,.325],[.33,.215,.565,.33],[.37,.215,.635,.33],[.385,.33,.615,.43]],VB=[[.22,.79,.36,.89],[.21,.81,.37,.82],[.21,.79,.36,.83],[.09,.92,.5,.872]];
 const bustHTML=m=>'<img src="img/bust_'+m+'.webp" alt="">';
 const medalHTML=(id,on)=>'<img class="mdi'+(on?'':' off')+'" src="img/md_'+id+'.webp" alt="">';
 
@@ -1224,9 +1224,11 @@ function drawKat(){if(!KAT||!(PH===Ninja||PH===Chef||PH===Quiz||PH===Share))retu
 const KIDP=[{x:.44,hc:.548,s:.15,pose:'counter',clip:[.27,.40,.535,.655]},{x:.40,hc:.55,s:.145,pose:'counter',clip:[.25,.37,.64,.637]},{x:.655,feet:.885,s:.135,ss:.11,pose:'front'},{x:.57,feet:.875,s:.13,ss:.105,pose:'oven'}];
 function armL(c,pts,s,col){c.lineCap='round';c.lineJoin='round';c.strokeStyle='#3a2418';c.lineWidth=s*.27;c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();c.strokeStyle=col;c.lineWidth=s*.21;c.stroke();const h=pts[pts.length-1];c.fillStyle='#f3e4cf';c.strokeStyle='#3a2418';c.lineWidth=Math.max(1.5,s*.03);circ(c,h[0],h[1],s*.1);c.fill();c.stroke()}
 const SKIN=['#a56447','#f6c787','#ce8c5e','#fac9aa','#a96346','#f8c68a','#d49364','#fbcfb2'];
-const BODY={counter:{n:[154,26],g:[34,57],ga:-1.17,w:266,h:166,neck:[136,170,33,11]},front:{n:[124,131],g:[19,284],ga:2.34,w:304,h:508,neck:[106,140,138,95]},oven:{n:[102,30],w:398,h:408,neck:[94,128,37,12]}};
+const BODY={counter:{n:[154,26],g:[34,57],ga:-1.17,w:266,h:166,neck:[136,170,33,11]},front:{n:[124,131],g:[19,284],ga:2.34,w:304,h:508,neck:[106,140,138,95]},oven:{n:[102,30],w:398,h:408,neck:[94,126,37,20],hd:9}};
 /* HNB: dónde acaba el cuello de cada cabeza (fracción de su alto); por debajo hay un borde rosado del recorte que no se dibuja */
-const HNB=[.957,.893,.95,.957,.953,.82,.953,.913],HNL=[.376,.382,.36,.383,.397,.357,.362,.399],HNR=[.616,.614,.632,.617,.599,.638,.637,.598],NECKC=['#a86549','#f8c787','#d28d62','#fbcaa8','#aa684b','#f7c88d','#d5946a','#fbd1b4'];
+/* HOLE: hueco exacto entre las solapas del gi en cada pose (fila inicial y [izq,der] por fila, en píxeles del sprite); se rellena con el color del cuello */
+const HOLE={"counter":[5,[[136,169],[137,169],[137,169],[137,169],[137,169],[136,169],[136,169],[136,170],[136,170],[136,170],[136,170],[136,170],[136,170],[136,171],[136,171],[136,172],[135,172],[134,172],[133,171],[134,171]]],"front":[109,[[107,139],[107,139],[107,139],[107,139],[107,140],[107,140],[107,140],[107,140],[107,140],[107,140],[107,140],[107,140],[107,140],[106,140],[106,141],[106,141],[106,142],[105,142],[104,142],[104,142],[104,141]]],"oven":[12,[[95,127],[95,127],[95,127],[94,128],[94,127],[94,127],[93,127],[94,127],[95,127],[95,127],[96,127],[97,127],[98,127],[99,127],[100,127],[101,128],[102,131]]]};
+const HNB=[.957,.893,.95,.957,.953,.82,.953,.913],HNL=[.384,.398,.36,.383,.407,.348,.371,.422],HNR=[.62,.602,.64,.617,.599,.652,.633,.585],HCL=[.07,.022,.07,.07,.07,.045,.07,.022],NECKO=['#4c091b',null,'#5c1818','#78252f','#420722','#60211b','#661918',null],NECKC=['#a86549','#f8c787','#d28d62','#fbcaa8','#aa684b','#f7c88d','#d5946a','#fbd1b4'];
 const BCACHE={};
 function brighten(hex,k){const n=parseInt(hex.slice(1),16),f=v=>Math.min(255,Math.round(v*k));return'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')'}
 function bodyCanvas(pose,skin,belt){const key=pose+skin+belt;if(BCACHE[key])return BCACHE[key];const b=I('body_'+pose),sk=I('body_'+pose+'_sk'),bl=I('body_'+pose+'_bl');if(!b||!sk||!bl)return null;
@@ -1240,11 +1242,11 @@ function pizzeroHC(K,X,Y,ih){const B=BODY[K.pose];if(!K.feet||!I('body_'+K.pose)
 function drawPizzero(cx,hc,s,pose,t){const B=BODY[pose],bc=P.done>0?BELTS[Math.min(P.done,NB)-1].c:'#f7f4ec',bcv=bodyCanvas(pose,SKIN[(P.face||0)%8],bc);
   if(B&&bcv){const k=s/190,bob=Math.sin(t*2.2)*s*.01,ox=cx-B.n[0]*k,oy=hc+bob-(B.n[1]+12-95)*k;
     if(B.g){const sw=pose==='counter'?Math.sin(t*1.6)*.05:0;drawKatana(ctx,ox+B.g[0]*k,oy+B.g[1]*k,B.ga+sw,260*k,P.katana||'basic',t,1,true)}
-    const g=avGeom(P),hy0=hc+bob-s/2+g.hy*s,nb=hy0+HNB[g.f]*g.hh*s;
+    const hu=(B.hd||0)*k,g=avGeom(P),hy0=hc+bob-hu-s/2+g.hy*s,nb=hy0+HNB[g.f]*g.hh*s;
     /* cuello detrás de la cabeza, con el ancho exacto del cuello de cada cara (HNL/HNR) */
-    if(B.neck){const[x0,x1,y1,yt]=B.neck,hx0=cx-s/2+g.hx*s,nl=hx0+HNL[g.f]*g.hw*s+1,nr=hx0+HNR[g.f]*g.hw*s-1,top=nb-.09*g.hh*s,bot=oy+y1*k;
-      ctx.fillStyle=NECKC[g.f];ctx.fillRect(nl,top,nr-nl,bot-top);const yc=oy+(yt+8)*k;if(bot>yc)ctx.fillRect(ox+x0*k,yc,(x1-x0)*k,bot-yc)}
-    ctx.save();ctx.beginPath();ctx.rect(cx-s,hc+bob-s,2*s,2*s);if(B.neck){const w=(B.neck[1]-B.neck[0])*k,nx=ox+B.neck[0]*k-w*.15;ctx.rect(nx,nb-.022*g.hh*s,w*1.3,s)}ctx.clip('evenodd');drawKid(P,cx,hc+bob,s,'happy');ctx.restore();
+    if(B.neck){const[x0,x1,y1,yt]=B.neck,hx0=cx-s/2+g.hx*s,nl=hx0+HNL[g.f]*g.hw*s,nr=hx0+HNR[g.f]*g.hw*s,top=nb-HCL[g.f]*g.hh*s-1.5,bot=oy+y1*k;
+      ctx.fillStyle=NECKC[g.f];ctx.fillRect(nl,top,nr-nl,bot-top);{/* contorno del cuello donde la cabeza ya no se dibuja */const yc=nb-HCL[g.f]*g.hh*s-1,lw=Math.max(1,s*.012);if(NECKO[g.f]){ctx.strokeStyle=NECKO[g.f];ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(nl+lw/2,yc);ctx.lineTo(nl+lw/2,bot);ctx.moveTo(nr-lw/2,yc);ctx.lineTo(nr-lw/2,bot);ctx.stroke()}}const H=HOLE[pose];if(H){const[y0,R]=H;ctx.beginPath();R.forEach(([l],i)=>ctx.lineTo(ox+l*k,oy+(y0+i)*k));ctx.lineTo(ox+R[R.length-1][0]*k,oy+(y0+R.length+1.5)*k);ctx.lineTo(ox+R[R.length-1][1]*k,oy+(y0+R.length+1.5)*k);for(let i=R.length-1;i>=0;i--)ctx.lineTo(ox+R[i][1]*k,oy+(y0+i)*k);ctx.closePath();ctx.fill()}}
+    ctx.save();ctx.beginPath();ctx.rect(cx-s,hc+bob-hu-s,2*s,2*s);if(B.neck){/* por debajo de HCL la cabeza no se dibuja en la franja del cuello: el cuello sigue recto con el relleno */const hx0=cx-s/2+g.hx*s,e=.05*g.hw*s,nl=hx0+HNL[g.f]*g.hw*s,nr=hx0+HNR[g.f]*g.hw*s;ctx.rect(nl-e,nb-HCL[g.f]*g.hh*s,nr-nl+2*e,s)}ctx.clip('evenodd');drawKid(P,cx,hc+bob-hu,s,'happy');ctx.restore();
     ctx.drawImage(bcv,ox,oy,B.w*k,B.h*k);return}
   drawPizzeroOld(cx,hc,s,pose,t)}
 function drawPizzeroOld(cx,hc,s,pose,t){const c=ctx,ol='#3a2418',lw=Math.max(1.5,s*.03),bc=P.done>0?BELTS[Math.min(P.done,NB)-1].c:'#f7f4ec',kind=P.katana||'basic',gi='#fbf6ea';
