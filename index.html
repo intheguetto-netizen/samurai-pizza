@@ -802,7 +802,7 @@ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 
 /* ================= arte ================= */
 const IMGN=['deliv_truck','cu_panda','cf_panda_n','cf_panda_h','cf_panda_a','cu_monkey','cf_monkey_n','cf_monkey_h','cf_monkey_a','bowl_basil','bowl_pepper','bowl_onion','bowl_tomato','bowl_corn','bowl_arugula','bowl_sausage','bowl_ham','dec_nobori_b','dec_nobori_r','dec_neko','dec_taiko','dec_armor','dec_statue','dec_lanterns','finale_dan','bento_tray','sauce_bottle','sauce_zig','bowl_pep','bowl_mush','bowl_olive','bowl_pine','phone_idle','phone_ring','pan_top','capi_slice','table_top','plate_top','zabuton','peel','oven_front','stamp_ok','stamp_no','tip_jar','post_whole','box_closed','box_open','box_stack','deliv_shop','deliv_truck_body','deliv_wheel','deliv_bg','dec_lights','dec_plants','dec_table','dec_neon','coin','life_full','life_empty','rival_leaf','card_back','dough_top','board_top','cu_cat','cu_bear','cu_frog','cu_racc','cu_owl','cf_cat_n','cf_cat_h','cf_cat_a','cf_bear_n','cf_bear_h','cf_bear_a','cf_frog_n','cf_frog_h','cf_frog_a','cf_racc_n','cf_racc_h','cf_racc_a','cf_owl_n','cf_owl_h','cf_owl_a','shu_pepper','shu_onion','shu_tomato','shu_corn','shu_arugula','shu_sausage','house0','house1','house2','house3','house4','house5','belt8','belt9','belt10','ic_book','finale_bg','body_counter','body_counter_sk','body_counter_bl','body_front','body_front_sk','body_front_bl','body_oven','body_oven_sk','body_oven_bl','arena','entrance','dojo','venue0','venue1','venue2','venue3','tex0','tex1','tex2','tex3','fox_cross','fox_throw','fox_dizzy','fox_bow','fox_laugh','capy_pizza','capy_cheer','capy_hint','capy_bow','fox_cutter',
-  'head0','head1','head2','head3','head4','head5','head6','head7','hbf0','hbf1','hbf2','hbf3','hbf4','hbf5','shu_pep','shu_mush','shu_olive','shu_basil','shu_pine','shu_ham','pt_petal','pt_fire','pt_bolt','pt_rainbow','pt_gold','belt7','kid_ok'];
+  'head0','head1','head2','head3','head4','head5','head6','head7','headn0','headn1','headn2','headn3','headn4','headn5','headn6','headn7','hbf0','hbf1','hbf2','hbf3','hbf4','hbf5','shu_pep','shu_mush','shu_olive','shu_basil','shu_pine','shu_ham','pt_petal','pt_fire','pt_bolt','pt_rainbow','pt_gold','belt7','kid_ok'];
 const IM={};for(const n of IMGN){const im=new Image();im.decoding='async';im.src='img/'+n+'.webp';IM[n]=im}
 const I=n=>{const im=IM[n];return im&&im.complete&&im.naturalWidth?im:null};
 function cover(im,x,y,w,h){const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;ctx.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih)}
@@ -812,7 +812,7 @@ function avGeom(p){const f=(p.face||0)%8,a=HEADS[f]/300,hw=a<=1?a:1,hh=a<=1?1:1/
   return{f,hx,hy,hw,hh,bw,bh,bx:hx+Q[0]*hw-.40*bw,by:hy+Q[1]*hh-.30*bh}}
 function avatarHTML(p){const g=avGeom(p),pc=v=>(v*100).toFixed(2)+'%';
   return'<span class="kav"><img src="img/head'+g.f+'.webp" alt="" style="left:'+pc(g.hx)+';top:'+pc(g.hy)+';width:'+pc(g.hw)+'"><img src="img/hbf'+((p.hb||0)%6)+'.webp" alt="" style="left:'+pc(g.bx)+';top:'+pc(g.by)+';width:'+pc(g.bw)+'"></span>'}
-function drawKid(p,x,y,s,mood){const g=avGeom(p),h=I('head'+g.f),b=I('hbf'+((p.hb||0)%6));if(!h){drawSvg(kidSVG(p,mood),x,y,s);return}
+function drawKid(p,x,y,s,mood,nn){const g=avGeom(p),h=(nn&&I('headn'+g.f))||I('head'+g.f),b=I('hbf'+((p.hb||0)%6));if(!h){drawSvg(kidSVG(p,mood),x,y,s);return}
   const x0=x-s/2,y0=y-s/2;ctx.drawImage(h,x0+g.hx*s,y0+g.hy*s,g.hw*s,g.hh*s);if(b)ctx.drawImage(b,x0+g.bx*s,y0+g.by*s,g.bw*s,g.bh*s)}
 const VSIGN=[[.355,.235,.595,.325],[.33,.215,.565,.33],[.37,.215,.635,.33],[.385,.33,.615,.43]],VB=[[.22,.79,.36,.89],[.21,.81,.37,.82],[.21,.79,.36,.83],[.09,.92,.5,.872]];
 const bustHTML=m=>'<img src="img/bust_'+m+'.webp" alt="">';
@@ -1243,16 +1243,17 @@ function pizzeroHC(K,X,Y,ih){const B=BODY[K.pose];if(!K.feet||!I('body_'+K.pose)
 function drawPizzero(cx,hc,s,pose,t){const B=BODY[pose],bc=P.done>0?BELTS[Math.min(P.done,NB)-1].c:'#f7f4ec',bcv=bodyCanvas(pose,SKIN[(P.face||0)%8],bc);
   if(B&&bcv){const k=s/190,bob=Math.sin(t*2.2)*s*.01,ox=cx-B.n[0]*k,oy=hc+bob-(B.n[1]+12-95)*k;
     if(B.g){const sw=pose==='counter'?Math.sin(t*1.6)*.05:0;drawKatana(ctx,ox+B.g[0]*k,oy+B.g[1]*k,B.ga+sw,260*k,P.katana||'basic',t,1,true)}
-    /* Las cabezas ya no traen cuello: el cuello es del cuerpo. Se dibuja el cuello, luego el gi y encima la cabeza,
+    /* Encima del cuerpo se usan copias de las cabezas sin cuello (headn*); las head* con cuello siguen para los retratos.
+       La cabeza se centra sobre el hueco del cuello del gi (HOLE). El cuello es del cuerpo. Se dibuja el cuello, luego el gi y encima la cabeza,
        bajada hasta que la barbilla tapa la parte de arriba del cuello (CHIN: dónde acaba la barbilla en cada cara). */
     const g=avGeom(P),f=g.f,H=HOLE[pose],yt=oy+(H?H[0]:B.n[1])*k,chinY=yt-s*NLEN,hcH=chinY-CHIN[f]*g.hh*s+s/2-g.hy*s,
-      hx0=cx-s/2+g.hx*s,ncx=hx0+(NKL[f]+NKR[f])/2*g.hw*s,nw=(NKR[f]-NKL[f])*g.hw*s*.86,nt=chinY-s*.05,nb=H?oy+(H[0]+H[1].length+2)*k:yt+s*.1;
+      hx0=cx-s/2+g.hx*s,ncx=H?ox+H[1].slice(0,4).reduce((a,r)=>a+(r[0]+r[1])/2,0)/4*k:hx0+(NKL[f]+NKR[f])/2*g.hw*s,hdx=ncx-(hx0+(NKL[f]+NKR[f])/2*g.hw*s),nw=(NKR[f]-NKL[f])*g.hw*s*.86,nt=chinY-s*.05,nb=H?oy+(H[0]+H[1].length+2)*k:yt+s*.1;
     ctx.fillStyle=NECKC[f];ctx.fillRect(ncx-nw/2,nt,nw,nb-nt);
     {const gr=ctx.createLinearGradient(0,chinY,0,chinY+s*.05);gr.addColorStop(0,'rgba(60,20,10,.28)');gr.addColorStop(1,'rgba(60,20,10,0)');ctx.fillStyle=gr;ctx.fillRect(ncx-nw/2,chinY-1,nw,s*.05)}
     const lw=Math.max(1,s*.012);ctx.strokeStyle=NECKO[f]||'#4a1a22';ctx.lineWidth=lw;ctx.beginPath();for(const x of[ncx-nw/2+lw/2,ncx+nw/2-lw/2]){ctx.moveTo(x,nt);ctx.lineTo(x,nb)}ctx.stroke();
     if(H){const[y0,R]=H;ctx.fillStyle=NECKC[f];ctx.beginPath();R.forEach(([l],i)=>ctx.lineTo(ox+l*k,oy+(y0+i)*k));ctx.lineTo(ox+R[R.length-1][0]*k,oy+(y0+R.length+1.5)*k);ctx.lineTo(ox+R[R.length-1][1]*k,oy+(y0+R.length+1.5)*k);for(let i=R.length-1;i>=0;i--)ctx.lineTo(ox+R[i][1]*k,oy+(y0+i)*k);ctx.closePath();ctx.fill()}
     ctx.drawImage(bcv,ox,oy,B.w*k,B.h*k);
-    drawKid(P,cx,hcH,s,'happy');return}
+    drawKid(P,cx+hdx,hcH,s,'happy',1);return}
   drawPizzeroOld(cx,hc,s,pose,t)}
 function drawPizzeroOld(cx,hc,s,pose,t){const c=ctx,ol='#3a2418',lw=Math.max(1.5,s*.03),bc=P.done>0?BELTS[Math.min(P.done,NB)-1].c:'#f7f4ec',kind=P.katana||'basic',gi='#fbf6ea';
   hc+=Math.sin(t*2.2)*s*.012;const y0=hc+s*.36,y1=y0+s*.74,yf=y1+s*.78,sw=s*.5;c.save();c.lineJoin='round';
