@@ -27,10 +27,11 @@ Abre `index.html` en Chrome, o la dirección de GitHub Pages del repositorio. Fu
 
 ## Para maestros
 
-1. Abre el **Panel del sensei** y crea tu contraseña la primera vez.
+1. Abre el **Panel del sensei** (tuerca de la barra roja). La primera vez, **crea tu cuenta de maestro**: antes se pide resolver una multiplicación, para que no la creen los alumnos.
 2. En **Mis clases**, crea una clase y da su código (por ejemplo `KTP-482`) a tus alumnos.
-3. Cada alumno escribe el código al crear su samurái, o en **Mi clase**, y descarga su archivo de progreso para entregarlo en Google Classroom.
-4. En el panel, **Cargar una copia** admite todos los archivos a la vez. Luego puedes filtrar por clase y descargar las notas en una hoja de cálculo (CSV).
+3. Cada alumno escribe el código al crear su samurái, o en **Mi clase**, y descarga su archivo de progreso para entregarlo en Google Classroom. También puedes crear a los alumnos desde el panel.
+4. En el panel ves y gestionas solo a los alumnos de tus clases: renombrar, cambiar cinturón, rayas y monedas, reiniciar o borrar. **Cargar una copia** admite todos los archivos a la vez; luego puedes filtrar por clase y descargar las notas en una hoja de cálculo (CSV).
+5. Cada Chromebook guarda sus propias cuentas y alumnos: no hay servidor ni datos en internet.
 
 ## Créditos
 
